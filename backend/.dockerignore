@@ -1,0 +1,46 @@
+# The build context is an allowlist: everything is left out except what is named here, so a
+# new file in the repository (data, a backup, a settings or key file) cannot reach the image by
+# accident (audit B-42, B-57). Later lines win over earlier ones.
+*
+
+# The service.
+!main.py
+!coursematch
+!worker
+!walking_times.json
+# Written by the deploy workflow from its secret just before the build; the service needs it
+# (audit trap 14: an allowlist without it leaves production on one key).
+!api_keys.txt
+
+# How the image is built and pinned.
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!requirements.lock
+
+# The migrations, kept with the code they belong to. Nothing runs them from the image yet: alembic
+# is not in requirements.lock until the owner adds it, and
+# the deploy never migrates (alembic/README.md, "Release order").
+!alembic
+!alembic.ini
+
+# What the deploy workflow runs inside the image before pushing it: the key count, and
+# tests/hotfix, which reads pyproject.toml's settings, the workflow and the freeze script.
+!scripts/count_keys.py
+!scripts/freeze_from_image.sh
+!tests
+!pyproject.toml
+!.github/workflows/deploy.yml
+
+# Never, not even inside the folders above.
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.benchmarks
+**/.DS_Store
+**/*.log
+**/.env
+**/.env.*
+**/gcp.json
+**/emails.txt

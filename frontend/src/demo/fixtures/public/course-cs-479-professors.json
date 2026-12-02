@@ -1,0 +1,16 @@
+[
+  {
+    "id": 3385,
+    "name": "Jeff Orchard",
+    "rating_liked": 4.2,
+    "rating_clear": 4.3,
+    "rating_engaging": 4.3,
+    "uwflow_count": 30,
+    "rmp_rating": 4.1,
+    "rmp_difficulty": 2.5,
+    "rmp_would_take_again": 71.4,
+    "courses": [
+      "CS 479"
+    ]
+  }
+]

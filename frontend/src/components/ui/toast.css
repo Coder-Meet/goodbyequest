@@ -1,0 +1,61 @@
+/* Toasts (src/components/ui/sonner.tsx). This sheet loads with the toaster's chunk, after the first
+   paint, so no page's first paint pays for it (check:bundle).
+
+   Sonner injects its own stylesheet too, and its close-button rules go up to four attributes,
+   `[data-sonner-toaster][data-theme=dark] [data-sonner-toast] [data-close-button]` (0,4,0) among
+   them. The overrides below carry five, so they win in either theme whatever the order of the two
+   stylesheets. The width is set inline by Sonner (356px), which only !important can widen: one
+   sentence should fit on one line. */
+[data-sonner-toaster][data-y-position] {
+  --width: min(480px, calc(100vw - 32px)) !important;
+}
+/* On phones (600px and under) Sonner pins the stack 16px from each side but also makes it 100% wide,
+   which would put its middle 16px right of the screen's. */
+@media (max-width: 600px) {
+  [data-sonner-toaster][data-y-position] {
+    width: auto;
+  }
+}
+/* Each toast is as wide as its sentence, up to the stack's width, and centred in it (the prototype's
+   `.toast--top`: max-content, at most the screen less 32px). Sonner's own rules, one on phones among
+   them, stretch every toast to the stack's width. */
+[data-sonner-toaster][data-y-position] [data-sonner-toast] {
+  left: 0;
+  right: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+[data-sonner-toaster][data-theme] [data-sonner-toast] [data-close-button].toast-close {
+  position: relative;
+  inset: auto;
+  order: 99;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 4px;
+  flex: none;
+  transform: none;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  opacity: 0.8;
+}
+[data-sonner-toaster][data-theme] [data-sonner-toast] [data-close-button].toast-close:hover {
+  opacity: 1;
+  background: transparent;
+}
+[data-sonner-toaster][data-theme] [data-sonner-toast] [data-close-button].toast-close svg {
+  width: 16px;
+  height: 16px;
+}
+/* On phones the 32px button reaches a 44px target without making the toast taller (spec j). */
+@media (max-width: 767px) {
+  [data-sonner-toaster][data-theme] [data-sonner-toast] [data-close-button].toast-close::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+}

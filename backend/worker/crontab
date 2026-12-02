@@ -1,0 +1,38 @@
+# CourseMatch worker: the scheduled jobs. Install: crontab /app/worker/crontab
+# Times are UTC. Every job is a job of coursematch/ops/registry.py and is
+# recorded in job_runs; GET /health/data reports it stale after twice its
+# interval, and the dead-man's-switch service alerts when it goes quiet.
+#
+# Every line runs the release's virtualenv interpreter, holds its own lock
+# (flock -n: a run still going makes the next one skip, never stack) and has a
+# time limit shorter than its interval (timeout sends SIGTERM, then SIGKILL a
+# minute later). tests/sync/test_crontab.py checks all of this.
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+APP_DIR=/app
+DEPLOYMENT_ROLE=worker
+
+# Important dates (UW's /v3/ImportantDates), replaced in one transaction.
+45 7 * * * cd $APP_DIR && flock -n /tmp/coursematch-important-dates.lock timeout -k 60 10m /app/venv/bin/python -m worker.cron_jobs run important-dates >> /var/log/coursematch/important-dates.log 2>&1
+
+# Subjects, courses and the terms they are listed in.
+0 8 * * * cd $APP_DIR && flock -n /tmp/coursematch-catalog-sync.lock timeout -k 60 40m /app/venv/bin/python -m worker.cron_jobs run catalog-sync >> /var/log/coursematch/catalog-sync.log 2>&1
+
+# Sections of every active term, each term rewritten in one transaction. A
+# fetch that looks wrong writes nothing, so a UW outage leaves them as they were.
+30 8 * * * cd $APP_DIR && flock -n /tmp/coursematch-sync-sections.lock timeout -k 60 30m /app/venv/bin/python -m worker.cron_jobs run sync-sections >> /var/log/coursematch/sync-sections.log 2>&1
+
+# Derived data, after the catalogue sync's time limit has passed.
+0 9 * * * cd $APP_DIR && flock -n /tmp/coursematch-search-vectors.lock timeout -k 60 30m /app/venv/bin/python -m worker.cron_jobs run search-vectors >> /var/log/coursematch/search-vectors.log 2>&1
+15 9 * * * cd $APP_DIR && flock -n /tmp/coursematch-course-graph.lock timeout -k 60 30m /app/venv/bin/python -m worker.cron_jobs run course-graph >> /var/log/coursematch/course-graph.log 2>&1
+30 9 * * * cd $APP_DIR && flock -n /tmp/coursematch-embeddings.lock timeout -k 60 60m /app/venv/bin/python -m worker.cron_jobs run embeddings >> /var/log/coursematch/embeddings.log 2>&1
+
+# Seats and classes of the active terms, course by course, between nightly syncs.
+50 0,3,12,15,18,21 * * * cd $APP_DIR && flock -n /tmp/coursematch-warm-cache.lock timeout -k 60 45m /app/venv/bin/python -m worker.cron_jobs run warm-cache >> /var/log/coursematch/warm-cache.log 2>&1
+
+# UWFlow ratings and reviews (monthly).
+0 7 1 * * cd $APP_DIR && flock -n /tmp/coursematch-uwflow.lock timeout -k 60 6h /app/venv/bin/python -m worker.cron_jobs run uwflow >> /var/log/coursematch/uwflow.log 2>&1
+
+# Canary (worker/canary.py): one chat round trip and one freshness read against production.
+15 12 * * * cd $APP_DIR && CANARY_ENABLED=1 flock -n /tmp/coursematch-canary.lock timeout -k 60 5m /app/venv/bin/python -m worker.canary >> /var/log/coursematch/canary.log 2>&1

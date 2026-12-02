@@ -1,0 +1,175 @@
+{
+  "401-not-authenticated": {
+    "status": 401,
+    "body": {
+      "detail": "Not authenticated"
+    }
+  },
+  "401-token-expired": {
+    "status": 401,
+    "headers": {
+      "X-Token-Expired": "true"
+    },
+    "body": {
+      "detail": "Token expired"
+    }
+  },
+  "401-invalid-token": {
+    "status": 401,
+    "headers": {
+      "X-Token-Invalid": "true"
+    },
+    "body": {
+      "detail": "Invalid token: Signature verification failed"
+    }
+  },
+  "400-term-not-available": {
+    "status": 400,
+    "body": {
+      "detail": "Term '1265' is not available"
+    }
+  },
+  "400-term-mismatch": {
+    "status": 400,
+    "body": {
+      "detail": {
+        "error": "term_mismatch",
+        "message": "That section doesn't belong to this schedule's term (1271).",
+        "schedule_term": "1271",
+        "course_id": "CS 341",
+        "section_id": 4392
+      }
+    }
+  },
+  "400-upload-unsupported-type": {
+    "status": 400,
+    "body": {
+      "detail": "Unsupported file type: .docx. Allowed: pdf, png, jpg, jpeg, webp, gif"
+    }
+  },
+  "404-thread": {
+    "status": 404,
+    "body": {
+      "detail": "Thread not found"
+    }
+  },
+  "404-ai-thread": {
+    "status": 404,
+    "body": {
+      "detail": "AI thread not found"
+    }
+  },
+  "404-schedule": {
+    "status": 404,
+    "body": {
+      "detail": "Schedule not found"
+    }
+  },
+  "404-course-not-in-schedule": {
+    "status": 404,
+    "body": {
+      "detail": "Course not in schedule"
+    }
+  },
+  "404-watchlist-item": {
+    "status": 404,
+    "body": {
+      "detail": "Item not found"
+    }
+  },
+  "404-watchlist-item-notify": {
+    "status": 404,
+    "body": {
+      "detail": "Watchlist item not found"
+    }
+  },
+  "409-already-in-schedule": {
+    "status": 409,
+    "body": {
+      "detail": "Already in schedule"
+    }
+  },
+  "409-already-in-watchlist": {
+    "status": 409,
+    "body": {
+      "detail": "Already in watchlist"
+    }
+  },
+  "413-upload-too-large": {
+    "status": 413,
+    "body": {
+      "detail": "File too large (12.4MB). Max: 10MB"
+    }
+  },
+  "422-validation": {
+    "status": 422,
+    "body": {
+      "detail": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "message"
+          ],
+          "msg": "Field required",
+          "input": {
+            "thread_id": 9301
+          }
+        }
+      ]
+    }
+  },
+  "429-thread-locked": {
+    "status": 429,
+    "body": {
+      "detail": {
+        "error": "thread_locked",
+        "message": "This conversation has reached its 15-message limit. Please start a new chat to continue."
+      }
+    }
+  },
+  "429-thread-message-limit": {
+    "status": 429,
+    "body": {
+      "detail": {
+        "error": "thread_message_limit",
+        "message": "This conversation has reached its 15-message limit. Please start a new chat to continue.",
+        "messages_used": 15,
+        "limit": 15
+      }
+    }
+  },
+  "429-thread-count-limit": {
+    "status": 429,
+    "body": {
+      "detail": {
+        "error": "thread_count_limit",
+        "message": "You've reached the 30-conversation limit. Delete an old conversation to start a new one.",
+        "threads_used": 30,
+        "limit": 30
+      }
+    }
+  },
+  "429-ai-spending-limit": {
+    "status": 429,
+    "body": {
+      "detail": {
+        "error": "ai_spending_limit",
+        "message": "You've reached the $5.00 AI usage limit. Contact coursematch.feedback@gmail.com to get your limit increased.",
+        "total_spend": 5.0012,
+        "limit": 5.0
+      }
+    }
+  },
+  "429-watchlist-limit": {
+    "status": 429,
+    "body": {
+      "detail": "Watchlist limit reached (5 max). Remove an item first."
+    }
+  },
+  "500-unhandled": {
+    "status": 500,
+    "content_type": "text/plain",
+    "body": "Internal Server Error"
+  }
+}

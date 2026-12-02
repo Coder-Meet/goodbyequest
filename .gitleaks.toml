@@ -1,0 +1,10 @@
+# gitleaks' default rules, minus the fake keys the tests use on purpose.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Invented values in tests"
+regexes = [
+  '''pk_test_Y2xlcmsuZXhhbXBsZS5jb20k''',  # base64 of "clerk.example.com$"
+  '''pk-0123456789abcdefghijkl''',
+]

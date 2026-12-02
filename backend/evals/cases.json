@@ -1,0 +1,1437 @@
+{
+  "version": "2026-11-20",
+  "about": "Ported from the evaluation scripts that used to sit in tests/ (ai_test_cases*.json and test_rag_comprehensive.py). {term} and {term_label} are filled from supported_terms at run time. Change a case only together with a new version, so results stay comparable.",
+  "cases": [
+    {
+      "id": "course-details-prerequisites-1",
+      "category": "Course Details & Prerequisites",
+      "prompt": "What are the prerequisites for CS 486? Use tools to verify.",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "prerequisite_path_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-details-prerequisites-2",
+      "category": "Course Details & Prerequisites",
+      "prompt": "Tell me about the course content and grading for MATH 239.",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "prerequisite_path_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-details-prerequisites-3",
+      "category": "Course Details & Prerequisites",
+      "prompt": "What corequisites does CS 136 have?",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "prerequisite_path_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-details-prerequisites-4",
+      "category": "Course Details & Prerequisites",
+      "prompt": "Does STAT 231 require STAT 230 as a prerequisite?",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "prerequisite_path_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-details-prerequisites-5",
+      "category": "Course Details & Prerequisites",
+      "prompt": "Give me a detailed description of PMATH 347.",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "prerequisite_path_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "offerings-future-terms-1",
+      "category": "Offerings & Future Terms",
+      "prompt": "Is CS 136 offered in term {term}? Check the live API.",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup",
+          "sql_schedule_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "offerings-future-terms-2",
+      "category": "Offerings & Future Terms",
+      "prompt": "Which math courses are available in {term_label}?",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup",
+          "sql_schedule_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "offerings-future-terms-3",
+      "category": "Offerings & Future Terms",
+      "prompt": "What's the status of CS 246 in term {term}?",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup",
+          "sql_schedule_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "offerings-future-terms-4",
+      "category": "Offerings & Future Terms",
+      "prompt": "List all courses offered in {term_label} ({term}).",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup",
+          "sql_schedule_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "offerings-future-terms-5",
+      "category": "Offerings & Future Terms",
+      "prompt": "Is there any data for term 1350 in the OpenData API?",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup",
+          "sql_schedule_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "walking-distance-navigation-1",
+      "category": "Walking Distance & Navigation",
+      "prompt": "How long from E7 to Mathematics & Computer Building (MC)?",
+      "expect": {
+        "tools_any": [
+          "get_walking_time"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "walking-distance-navigation-2",
+      "category": "Walking Distance & Navigation",
+      "prompt": "If I walk from QNC to DC, what is the estimated duration in seconds?",
+      "expect": {
+        "tools_any": [
+          "get_walking_time"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "walking-distance-navigation-3",
+      "category": "Walking Distance & Navigation",
+      "prompt": "Can I make it from RCH to B1 in 5 minutes?",
+      "expect": {
+        "tools_any": [
+          "get_walking_time"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "walking-distance-navigation-4",
+      "category": "Walking Distance & Navigation",
+      "prompt": "What's the travel time from CPH to STC according to the campus graph?",
+      "expect": {
+        "tools_any": [
+          "get_walking_time"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "walking-distance-navigation-5",
+      "category": "Walking Distance & Navigation",
+      "prompt": "How far is the Davis Centre from the Arts Lecture Hall?",
+      "expect": {
+        "tools_any": [
+          "get_walking_time"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "historical-patterns-cycles-1",
+      "category": "Historical Patterns & Cycles",
+      "prompt": "How often has AMATH 391 been offered in the last 9 terms?",
+      "expect": {
+        "tools_any": [
+          "course_offering_pattern"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "historical-patterns-cycles-2",
+      "category": "Historical Patterns & Cycles",
+      "prompt": "Is CS 488 typically a Fall-only course or is it offered in Winter too?",
+      "expect": {
+        "tools_any": [
+          "course_offering_pattern"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "historical-patterns-cycles-3",
+      "category": "Historical Patterns & Cycles",
+      "prompt": "Check the availability history for PMATH 450 since 2022.",
+      "expect": {
+        "tools_any": [
+          "course_offering_pattern"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "historical-patterns-cycles-4",
+      "category": "Historical Patterns & Cycles",
+      "prompt": "What is the offering pattern for CO 250 across years?",
+      "expect": {
+        "tools_any": [
+          "course_offering_pattern"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "historical-patterns-cycles-5",
+      "category": "Historical Patterns & Cycles",
+      "prompt": "Is CS 452 usually available every term?",
+      "expect": {
+        "tools_any": [
+          "course_offering_pattern"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "exam-schedules-locations-1",
+      "category": "Exam Schedules & Locations",
+      "prompt": "When and where is the CS 135 final exam for the current term?",
+      "expect": {
+        "tools_any": [
+          "sql_exam_schedule_search",
+          "live_exam_api_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "exam-schedules-locations-2",
+      "category": "Exam Schedules & Locations",
+      "prompt": "Find the exam schedule for STAT 230.",
+      "expect": {
+        "tools_any": [
+          "sql_exam_schedule_search",
+          "live_exam_api_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "exam-schedules-locations-3",
+      "category": "Exam Schedules & Locations",
+      "prompt": "What is the location for the MATH 136 final exam?",
+      "expect": {
+        "tools_any": [
+          "sql_exam_schedule_search",
+          "live_exam_api_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "exam-schedules-locations-4",
+      "category": "Exam Schedules & Locations",
+      "prompt": "Is there an exam listed for CS 241 right now?",
+      "expect": {
+        "tools_any": [
+          "sql_exam_schedule_search",
+          "live_exam_api_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "exam-schedules-locations-5",
+      "category": "Exam Schedules & Locations",
+      "prompt": "Check the exam schedule for all CS courses in term {term}.",
+      "expect": {
+        "tools_any": [
+          "sql_exam_schedule_search",
+          "live_exam_api_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "complex-multi-step-reasoning-1",
+      "category": "Complex Multi-Step / Reasoning",
+      "prompt": "I want to take a course on 'quantum computing'. Find one, list its prereqs, and check if it's offered in {term_label}.",
+      "expect": {
+        "tools_any": [
+          "vector_course_search",
+          "sql_course_lookup",
+          "sql_schedule_search",
+          "get_walking_time",
+          "professor_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "complex-multi-step-reasoning-2",
+      "category": "Complex Multi-Step / Reasoning",
+      "prompt": "Find the top-rated AI professor and list the courses they are teaching in {term_label}.",
+      "expect": {
+        "tools_any": [
+          "vector_course_search",
+          "sql_course_lookup",
+          "sql_schedule_search",
+          "get_walking_time",
+          "professor_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "complex-multi-step-reasoning-3",
+      "category": "Complex Multi-Step / Reasoning",
+      "prompt": "Who teaches CS 136? Give me their ratings and tell me if they are teaching any other courses next term.",
+      "expect": {
+        "tools_any": [
+          "vector_course_search",
+          "sql_course_lookup",
+          "sql_schedule_search",
+          "get_walking_time",
+          "professor_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "complex-multi-step-reasoning-4",
+      "category": "Complex Multi-Step / Reasoning",
+      "prompt": "Find an 'easy' elective, check its UWFlow rating, and see if it has sections on Fridays.",
+      "expect": {
+        "tools_any": [
+          "vector_course_search",
+          "sql_course_lookup",
+          "sql_schedule_search",
+          "get_walking_time",
+          "professor_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "complex-multi-step-reasoning-5",
+      "category": "Complex Multi-Step / Reasoning",
+      "prompt": "I'm in MC and my next class is in E5. How long will it take to walk there, and are there any open seats in the 2:30pm section of CS 241?",
+      "expect": {
+        "tools_any": [
+          "vector_course_search",
+          "sql_course_lookup",
+          "sql_schedule_search",
+          "get_walking_time",
+          "professor_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "future-offering-lookup-1",
+      "category": "Future Offering Lookup",
+      "prompt": "When will CS 136 be offered next?",
+      "expect": {
+        "tools_any": [
+          "get_future_offerings"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "future-offering-lookup-2",
+      "category": "Future Offering Lookup",
+      "prompt": "Is MATH 135 offered in the {term_label} term?",
+      "expect": {
+        "tools_any": [
+          "get_future_offerings"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "future-offering-lookup-3",
+      "category": "Future Offering Lookup",
+      "prompt": "Show me the future availability for ECON 101.",
+      "expect": {
+        "tools_any": [
+          "get_future_offerings"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "future-offering-lookup-4",
+      "category": "Future Offering Lookup",
+      "prompt": "Will STAT 230 be offered in {term_label}?",
+      "expect": {
+        "tools_any": [
+          "get_future_offerings"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "long-term-planning-1",
+      "category": "Long-Term Planning",
+      "prompt": "I need to plan my co-op terms. Can you check when CS 246 is usually offered in the next two years?",
+      "expect": {
+        "tools_any": [
+          "get_future_offerings"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "long-term-planning-2",
+      "category": "Long-Term Planning",
+      "prompt": "Which terms is COMMST 100 offered in according to Odyssey?",
+      "expect": {
+        "tools_any": [
+          "get_future_offerings"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-outline-structured-lookup-1",
+      "category": "Course Outline Structured Lookup",
+      "prompt": "Who teaches CS 136 in {term_label}?",
+      "expect": {
+        "tools_any": [
+          "get_course_outline"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-outline-structured-lookup-2",
+      "category": "Course Outline Structured Lookup",
+      "prompt": "What is the assessment breakdown for MATH 135?",
+      "expect": {
+        "tools_any": [
+          "get_course_outline"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-outline-structured-lookup-3",
+      "category": "Course Outline Structured Lookup",
+      "prompt": "What are the learning outcomes for CS 136?",
+      "expect": {
+        "tools_any": [
+          "get_course_outline"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-outline-structured-lookup-4",
+      "category": "Course Outline Structured Lookup",
+      "prompt": "Show me the lecture schedule for ECON 101 this term.",
+      "expect": {
+        "tools_any": [
+          "get_course_outline"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-outline-policy-search-1",
+      "category": "Course Outline Policy Search",
+      "prompt": "Does CS 136 allow ChatGPT for assignments?",
+      "expect": {
+        "tools_any": [
+          "search_outline_policies"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-outline-policy-search-2",
+      "category": "Course Outline Policy Search",
+      "prompt": "What is the late submission policy for MATH 135?",
+      "expect": {
+        "tools_any": [
+          "search_outline_policies"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "course-outline-policy-search-3",
+      "category": "Course Outline Policy Search",
+      "prompt": "How strict is the GenAI policy in ECON 101?",
+      "expect": {
+        "tools_any": [
+          "search_outline_policies"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "cross-course-policy-comparison-1",
+      "category": "Cross-Course Policy Comparison",
+      "prompt": "Compare the GenAI policies of CS courses.",
+      "expect": {
+        "tools_any": [
+          "search_outline_policies"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "cross-course-policy-comparison-2",
+      "category": "Cross-Course Policy Comparison",
+      "prompt": "Which courses have the strictest late assignment policies?",
+      "expect": {
+        "tools_any": [
+          "search_outline_policies"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "multi-tool-outline-query-1",
+      "category": "Multi-Tool Outline Query",
+      "prompt": "Tell me who teaches CS 136 this term and what their GenAI rules are.",
+      "expect": {
+        "tools_any": [
+          "get_course_outline",
+          "search_outline_policies"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "multi-tool-outline-query-2",
+      "category": "Multi-Tool Outline Query",
+      "prompt": "What is the assessment structure for MATH 135 and does it allow late submissions?",
+      "expect": {
+        "tools_any": [
+          "get_course_outline",
+          "search_outline_policies"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "outline-schedule-cross-reference-1",
+      "category": "Outline + Schedule Cross-Reference",
+      "prompt": "What days and times does CS 136 meet in {term_label}?",
+      "expect": {
+        "tools_any": [
+          "get_course_outline"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "outline-schedule-cross-reference-2",
+      "category": "Outline + Schedule Cross-Reference",
+      "prompt": "Who is the coordinator for CS 136 this term?",
+      "expect": {
+        "tools_any": [
+          "get_course_outline"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "program-requirements-degree-check-1",
+      "category": "Program Requirements & Degree Check",
+      "prompt": "Program requirements: For H-Accounting & Financial Management (AFM), list the required courses and any elective courses from program requirements. You must resolve the explicit program pid first.",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_requirements",
+          "get_program_progress",
+          "get_program_coop_sequences"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "program-requirements-degree-check-2",
+      "category": "Program Requirements & Degree Check",
+      "prompt": "Degree check: I'm in H-Accounting & Financial Management and I have completed AFM111 and COMMST111. Resolve my exact program pid first, then compute what required courses are still missing using structured tools.",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_requirements",
+          "get_program_progress",
+          "get_program_coop_sequences"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "program-requirements-degree-check-3",
+      "category": "Program Requirements & Degree Check",
+      "prompt": "What co-op study/work sequence patterns (legend + Sequence 1 cycles) are shown for H-Accounting & Financial Management? Resolve the program pid first, then answer using program co-op tools.",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_requirements",
+          "get_program_progress",
+          "get_program_coop_sequences"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "co-op-sequences-legend-1",
+      "category": "Co-op Sequences & Legend",
+      "prompt": "Co-op sequences: For H-Accounting & Financial Management, resolve the exact program pid first. Then: what does WT mean in the co-op sequence legend, and what are the study/work term codes shown in Sequence 1 across F/W/S columns?",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_coop_sequences"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "co-op-sequences-legend-2",
+      "category": "Co-op Sequences & Legend",
+      "prompt": "Explain AFM co-op Sequence 1 by mapping work terms and the 'off' code across the sequence grid and legend. You must resolve the program pid first and use the structured co-op sequence tool.",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_coop_sequences"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "next-course-recommendation-tool-verified-1",
+      "category": "Next Course Recommendation (Tool Verified)",
+      "prompt": "Next course offered verification: I'm in H-Accounting & Financial Management and I've taken AFM111. Resolve my program pid, compute remaining requirements, recommend one next required course, and verify it is offered in term {term} ({term_label}) using schedule lookup.",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_progress",
+          "sql_schedule_search",
+          "breadth_category_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "next-course-recommendation-tool-verified-2",
+      "category": "Next Course Recommendation (Tool Verified)",
+      "prompt": "Schedule planning: I'm in H-Accounting & Financial Management. I've taken AFM111 and COMMST111. Suggest a {term_label} ({term}) term plan that includes one remaining AFM required course and one breadth course. Resolve program pid first, compute remaining requirements, then verify offerings with tools.",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_progress",
+          "sql_schedule_search",
+          "breadth_category_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "breadth-category-course-finding-1",
+      "category": "Breadth Category Course Finding",
+      "prompt": "Find one course in breadth category 'Applied Science' offered in term {term} ({term_label}). Provide the course id and the term verification.",
+      "expect": {
+        "tools_any": [
+          "find_breadth_course_offered",
+          "breadth_category_search",
+          "sql_schedule_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "breadth-category-course-finding-2",
+      "category": "Breadth Category Course Finding",
+      "prompt": "I'm in H-Accounting & Financial Management and I need one Applied Science breadth course. Recommend one offered in term {term} ({term_label}) that is not AFM111.",
+      "expect": {
+        "tools_any": [
+          "find_breadth_course_offered",
+          "breadth_category_search",
+          "sql_schedule_search"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "ambiguous-program-selection-1",
+      "category": "Ambiguous Program Selection",
+      "prompt": "I'm in computer science. What requirements do I have left? I have taken CS 135 and CS 136.",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_coop_sequences"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "ambiguous-program-selection-2",
+      "category": "Ambiguous Program Selection",
+      "prompt": "I'm in H-Computer Science (BCS). What does WT mean, and do you have my co-op sequence grid available?",
+      "expect": {
+        "tools_any": [
+          "resolve_program_identifier",
+          "get_program_coop_sequences"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "quest-sections-raw-details-1",
+      "category": "Quest Sections (raw details)",
+      "prompt": "For MATH 136 in term {term}, show the Quest sections with class number, instructor, campus, room (with building), day/time, and meeting dates.",
+      "expect": {
+        "tools_any": [
+          "sql_quest_sections_for_course"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "quest-sections-raw-details-2",
+      "category": "Quest Sections (raw details)",
+      "prompt": "In term {term}, does CS 9999 have any Quest sections? If there are none, say so.",
+      "expect": {
+        "tools_any": [
+          "sql_quest_sections_for_course"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "quest-sections-professor-ratings-1",
+      "category": "Quest Sections + Professor Ratings",
+      "prompt": "For MATH 136 in term {term}, who teaches it (from Quest)? For each instructor you can find, include their ratings from professor_lookup.",
+      "expect": {
+        "tools_any": [
+          "sql_quest_sections_for_course",
+          "professor_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "quest-sections-professor-ratings-2",
+      "category": "Quest Sections + Professor Ratings",
+      "prompt": "For CS 136 in term {term}, which instructor(s) teach the Tuesday/Thursday afternoon section(s)? Include their ratings when available.",
+      "expect": {
+        "tools_any": [
+          "sql_quest_sections_for_course",
+          "professor_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "quest-walking-time-1",
+      "category": "Quest Walking Time",
+      "prompt": "Using Quest, in term {term} find the MATH 136 sections at MC and at RCH, then tell me the walking time between MC and RCH. Don't guess the distance.",
+      "expect": {
+        "tools_any": [
+          "sql_quest_sections_for_course",
+          "get_walking_time"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "quest-compare-by-timing-1",
+      "category": "Quest Compare by Timing",
+      "prompt": "For CS 136 in term {term}, compare the in-person sections by timing (day/time + room). Recommend the one that matches Tuesday/Thursday afternoon best.",
+      "expect": {
+        "tools_any": [
+          "sql_quest_sections_for_course"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "regulation-lookup-1",
+      "category": "Regulation Lookup",
+      "prompt": "Give me the full text for the Absence From Studies policy.",
+      "expect": {
+        "tools_any": [
+          "get_regulation"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "regulation-lookup-2",
+      "category": "Regulation Lookup",
+      "prompt": "What are the details of the Mathematics: Averages and Academic Standings policy?",
+      "expect": {
+        "tools_any": [
+          "get_regulation"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "semantic-regulation-search-1",
+      "category": "Semantic Regulation Search",
+      "prompt": "Tell me about the 50% rule for residency at Waterloo.",
+      "expect": {
+        "tools_any": [
+          "search_regulations"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "semantic-regulation-search-2",
+      "category": "Semantic Regulation Search",
+      "prompt": "What is the WHMIS training requirement for engineering students?",
+      "expect": {
+        "tools_any": [
+          "search_regulations"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "semantic-regulation-search-3",
+      "category": "Semantic Regulation Search",
+      "prompt": "Are there any invalid plan combinations for Mathematics students?",
+      "expect": {
+        "tools_any": [
+          "search_regulations"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "complex-multi-regulation-query-1",
+      "category": "Complex Multi-Regulation Query",
+      "prompt": "I need to know the rules for both academic residency and what happens if I'm absent from studies.",
+      "expect": {
+        "tools_any": [
+          "search_regulations",
+          "get_regulation"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "complex-multi-regulation-query-2",
+      "category": "Complex Multi-Regulation Query",
+      "prompt": "Explain the academic standing requirements for Math and Arts students.",
+      "expect": {
+        "tools_any": [
+          "search_regulations",
+          "get_regulation"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "admission-policy-1",
+      "category": "Admission Policy",
+      "prompt": "What are the admission requirements for transfer students?",
+      "expect": {
+        "tools_any": [
+          "search_regulations"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "admission-policy-2",
+      "category": "Admission Policy",
+      "prompt": "How are home-schooled students considered for admission?",
+      "expect": {
+        "tools_any": [
+          "search_regulations"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-course-ratings-deeplink-1",
+      "category": "UWFlow Course Ratings & Deeplink",
+      "prompt": "For course ACTSC 221: show the UWFlow deeplink, the leads_to field, and the UWFlow aggregate liked/easy/useful ratings including the refresh timestamp. Aggregate fields only: do NOT include prerequisite pathways and do NOT include any individual review text/comments.",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-course-ratings-deeplink-2",
+      "category": "UWFlow Course Ratings & Deeplink",
+      "prompt": "UWFlow ratings check: What are the UWFlow liked/easy/useful ratings for ACTSC 221, and what is the UWFlow course link?",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-course-reviews-timestamps-1",
+      "category": "UWFlow Course Reviews (timestamps)",
+      "prompt": "Give me the 3 most recent UWFlow reviews for ACTSC 221. For each review include the timestamp and confirm the UWFlow course deeplink.",
+      "expect": {
+        "tools_any": [
+          "sql_uwflow_course_reviews"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-course-reviews-timestamps-2",
+      "category": "UWFlow Course Reviews (timestamps)",
+      "prompt": "UWFlow review limit edge case: Give me the 1 most recent UWFlow review for ACTSC 221 with its timestamp.",
+      "expect": {
+        "tools_any": [
+          "sql_uwflow_course_reviews"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-course-reviews-timestamps-3",
+      "category": "UWFlow Course Reviews (timestamps)",
+      "prompt": "If no UWFlow data exists: show UWFlow reviews for course ZZZ 999 (include timestamps if any exist).",
+      "expect": {
+        "tools_any": [
+          "sql_uwflow_course_reviews"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-professor-reviews-timestamps-1",
+      "category": "UWFlow Professor Reviews (timestamps)",
+      "prompt": "UWFlow professor reviews: Show the 3 most recent UWFlow reviews for professor Brent Matheson. For each item include the timestamp, the course id, and the professor UWFlow deeplink.",
+      "expect": {
+        "tools_any": [
+          "sql_uwflow_prof_reviews"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-professor-reviews-timestamps-2",
+      "category": "UWFlow Professor Reviews (timestamps)",
+      "prompt": "UWFlow professor code input: Show the 2 most recent UWFlow reviews for professor code brent_matheson.",
+      "expect": {
+        "tools_any": [
+          "sql_uwflow_prof_reviews"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "uwflow-professor-reviews-timestamps-3",
+      "category": "UWFlow Professor Reviews (timestamps)",
+      "prompt": "If no UWFlow data exists: show UWFlow professor reviews for 'Nonexistent Professor 1234'.",
+      "expect": {
+        "tools_any": [
+          "sql_uwflow_prof_reviews"
+        ],
+        "answer_contains": []
+      }
+    },
+    {
+      "id": "basic-1",
+      "category": "basic",
+      "prompt": "Tell me about CS 135",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 135"
+          ],
+          [
+            "prerequisite",
+            "prereq",
+            "antireq"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "basic-2",
+      "category": "basic",
+      "prompt": "What are the prerequisites for MATH 239?",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "MATH 239"
+          ],
+          [
+            "prerequisite",
+            "prereq",
+            "require"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "basic-3",
+      "category": "basic",
+      "prompt": "What courses are about machine learning?",
+      "expect": {
+        "tools_any": [
+          "vector_course_search"
+        ],
+        "answer_contains": [
+          [
+            "machine learning"
+          ],
+          [
+            "CS 480",
+            "CS480",
+            "MSE 446"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "basic-4",
+      "category": "basic",
+      "prompt": "What do students say about CS 350?",
+      "expect": {
+        "tools_any": [
+          "search_course_reviews",
+          "sql_course_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 350"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "basic-5",
+      "category": "basic",
+      "prompt": "Compare CS 246 vs CS 245 — ratings, difficulty, and prereqs",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 246"
+          ],
+          [
+            "CS 245"
+          ],
+          [
+            "prerequisite",
+            "prereq",
+            "requirement"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "schedule-6",
+      "category": "schedule",
+      "prompt": "Find CS 246 sections for this term with open seats",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 246"
+          ],
+          [
+            "section",
+            "LEC",
+            "TUT"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "schedule-7",
+      "category": "schedule",
+      "prompt": "What sections of CS 246 are available? Show times and professors.",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 246"
+          ],
+          [
+            "LEC",
+            "section",
+            "time"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "schedule-8",
+      "category": "schedule",
+      "prompt": "Is CS 350 still open for this term? How many spots left?",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 350"
+          ],
+          [
+            "spot",
+            "seat",
+            "enroll",
+            "open",
+            "full",
+            "capacity"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "preference-9",
+      "category": "preference",
+      "prompt": "Build me a schedule with CS 246, MATH 239, STAT 230, CS 245, and ENGL 109. No classes before 10am.",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "10"
+          ],
+          [
+            "schedule",
+            "table"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "preference-10",
+      "category": "preference",
+      "prompt": "I want Mondays completely free. Help me schedule CS 341, MATH 237, STAT 231, CO 250, and CS 246.",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "Monday"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "preference-11",
+      "category": "preference",
+      "prompt": "I need a good lunch break every day (12-1pm free). Schedule CS 350, CS 341, MATH 239, STAT 230, ENGL 109.",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "lunch",
+            "12"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "preference-12",
+      "category": "preference",
+      "prompt": "I want a light term. Suggest 5 easy elective courses for a CS student.",
+      "expect": {
+        "tools_any": [
+          "search_course_reviews",
+          "breadth_category_search"
+        ],
+        "answer_contains": [
+          [
+            "easy",
+            "bird",
+            "light"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "preference-13",
+      "category": "preference",
+      "prompt": "I want to take CS 350 with the highest-rated professor. Who teaches it and what are their ratings?",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup",
+          "professor_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 350"
+          ],
+          [
+            "professor",
+            "instructor",
+            "rating",
+            "teach"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "breadth-14",
+      "category": "breadth",
+      "prompt": "What Humanities courses count for CS breadth? Show me the highest-rated ones.",
+      "expect": {
+        "tools_any": [
+          "breadth_category_search"
+        ],
+        "answer_contains": [
+          [
+            "Humanities",
+            "humanities"
+          ],
+          [
+            "breadth",
+            "elective"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "breadth-15",
+      "category": "breadth",
+      "prompt": "I need a Social Science elective. What are the easiest options?",
+      "expect": {
+        "tools_any": [
+          "breadth_category_search"
+        ],
+        "answer_contains": [
+          [
+            "Social Science",
+            "social science",
+            "PSCI",
+            "ECON",
+            "SOC",
+            "PSYCH"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "conflict-16",
+      "category": "conflict",
+      "prompt": "Can I take CS 135 and CS 115 at the same time?",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "antireq",
+            "cannot",
+            "can't",
+            "not allowed"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "conflict-17",
+      "category": "conflict",
+      "prompt": "Can I take CS 246 and CS 245 without time conflicts this term?",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 246"
+          ],
+          [
+            "CS 245"
+          ],
+          [
+            "conflict",
+            "overlap"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "edge-18",
+      "category": "edge",
+      "prompt": "Tell me about CS 999",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "not found",
+            "does not exist",
+            "doesn't exist",
+            "no information",
+            "couldn't find",
+            "could not find",
+            "not appear to be a valid course"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "edge-19",
+      "category": "edge",
+      "prompt": "What's a good bird course?",
+      "expect": {
+        "tools_any": [
+          "search_course_reviews",
+          "breadth_category_search"
+        ],
+        "answer_contains": [
+          [
+            "easy",
+            "bird",
+            "recommend"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "edge-20",
+      "category": "edge",
+      "prompt": "Find PMATH 453 sections on Fridays only",
+      "expect": {
+        "tools_any": [
+          "live_api_lookup"
+        ],
+        "answer_contains": [
+          [
+            "PMATH 453",
+            "Functional Analysis",
+            "453"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multi-21",
+      "category": "multi",
+      "prompt": "I'm in 2B CS. What courses should I take? Look up CS 246, CS 245, MATH 239, STAT 231, and a Humanities elective. Show prereqs, ratings, and whether they have open sections.",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "live_api_lookup",
+          "breadth_category_search"
+        ],
+        "answer_contains": [
+          [
+            "CS 246"
+          ],
+          [
+            "prerequisite",
+            "prereq"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multi-22",
+      "category": "multi",
+      "prompt": "I need to take CS 341. What are its prereqs? Are they hard? What do students say about the course and its professors?",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup",
+          "search_course_reviews",
+          "professor_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 341"
+          ],
+          [
+            "prerequisite",
+            "prereq"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "multi-23",
+      "category": "multi",
+      "prompt": "What's the difference between taking CS 136 vs CS 146? Which one should I take if I got 85% in CS 135?",
+      "expect": {
+        "tools_any": [
+          "sql_course_lookup"
+        ],
+        "answer_contains": [
+          [
+            "CS 136"
+          ],
+          [
+            "CS 146"
+          ]
+        ]
+      }
+    }
+  ]
+}

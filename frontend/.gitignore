@@ -1,0 +1,53 @@
+# Dependencies and build output
+node_modules
+dist
+dist-demo
+.build-report
+*.tsbuildinfo
+
+# Test output (Playwright writes its traces and failure screenshots into test-results)
+coverage
+playwright-report
+test-results
+blob-report
+
+# Screenshots taken by hand or by a script, and caches outside node_modules (Vite's and
+# tsc's build info live in node_modules)
+/screenshots
+/shots
+.eslintcache
+.cache
+
+# Logs and process files
+logs
+*.log
+*.pid
+
+# Local environment. Every .env file is ignored, whatever its suffix, so a key cannot be
+# committed by accident. The two tracked files hold no secrets.
+.env*
+!.env.example
+!.env.demo
+*.local
+.vercel
+
+# Third-party checkout that used to be tracked as a broken gitlink
+antigravity-awesome-skills/
+
+# Editors and OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?
+
+# Secrets never belong in the repository
+.env
+.env.*
+!.env.example
+!.env.demo
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*cookies*.txt

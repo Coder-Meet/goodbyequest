@@ -1,0 +1,64 @@
+{
+  "course_id": "ECON 101",
+  "sections": [
+    {
+      "class_number": 3104,
+      "enrolled": 113,
+      "capacity": 250,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 3105,
+      "enrolled": 147,
+      "capacity": 250,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 3850,
+      "enrolled": 99,
+      "capacity": 250,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 3515,
+      "enrolled": 100,
+      "capacity": 250,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 3593,
+      "enrolled": 47,
+      "capacity": 65,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 8462,
+      "enrolled": 47,
+      "capacity": 65,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 7622,
+      "enrolled": 260,
+      "capacity": 500,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    }
+  ],
+  "source": "live",
+  "data_age_seconds": 0.0,
+  "last_refreshed": "2026-11-19T14:45:49.196315+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "thread_id": 107,
+  "title": "Schedule AI — Plan A – afternoons free, co-op backup with every CS 341 tut",
+  "is_locked": false,
+  "messages_remaining": 20,
+  "messages": [
+    {
+      "id": 471,
+      "role": "user",
+      "content": "Add the CS 341 tutorial and test sections that fit around my lecture.",
+      "created_at": "2026-11-27 18:20:34.864540+00:00",
+      "status": "error"
+    },
+    {
+      "id": 472,
+      "role": "assistant",
+      "content": "I encountered an error: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.. Please try again.",
+      "created_at": "2026-11-27 18:20:51.367925+00:00",
+      "status": "error"
+    }
+  ]
+}

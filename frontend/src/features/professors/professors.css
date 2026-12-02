@@ -1,0 +1,437 @@
+/*
+ * The professor page's own layout (DESIGN-SPEC f Professor; design/final professor.html and its
+ * watchlist-settings-brand.css "professor" block, with the shared chapter, strip and review rules of
+ * styles.css). It loads with the page's chunk, so no other page pays for it. Colours, type and
+ * spacing are the design system's tokens.
+ */
+
+/* ---------- the header: kicker, name, facts; the two headline figures at the right ---------- */
+.pf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
+  align-items: end;
+  padding: 32px var(--margin) 28px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.pf-hero__h {
+  display: grid;
+  gap: 8px;
+}
+.pf-hero__name {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-weight: 450;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.pf-hero__dept {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+.pf-photo {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 16px;
+  object-fit: cover;
+  background: hsl(var(--muted));
+  box-shadow: inset 0 0 0 1px hsl(var(--border));
+}
+.pf-facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  border-top: 1px solid hsl(var(--border));
+}
+.pf-facts > div {
+  padding: 10px 24px 0 0;
+  margin-right: 24px;
+  border-right: 1px solid hsl(var(--border));
+}
+.pf-facts > div:last-child {
+  margin-right: 0;
+  border-right: 0;
+}
+.pf-facts dt {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+}
+.pf-facts dd {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.pf-score {
+  display: flex;
+  align-items: stretch;
+}
+.pf-score > li {
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  min-width: 190px;
+  padding: 0 0 2px 24px;
+  border-left: 1px solid hsl(var(--border));
+}
+.pf-score > li[data-none] {
+  min-width: 170px;
+}
+.pf-score__n {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-size: 2.5rem;
+  line-height: 0.95;
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pf-score__k {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.pf-score > li[data-none] .pf-score__k {
+  margin-top: 0;
+}
+
+/* ---------- the anchor strip and the chapters (styles.css .toc, .chap) ---------- */
+.pf-toc {
+  position: sticky;
+  /* Under the page head, and under the offline strip while it shows (PageOfflineStrip). */
+  top: calc(56px + var(--offline-strip, 0px));
+  z-index: 12;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 var(--margin);
+  background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  scrollbar-width: none;
+}
+.pf-toc a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  white-space: nowrap;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--duration-fast),
+    border-color var(--duration-base) var(--ease-travel);
+}
+.pf-toc a:focus-visible {
+  outline-offset: -2px;
+}
+.pf-toc a[aria-current] {
+  color: hsl(var(--foreground));
+  border-bottom-color: hsl(var(--ink));
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-toc a:hover {
+    color: hsl(var(--foreground));
+  }
+}
+.pf-chap {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-areas: "note head" "note body";
+  grid-template-rows: auto 1fr;
+  column-gap: 28px;
+  padding: 28px var(--margin) 8px;
+  border-bottom: 1px solid hsl(var(--border));
+  scroll-margin-top: calc(110px + var(--offline-strip, 0px));
+}
+.pf-chap__head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid hsl(var(--ink));
+}
+.pf-chap__note {
+  grid-area: note;
+  padding-top: 2px;
+}
+.pf-chap__body {
+  grid-area: body;
+  min-width: 0;
+  padding-bottom: 20px;
+}
+
+/* ---------- ratings: one block per source ---------- */
+.pf-srcs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  padding-top: 16px;
+}
+.pf-src {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.pf-src > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+.pf-src--none > p {
+  padding-top: 8px;
+  border-top: 1px solid hsl(var(--border));
+}
+.pf-bar-row {
+  display: grid;
+  grid-template-columns: 80px minmax(72px, 1fr) 40px 146px;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.pf-bar {
+  position: relative;
+  height: 10px;
+  background: hsl(var(--border));
+}
+.pf-bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: hsl(var(--foreground));
+}
+/* Difficulty is a position, not a fill: higher is harder, so it is never drawn like the "more is better" bars. */
+.pf-diff {
+  position: relative;
+  min-height: 56px;
+}
+.pf-scale {
+  position: relative;
+  align-self: center;
+  height: 10px;
+  margin-top: -12px;
+  background: linear-gradient(hsl(var(--border)), hsl(var(--border))) 0 50% / 100% 2px no-repeat;
+}
+.pf-scale > i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 4px;
+  background: hsl(var(--foreground));
+}
+.pf-scale__ends {
+  position: absolute;
+  top: 16px;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  line-height: 14px;
+}
+
+/* ---------- courses: a ruled sheet of rows, each opening its course ---------- */
+.pf-courses {
+  border-top: 2px solid hsl(var(--ink));
+  background: hsl(var(--card));
+}
+.pf-crow {
+  position: relative;
+  display: grid;
+  /* The plan cell keeps its line up to half the row, then wraps: a schedule's name is the student's own. */
+  grid-template-columns: 96px minmax(0, 1fr) fit-content(50%) 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 12px;
+  border-bottom: 1px solid hsl(var(--border));
+  transition: background-color var(--duration-fast);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-crow:hover {
+    background: hsl(var(--muted));
+  }
+  .pf-crow:hover .pf-crow__code {
+    color: hsl(var(--link));
+  }
+}
+/* The code's link is stretched over the row, and so is its focus ring, including the row's 1px rule. */
+.pf-crow__code::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+}
+.pf-crow__code:focus-visible {
+  outline: none;
+}
+.pf-crow__code:focus-visible::after {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+.pf-crow__plan {
+  overflow-wrap: anywhere;
+}
+.pf-swatch {
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  /* Centred on the first 18px line of the plan's words, which may wrap. */
+  margin-top: 3px;
+  background: hsl(var(--cf));
+  box-shadow: inset 0 0 0 1.5px hsl(var(--cd));
+}
+
+/* ---------- reviews ---------- */
+.pf-review {
+  display: grid;
+  gap: 8px;
+  max-width: 72ch;
+  padding: 16px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* ---------- not found and failed ---------- */
+.pf-miss {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: 760px;
+  padding: 64px var(--margin) 96px;
+}
+
+@media (max-width: 1199px) {
+  .pf-srcs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 1023px) {
+  .pf-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-score > li:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .pf-chap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "note" "body";
+    grid-template-rows: none;
+  }
+  .pf-chap__note {
+    padding: 10px 0 12px;
+  }
+}
+
+/* ---------- phones: the name, then the figures, then the facts; bars with the word under them ---------- */
+@media (max-width: 767px) {
+  .pf-hero {
+    gap: 20px;
+    padding-top: 20px;
+  }
+  .pf-hero__txt {
+    display: contents;
+  }
+  .pf-hero__h {
+    order: 1;
+  }
+  .pf-hero__dept {
+    order: 2;
+    margin-top: -8px;
+  }
+  .pf-score {
+    order: 3;
+  }
+  .pf-facts {
+    order: 4;
+    margin-top: 0;
+  }
+  .pf-hero__name {
+    font-size: 3rem;
+  }
+  .pf-facts > div {
+    width: 50%;
+    margin: 0;
+    padding: 10px 12px 10px 0;
+    border-right: 0;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .pf-score > li {
+    flex: 1;
+    min-width: 0;
+    padding-left: 16px;
+  }
+  .pf-score > li[data-none] {
+    min-width: 0;
+  }
+  .pf-score__n {
+    font-size: 3rem;
+  }
+  .pf-toc {
+    top: var(--offline-strip, 0px);
+  }
+  .pf-chap {
+    padding-top: 22px;
+    scroll-margin-top: calc(44px + var(--offline-strip, 0px));
+  }
+  /* The prototype's body is `display: contents` on phones, so its bottom padding goes with it. */
+  .pf-chap__body {
+    padding-bottom: 0;
+  }
+  .pf-bar-row {
+    grid-template-columns: 80px minmax(60px, 1fr) 36px;
+    gap: 4px 10px;
+    padding: 8px 0;
+  }
+  .pf-bar-row > :last-child {
+    grid-column: 1 / -1;
+    padding-left: 90px;
+  }
+  .pf-diff {
+    min-height: 64px;
+  }
+  .pf-diff > :last-child {
+    padding-top: 10px;
+  }
+  .pf-crow {
+    grid-template-columns: 76px minmax(0, 1fr) 16px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .pf-crow__plan {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .pf-crow__plan:empty {
+    display: none;
+  }
+  /* The review's course code is a quiet text link: a 44px target on phones (spec j), centred on it. */
+  .pf-review__course {
+    position: relative;
+  }
+  .pf-review__course::after {
+    content: "";
+    position: absolute;
+    inset: 50% -8px auto;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+  .pf-crow > svg {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .pf-miss {
+    padding-top: 40px;
+  }
+}

@@ -1,0 +1,390 @@
+/*
+ * The course page's own layout (DESIGN-SPEC f Course, m.4, m.7; design/final course.html, its
+ * _src/css/2-app.css section 7, 4-spec.css and additions.css). It loads with the page's chunk, so no
+ * other page pays for it. Colours, type and spacing are the design system's tokens.
+ */
+
+/* ---------- the header: the course's field by day and its deep at night; plain when in no schedule ---------- */
+.cd-hero {
+  --cf: var(--muted);
+  --cd: var(--foreground);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: end;
+  padding: 28px var(--margin) 24px;
+  background: hsl(var(--cf));
+  color: hsl(var(--cd));
+}
+.dark .cd-hero[data-coloured] {
+  background: hsl(var(--cd));
+  color: hsl(var(--cf));
+}
+.cd-hero__code,
+.cd-hero__title {
+  display: block;
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  text-wrap: balance;
+}
+.cd-hero__code {
+  font-weight: 450;
+  font-size: clamp(3.5rem, 6.4vw, 5.75rem);
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+}
+.cd-hero__title {
+  margin-top: 4px;
+  font-weight: 520;
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+/* A fact never outgrows the header: the plan's name (up to 60 characters, maybe with no space) ends
+   in an ellipsis inside its fact (CourseHero) instead of running past the screen's edge. */
+.cd-facts {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-top: 24px;
+  border-top: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+.cd-facts > div {
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 24px 0 0;
+  margin-right: 24px;
+  border-right: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+}
+.cd-facts > div:last-child {
+  margin-right: 0;
+  border-right: 0;
+}
+.cd-facts dt {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+.cd-facts dd {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+/* "Not offered": the dashed mark drawn in the header's ink, 3:1 or more on its ground. */
+.cd-facts [data-tone="unknown"] {
+  outline-color: currentColor;
+}
+/* Skeleton bars in the header's own ink, so they read on every ground in both themes. */
+.cd-bar {
+  display: block;
+  height: 10px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.cd-bar--title {
+  height: 26px;
+  width: min(300px, 70%);
+  margin-top: 10px;
+}
+.cd-bar--value {
+  margin-top: 6px;
+}
+
+/* The meeting field: five days by half hours, lit where the course meets. */
+.cd-field {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+.cd-field svg {
+  width: 240px;
+  height: 168px;
+}
+/* It names the plan, so a long name with no space breaks inside the caption's 240px. */
+.cd-field figcaption {
+  max-width: 240px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.cd-field rect {
+  fill: currentColor;
+}
+.cd-field .u {
+  fill-opacity: 0.15;
+}
+.cd-hero:not([data-coloured]) .cd-field .u {
+  fill: hsl(var(--border));
+  fill-opacity: 1;
+}
+.cd-field .l {
+  transition: opacity var(--duration-fast);
+}
+.cd-field .l[data-tone="dim"] {
+  opacity: 0.38;
+}
+.cd-field .l[data-tone="faint"] {
+  opacity: 0.22;
+}
+
+/* ---------- not offered in the term ---------- */
+.cd-noff {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: start;
+  padding: 16px var(--margin) 18px;
+  background: hsl(var(--card));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.cd-noff > :first-child {
+  padding-top: 7px;
+}
+.cd-noff__text {
+  grid-column: 2;
+  max-width: 68ch;
+}
+.cd-noff__acts {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 16px;
+}
+
+/* ---------- the description, the anchor strip and the chapters ---------- */
+.cd-intro {
+  display: grid;
+  gap: 12px;
+  max-width: calc(720px + 2 * var(--margin));
+  padding: 24px var(--margin) 8px;
+}
+.cd-toc {
+  position: sticky;
+  /* Under the page head, and under the offline strip while it shows (PageOfflineStrip). */
+  top: calc(56px + var(--offline-strip, 0px));
+  z-index: 12;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 0 var(--margin);
+  background: hsl(var(--background));
+  border-bottom: 1px solid hsl(var(--border));
+  scrollbar-width: none;
+}
+.cd-toc a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 10px;
+  color: hsl(var(--muted-foreground));
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  outline-offset: -2px;
+  transition:
+    color var(--duration-fast),
+    border-color var(--duration-base) var(--ease-travel);
+}
+.cd-toc a[aria-current] {
+  color: hsl(var(--foreground));
+  border-bottom-color: hsl(var(--ink));
+}
+@media (hover: hover) and (pointer: fine) {
+  .cd-toc a:hover {
+    color: hsl(var(--foreground));
+  }
+}
+.cd-chap {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-areas: "note head" "note body";
+  grid-template-rows: auto 1fr;
+  column-gap: 28px;
+  padding: 28px var(--margin) 8px;
+  border-bottom: 1px solid hsl(var(--border));
+  scroll-margin-top: calc(100px + var(--offline-strip, 0px));
+}
+.cd-chap__head {
+  grid-area: head;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid hsl(var(--ink));
+}
+.cd-chap__note {
+  grid-area: note;
+  padding-top: 2px;
+}
+.cd-chap__body {
+  grid-area: body;
+  min-width: 0;
+  padding-bottom: 20px;
+}
+
+/* ---------- inside the chapters ---------- */
+.cd-kvs > div {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.cd-kvs dt {
+  font-weight: 500;
+}
+.cd-kvs dd {
+  max-width: 68ch;
+}
+.cd-bars {
+  max-width: 640px;
+}
+.cd-profs {
+  --cd-cols: minmax(150px, 1.2fr) 56px 56px 72px 64px minmax(200px, 2fr);
+}
+.cd-profs__rmp {
+  padding-left: 12px;
+}
+.cd-more {
+  --cd-cols: 96px minmax(0, 1fr) 52px 52px 60px;
+}
+/* A whole row opens its course: the code's link is stretched over the row, and so is its focus ring.
+   It reaches over the row's 1px bottom rule too, so a 44px row is a 44px target (G-23). */
+.cd-more__link::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1px;
+}
+.cd-more__link:focus-visible {
+  outline: none;
+}
+.cd-more__link:focus-visible::after {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: -2px;
+}
+.cd-review {
+  display: grid;
+  gap: 8px;
+  max-width: 72ch;
+  padding: 16px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* ---------- loading and the two misses ---------- */
+.cd-skel {
+  margin: 0 var(--margin);
+  border-top: 2px solid hsl(var(--ink));
+}
+.cd-miss {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  max-width: 760px;
+  padding: 64px var(--margin) 96px;
+}
+
+/* ---------- up to 1439px: the margin note goes above its chapter ----------
+   Beside it, the 220px note leaves the sections table narrower than the section row's seven columns
+   (862px at least), whose actions then spill past the table's edge. */
+@media (max-width: 1439px) {
+  .cd-chap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "note" "body";
+    grid-template-rows: none;
+  }
+  .cd-chap__note {
+    padding: 10px 0 12px;
+  }
+}
+
+/* ---------- phones (DESIGN-SPEC f, Course, phone) ---------- */
+@media (max-width: 767px) {
+  .cd-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+    padding-top: 20px;
+  }
+  .cd-hero__text {
+    display: contents;
+  }
+  .cd-hero__code {
+    font-size: 3.5rem;
+  }
+  .cd-facts {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+  .cd-facts > div {
+    width: 50%;
+    margin: 0;
+    padding: 10px 12px 10px 0;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  }
+  .cd-field {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .cd-field svg {
+    width: 110px;
+    height: 78px;
+  }
+  .cd-field figcaption {
+    display: none;
+  }
+  .cd-noff {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 14px var(--margin) 16px;
+  }
+  .cd-noff__acts {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-content: flex-start;
+    padding-top: 8px;
+  }
+  .cd-noff__acts > :first-child {
+    width: 100%;
+  }
+  .cd-toc {
+    top: var(--offline-strip, 0px);
+  }
+  .cd-chap {
+    padding-top: 22px;
+    scroll-margin-top: calc(44px + var(--offline-strip, 0px));
+  }
+  /* One line, as the prototype's head: the heading and the seats' age wrap within it, so the
+     wider "Refreshing…" does not push the control onto a line of its own. */
+  .cd-chap__head {
+    flex-wrap: nowrap;
+  }
+  .cd-kvs > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .cd-profs {
+    --cd-cols: minmax(0, 1fr) 44px 44px 64px;
+  }
+  .cd-profs [role="row"] {
+    row-gap: 4px;
+    padding-block: 8px;
+  }
+  .cd-profs__count {
+    display: none;
+  }
+  .cd-profs__rmp {
+    grid-column: 1 / -1;
+    padding-left: 0;
+  }
+  .cd-more {
+    --cd-cols: 64px minmax(0, 1fr) 36px 36px 48px;
+  }
+  .cd-more [role="row"] {
+    column-gap: 8px;
+    min-height: 44px;
+  }
+}

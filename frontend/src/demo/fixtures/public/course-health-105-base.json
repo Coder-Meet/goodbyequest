@@ -1,0 +1,35 @@
+{
+  "course_id": "HEALTH 105",
+  "title": "Mental Health Literacy",
+  "description": "This course will introduce students to mental health and wellness across the life span, with an emphasis on the post-secondary age group. HEALTH105 considers mental health within the broader spectrum of health in our changing world. Through this course, students will increase their ability to recognize, manage, and strengthen mental health. Students will develop greater awareness of their own mental health and wellness through the application of the knowledge and skills learned in this course. In addition to considering mental health at the individual level, this course will focus on how to foster a culture of support and caring in community. This course is not intended to be a substitute for counselling.",
+  "credits": null,
+  "faculty": "HEALTH",
+  "prerequisites": "Antireq: AHS 105",
+  "antirequisites": null,
+  "corequisites": null,
+  "breadth_category": "Applied Science",
+  "rating_liked": 3.4,
+  "rating_easy": 3.9,
+  "rating_useful": 2.6,
+  "review_count": 51,
+  "sections": [
+    {
+      "id": 2927,
+      "course_id": "HEALTH 105",
+      "section_code": "81",
+      "component": "81",
+      "professor": "TBA",
+      "day_pattern": null,
+      "start_time": null,
+      "end_time": null,
+      "location": "ONLN ONLINE",
+      "seats_current": 244,
+      "seats_capacity": 300,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": null,
+      "date_end": null
+    }
+  ]
+}

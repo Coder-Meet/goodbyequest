@@ -1,0 +1,11 @@
+{
+  "terms": [
+    {
+      "term_code": "1271",
+      "label": "Winter 2027",
+      "is_default": true,
+      "is_active": true
+    }
+  ],
+  "current_term": "1271"
+}

@@ -1,0 +1,229 @@
+/*
+ * The Schedule page's own layout (DESIGN-SPEC e Course block, f Schedule, m.1, m.5; design/final
+ * schedule.html, _src/css/2-app.css section 8 and additions.css). It loads with the page's chunk, so
+ * no other page pays for it. Colours, type and spacing are the design system's tokens; a block's
+ * course colour arrives as `data-c` (1 to 8) and is read through --cf (field), --cd (deep, the text
+ * on the field) and --co (the outline of an unfilled block: deep by day, the field at night).
+ */
+
+[data-c="1"] { --cf: var(--c1); --cd: var(--c1-deep); --co: var(--c1-line); }
+[data-c="2"] { --cf: var(--c2); --cd: var(--c2-deep); --co: var(--c2-line); }
+[data-c="3"] { --cf: var(--c3); --cd: var(--c3-deep); --co: var(--c3-line); }
+[data-c="4"] { --cf: var(--c4); --cd: var(--c4-deep); --co: var(--c4-line); }
+[data-c="5"] { --cf: var(--c5); --cd: var(--c5-deep); --co: var(--c5-line); }
+[data-c="6"] { --cf: var(--c6); --cd: var(--c6-deep); --co: var(--c6-line); }
+[data-c="7"] { --cf: var(--c7); --cd: var(--c7-deep); --co: var(--c7-line); }
+[data-c="8"] { --cf: var(--c8); --cd: var(--c8-deep); --co: var(--c8-line); }
+
+.sc {
+  --sc-gutter: 56px;
+  --sc-hatch: repeating-linear-gradient(-45deg, hsl(var(--conflict)) 0 2px, transparent 2px 5px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sc-panel, 344px);
+  align-items: start;
+}
+.sc-main { min-width: 0; padding: 0 var(--margin) 32px; }
+
+/* ---------- the calendar bar ---------- */
+.sc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; min-height: 56px; padding: 6px 0; }
+.sc-bar > div { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sc-bar__today { margin-left: 12px; }
+
+/* ---------- the week and the day ---------- */
+.sc-cal { --hour: 56px; position: relative; background: hsl(var(--calendar)); border-top: 2px solid hsl(var(--ink)); }
+.sc-cal__head,
+.sc-cal__body { display: grid; grid-template-columns: var(--sc-gutter) var(--sc-cols); }
+.sc-cal__head { position: sticky; top: var(--sc-sticky, 56px); z-index: 6; background: hsl(var(--calendar)); border-bottom: 1px solid hsl(var(--border)); }
+.sc-day { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 44px; padding: 12px 10px 8px; border-left: 1px solid hsl(var(--border)); }
+.sc-day > b { font-weight: 600; }
+.sc-day > small { width: 100%; font-size: 0.75rem; line-height: 1rem; font-weight: 500; color: hsl(var(--destructive)); }
+.sc-day > small[data-tone="added"] { color: hsl(var(--muted-foreground)); }
+.sc-cal__body { position: relative; height: calc(var(--hours) * var(--hour)); }
+.sc-cal__lines {
+  position: absolute;
+  inset: 0 0 0 var(--sc-gutter);
+  pointer-events: none;
+  background-image: linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--rule-faint)) 1px, transparent 1px),
+    linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 100% var(--hour), 100% var(--hour), calc(100% / var(--days)) 100%;
+  background-position: 0 0, 0 calc(var(--hour) / 2), 0 0;
+}
+.sc-gutter { position: relative; }
+.sc-gutter span {
+  position: absolute;
+  right: 8px;
+  top: calc(var(--i) * var(--hour) - 1px);
+  transform: translateY(-50%);
+  padding: 2px 0;
+  background: hsl(var(--calendar));
+  font: 12px/1 var(--font-mono);
+  color: hsl(var(--subtle));
+}
+.sc-gutter span:first-child { top: 3px; transform: none; }
+.sc-col { position: relative; min-width: 0; }
+
+.sc-blk {
+  position: absolute;
+  top: calc(var(--start) / 60 * var(--hour) + 1px);
+  height: calc(var(--dur) / 60 * var(--hour) - 2px);
+  display: grid;
+  align-content: start;
+  /* A line is never squeezed below its own height: Block.tsx prints only the lines that fit (lib/blockLines.ts). */
+  grid-auto-rows: max-content;
+  gap: 0;
+  padding: 5px 8px 5px 10px;
+  z-index: 2;
+  overflow: visible;
+  text-align: left;
+  background: hsl(var(--cf));
+  color: hsl(var(--cd));
+  transition: box-shadow var(--duration-fast) var(--ease-settle), transform var(--duration-base) var(--ease-settle);
+}
+.sc-blk > span:not(.sc-pop) { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.75rem; line-height: 15px; }
+.sc-blk span.sc-blk__code { font-family: var(--font-mono); font-weight: 600; font-size: 13px; line-height: 16px; }
+.sc-blk__sec { font-family: var(--font-mono); font-weight: 500; }
+.sc-blk__prop { font-weight: 600; }
+.sc-blk[data-type="TUT"] { border-top-right-radius: var(--corner-tut); }
+.sc-blk[data-type="LAB"]::before,
+.sc-blk[data-type="SEM"]::before { content: ""; position: absolute; top: 0; right: 0; width: 14px; height: 14px; pointer-events: none; }
+.sc-blk[data-type="LAB"]::before {
+  background: linear-gradient(to bottom left, hsl(var(--calendar)) 50%, hsl(var(--cd)) 50%, hsl(var(--cd)) calc(50% + 1px), transparent calc(50% + 1px));
+}
+.sc-blk[data-type="SEM"]::before { background: hsl(var(--calendar)); box-shadow: -1px 1px 0 hsl(var(--cd)); }
+.sc-blk[data-type="TST"] { background: hsl(var(--calendar)); color: hsl(var(--foreground)); outline: 1.5px dashed hsl(var(--co)); outline-offset: -1.5px; }
+.sc-blk[data-proposed] { z-index: 3; background: transparent; color: hsl(var(--foreground)); outline: 2px dashed hsl(var(--co)); outline-offset: -2px; }
+/* A 2px ring of calendar ground between the field and the red keeps the conflict ring readable on every colour. */
+.sc-blk[data-conflict] { outline: 2px solid hsl(var(--conflict)); outline-offset: 2px; }
+.sc-blk[data-hatch] { background-repeat: no-repeat; background-size: 7px calc(100% - 4px); }
+.sc-blk[data-hatch="r"] { padding-right: 12px; background-image: var(--sc-hatch); background-position: right 2px top 2px; }
+/* Text keeps 3px clear of a hatch on either side, so a half's code fits at 1280px. */
+.sc-blk[data-hatch="l"] { padding-left: 12px; background-image: var(--sc-hatch); background-position: left 2px top 2px; }
+.sc-blk[data-hatch="lr"] { padding: 5px 12px; background-image: var(--sc-hatch), var(--sc-hatch); background-position: left 2px top 2px, right 2px top 2px; }
+.sc-blk[data-narrow] > span:not(.sc-pop) { white-space: normal; word-spacing: 100vw; }
+.sc-blk:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; z-index: 8; }
+.sc-blk:active { transform: scale(0.98); }
+@media (hover: hover) and (pointer: fine) {
+  .sc-blk:hover { z-index: 8; box-shadow: inset 0 0 0 2px hsl(var(--cd)); }
+  .sc-blk[data-proposed]:hover,
+  .sc-blk[data-type="TST"]:hover { box-shadow: inset 0 0 0 1px hsl(var(--co)); }
+}
+.sc-col > [data-tag] { position: absolute; z-index: 5; transform: translateX(-50%); }
+.sc-col > [data-pen] { position: absolute; z-index: 5; pointer-events: none; }
+
+/* Hover pays out the block's detail without opening it; focus shows the same (spec e, h). */
+.sc-pop {
+  position: absolute;
+  top: -4px;
+  left: calc(100% + 8px);
+  z-index: 20;
+  width: 248px;
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+  line-height: 18px;
+  color: hsl(var(--popover-foreground));
+  background: hsl(var(--popover));
+  box-shadow: var(--shadow-float);
+  white-space: normal !important;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-leave), transform var(--duration-fast) var(--ease-leave);
+}
+.sc-blk[data-flip] .sc-pop { left: auto; right: calc(100% + 8px); }
+.sc-blk:focus-visible .sc-pop { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .sc-blk:hover .sc-pop { opacity: 1; transform: none; transition-timing-function: var(--ease-settle); transition-duration: var(--duration-base); }
+}
+@media (hover: none) { .sc-pop { display: none; } }
+
+/* Day: one wide column, each block prints its detail in place. */
+.sc-cal[data-view="day"] .sc-blk { gap: 2px; padding: 7px 12px; }
+.sc-cal[data-view="day"] .sc-blk > span:not(.sc-pop) { font-size: 0.8125rem; line-height: 18px; }
+.sc-cal[data-view="day"] .sc-blk[data-short] { gap: 0; padding-top: 4px; padding-bottom: 2px; overflow: hidden; }
+
+/* The compact week on phones (spec m.5): a 44px hour gutter, codes on two lines. */
+.sc-cal[data-compact] { --hour: 40px; --sc-gutter: 44px; }
+.sc-cal[data-compact] .sc-day { gap: 4px; min-height: 36px; padding: 8px 4px 6px; }
+/* The phone's week has no room for day notes; the ring, the hatch and the 01 tag say it on the blocks. */
+.sc-cal[data-compact] .sc-day > small { display: none; }
+.sc-cal[data-compact] .sc-blk { padding: 2px 3px 2px 5px; }
+.sc-cal[data-compact] .sc-blk > span:not(.sc-pop) { white-space: normal; word-spacing: 100vw; font-size: 12px; line-height: 13px; }
+.sc-cal[data-compact] .sc-gutter span { right: 4px; }
+/* A half or a phone block too short for the code's two lines prints it on one. */
+.sc-cal .sc-blk[data-wrap="none"] > span.sc-blk__code { white-space: nowrap; word-spacing: normal; }
+
+/* ---------- loading, error and the hours notice keep the ruled week in place ---------- */
+.sc-cal[aria-busy="true"] .sc-cal__body { opacity: 0.6; }
+.sc-float { position: absolute; z-index: 7; top: 64px; left: calc(var(--sc-gutter) + 16px); }
+.sc-float[role="alert"], .sc-float[role="status"] { top: 16px; }
+.sc-float[role="alert"] { right: 16px; box-shadow: var(--shadow-float); }
+.sc-note { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 44px; padding: 8px var(--margin) 8px var(--sc-gutter); border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--calendar)); }
+
+/* ---------- the shelf and the legend ---------- */
+.sc-shelf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 0 10px var(--sc-gutter); background: hsl(var(--calendar)); border-top: 1px solid hsl(var(--border)); border-bottom: 1px solid hsl(var(--border)); }
+.sc-shelf > h3 { width: var(--sc-gutter); margin-left: calc(-1 * var(--sc-gutter)); padding-right: 8px; text-align: right; line-height: 14px; }
+.sc-shelf > p { flex-basis: 100%; }
+.sc-sblk { display: grid; grid-template-columns: auto auto; gap: 0 12px; align-items: baseline; min-height: 44px; padding: 6px 12px; text-align: left; background: hsl(var(--cf)); color: hsl(var(--cd)); transition: box-shadow var(--duration-fast); }
+.sc-sblk > :nth-child(3) { grid-column: 1; grid-row: 2; }
+.sc-sblk > :nth-child(4) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+@media (hover: hover) and (pointer: fine) { .sc-sblk:hover { box-shadow: inset 0 0 0 2px hsl(var(--cd)); } }
+.sc-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 0 0 var(--sc-gutter); }
+.sc-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.sc-legend > p { flex-basis: 100%; }
+.sc-lg { display: inline-block; flex: none; width: 24px; height: 18px; background: hsl(var(--subtle)); }
+.sc-lg[data-kind="TUT"] { border-top-right-radius: 9px; }
+.sc-lg[data-kind="LAB"] { clip-path: polygon(0 0, 15px 0, 100% 9px, 100% 100%, 0 100%); }
+.sc-lg[data-kind="SEM"] { clip-path: polygon(0 0, 15px 0, 15px 9px, 100% 9px, 100% 100%, 0 100%); }
+.sc-lg[data-kind="TST"] { background: hsl(var(--calendar)); outline: 1.5px dashed hsl(var(--muted-foreground)); outline-offset: -1.5px; }
+.sc-lg[data-kind="conflict"] { background: var(--sc-hatch); outline: 2px solid hsl(var(--conflict)); outline-offset: -2px; }
+.sc-lg[data-kind="proposed"] { background: transparent; outline: 2px dashed hsl(var(--muted-foreground)); outline-offset: -2px; }
+
+/* ---------- the phone agenda ---------- */
+.sc-dayseg { display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); border-top: 2px solid hsl(var(--ink)); border-bottom: 1px solid hsl(var(--border)); }
+.sc-dayseg > button { display: grid; justify-items: center; gap: 4px; min-height: 64px; padding: 8px 0 6px; border-left: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); }
+.sc-dayseg > button:first-child { border-left: 0; }
+.sc-dayseg > button[aria-selected="true"] { background: hsl(var(--ink)); color: hsl(var(--on-ink)); }
+.sc-dayseg svg { width: 44px; height: 6px; fill: hsl(var(--border)); }
+.sc-dayseg svg .l { fill: currentColor; }
+.sc-arow { position: relative; display: grid; grid-template-columns: 48px 8px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 12px var(--margin); border-top: 1px solid hsl(var(--border)); }
+.sc-arow__sw { align-self: stretch; min-height: 40px; background: hsl(var(--cf)); box-shadow: inset 2px 0 0 hsl(var(--cd)); }
+.sc-arow[data-conflict] { box-shadow: inset 3px 0 0 hsl(var(--conflict)); }
+.sc-arow[data-conflict] .sc-arow__sw { background: repeating-linear-gradient(-45deg, hsl(var(--conflict)) 0 2px, hsl(var(--cf)) 2px 5px); }
+.sc-arow[data-proposed] .sc-arow__sw { background: transparent; box-shadow: none; outline: 2px dashed hsl(var(--co)); outline-offset: -2px; }
+
+/* ---------- the side panel ----------
+   Schedule names and the student's questions are printed all through the panel, and either may be one
+   unbroken 60-character word: every part may break inside a word rather than push the page sideways (G-23). */
+.sc-panel { position: relative; align-self: stretch; min-height: calc(100svh - 56px); border-left: 1px solid hsl(var(--border)); background: hsl(var(--background)); overflow-wrap: anywhere; }
+.sc-psec { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; padding: 14px 16px 16px; border-bottom: 1px solid hsl(var(--border)); }
+.sc-psec > header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.sc-psec > header > h2 { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9375rem; line-height: 1.25rem; font-weight: 600; }
+.sc-psec[data-lead] { border-top: 2px solid hsl(var(--ink)); }
+.sc-resize { position: absolute; top: 0; bottom: 0; left: -4px; width: 8px; z-index: 9; cursor: col-resize; }
+.sc-resize:hover,
+.sc-resize:focus-visible { background: linear-gradient(to right, transparent 3px, hsl(var(--ring)) 3px 5px, transparent 5px); outline: none; }
+
+@media (max-width: 1279px) {
+  .sc { grid-template-columns: minmax(0, 1fr); }
+  .sc-panel { min-height: 0; border-left: 0; border-top: 1px solid hsl(var(--border)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .sc-panel > [data-lead] { grid-row: span 3; }
+  .sc-resize { display: none; }
+}
+
+@media (max-width: 767px) {
+  .sc { --sc-sticky: 0px; }
+  .sc-main { padding: 0 0 16px; }
+  .sc-bar { padding: 4px var(--margin) 8px; }
+  .sc-bar > div { flex: 1 1 100%; }
+  .sc-bar__view { justify-content: space-between; }
+  .sc-bar__today { margin-left: auto; }
+  .sc-shelf { margin-top: 8px; padding: 10px var(--margin); }
+  .sc-shelf > h3 { width: 100%; margin: 0; text-align: left; }
+  .sc-legend { display: none; }
+  .sc-panel { display: block; }
+  .sc-note { grid-template-columns: auto minmax(0, 1fr); padding: 10px var(--margin); }
+  .sc-note > :last-child { grid-column: 2; justify-self: start; }
+  .sc-float { position: static; margin: 12px var(--margin); }
+}

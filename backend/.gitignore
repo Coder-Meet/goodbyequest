@@ -1,0 +1,205 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# pdm
+.pdm.toml
+.pdm-python
+.pdm-build/
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments: every settings file but the documented example
+.env
+.env.*
+!/.env.example
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# IDE settings
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project-specific
+*.log
+logs/
+data/
+temp/
+tmp/
+
+# CourseMatch
+gcp.json
+api_keys.txt
+backend.pid
+backend_run.log
+backup/
+
+# Downloaded outline pages
+outlines_html/
+
+# Local PDFs (reference docs, not code)
+*.pdf
+
+# Skills directories (external, not part of this repo)
+tmp-skills/
+temp-skills/
+
+# Migration / ingest output logs
+migration_output*.txt
+ingest_output*.txt
+ingest_calendar_data.py
+embed_output.log
+full_sync_output.log
+sync_output.log
+sync_schedule_fix.log
+future_offerings.log
+uvicorn*.log
+
+# Test result artifacts (generated, not source)
+tests/ai_test_results*.json
+tests/ai_final_report.json
+tests/ai_test_summary.md
+
+# Sensitive / local-only
+emails.txt
+
+# Diagnostic scripts (one-off)
+check_edges.py
+diag_graph.py
+diag_ratings.py
+script.py
+verify_regulations.py
+
+# Secrets never belong in the repository
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*cookies*.txt

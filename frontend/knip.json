@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "scripts/*.mjs",
+    "scripts/smoke/*.smoke.ts",
+    "src/features/*/testing/{harness,specimen}/main.tsx",
+    "src/features/*/testing/{harness,specimen}/*.mjs"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "scripts/**/*.{ts,mjs}",
+    "e2e/**/*.ts"
+  ],
+  "vitest": {
+    "config": [
+      "vitest.config.ts",
+      "scripts/smoke/vitest.config.ts"
+    ],
+    "entry": [
+      "src/**/*.test.{ts,tsx}",
+      "scripts/**/*.test.ts"
+    ]
+  },
+  "ignoreExportsUsedInFile": {
+    "interface": true,
+    "type": true
+  }
+}

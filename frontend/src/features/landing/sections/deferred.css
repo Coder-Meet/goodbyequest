@@ -1,0 +1,1445 @@
+/*
+ * The landing page's styles for what the second chunk draws: the chapters, the footer and the hero's
+ * pen marks. sections/Deferred.tsx imports this sheet, so it arrives with that chunk, after the first
+ * paint; landing.css holds the rest, in the same order as before the two were split.
+ *
+ * A rule belongs here only when every landing class it names is drawn by the second chunk. A rule
+ * that also names a class of the top line or the hero stays in landing.css, or the first paint
+ * would lose it.
+ */
+
+/* A link in running text, underlined; the link colour on hover. */
+.lp-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--duration-fast);
+}
+
+@media (hover: hover) {
+  .lp-link:hover {
+    color: hsl(var(--link));
+  }
+}
+
+.lp-aside__note {
+  display: block;
+  width: auto;
+  height: 27px;
+}
+
+/* From the note back across the empty Friday morning to the struck "Quest." */
+.lp-aside__arrow {
+  position: absolute;
+  right: calc(100% + 2px);
+  bottom: 10px;
+  width: clamp(96px, 9vw, 132px);
+  height: 64px;
+  transform: scale(-1, -1);
+}
+
+.lp-strike {
+  position: absolute;
+  left: -4%;
+  top: 24%;
+  width: 112%;
+  height: 50%;
+  overflow: visible;
+  color: hsl(var(--pen));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-strike {
+    animation: gq-pen-wipe var(--duration-reveal) var(--ease-settle) 650ms both;
+  }
+  .lp-aside__arrow {
+    animation: gq-pen-wipe var(--duration-pen) var(--ease-settle) 1250ms both;
+  }
+  .lp-aside__note {
+    animation: gq-pen-wipe var(--duration-reveal) var(--ease-settle) 1450ms both;
+  }
+}
+
+/* ---------- one course, one row ---------- */
+
+.lp-features {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding: 96px var(--margin) 64px;
+}
+
+.lp-features__open {
+  grid-column: 1 / span 9;
+  display: grid;
+  gap: 16px;
+  padding-bottom: 40px;
+}
+
+.lp-features__open p {
+  max-width: 60ch;
+}
+
+.lp-keyed {
+  --lp-kpad: 16px;
+  grid-column: 1 / -1;
+}
+
+.lp-keyed__top,
+.lp-clist__head,
+.lp-crow {
+  display: grid;
+  grid-template-columns: var(--code-col, 96px) minmax(0, 1fr) 52px 52px 60px 72px 250px;
+  column-gap: 12px;
+  padding-left: var(--lp-kpad);
+}
+
+.lp-keyed__obj {
+  border-top: 2px solid hsl(var(--ink));
+}
+
+.lp-clist__head {
+  align-items: center;
+  min-height: 32px;
+  border-bottom: 1px solid hsl(var(--border));
+  white-space: nowrap;
+}
+
+.lp-course {
+  position: relative;
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+
+/* A course in a schedule carries its colour as a 6px edge (DESIGN-SPEC e, Course row). */
+.lp-course__edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  box-shadow: inset -1px 0 0 currentColor;
+}
+
+.lp-crow {
+  align-items: center;
+  min-height: 60px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  transition: background-color var(--duration-fast);
+}
+
+.lp-crow__code {
+  align-self: start;
+  padding-top: 2px;
+  transition: color var(--duration-fast);
+}
+
+.lp-crow__title {
+  display: grid;
+  min-width: 0;
+}
+
+.lp-crow__title b {
+  grid-area: 1 / 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+/* The description, and in its place on hover or focus, when the course meets. */
+.lp-crow__desc,
+.lp-crow__meets {
+  grid-area: 2 / 1;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity var(--duration-base) var(--ease-settle);
+}
+
+.lp-crow__desc {
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-crow__meets {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .lp-crow:hover {
+    background: hsl(var(--muted));
+  }
+  .lp-crow:hover .lp-crow__code {
+    color: hsl(var(--link));
+  }
+  .lp-crow:hover .lp-crow__meets {
+    opacity: 1;
+  }
+  .lp-crow:hover .lp-crow__desc {
+    opacity: 0;
+  }
+}
+
+.lp-crow:focus-within .lp-crow__meets {
+  opacity: 1;
+}
+
+.lp-crow:focus-within .lp-crow__desc {
+  opacity: 0;
+}
+
+.lp-crow__rating,
+.lp-crow__reviews {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.lp-crow__reviews {
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-crow__m {
+  display: none;
+}
+
+.lp-crow__secs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lp-crow__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* The sections, under the course's text. */
+.lp-secs {
+  --lp-seats-col: 88px;
+  margin-left: calc(var(--lp-kpad) + var(--code-col, 96px) + 12px);
+  padding-bottom: 8px;
+}
+
+.lp-secs__head,
+.lp-sec {
+  display: grid;
+  grid-template-columns: 84px 48px minmax(150px, 180px) minmax(120px, 1fr) var(--lp-seats-col) 100px 200px;
+  column-gap: 12px;
+  align-items: center;
+}
+
+.lp-secs__head {
+  min-height: 30px;
+  border-bottom: 1px solid hsl(var(--border));
+  white-space: nowrap;
+}
+
+.lp-sec {
+  position: relative;
+  min-height: 40px;
+  border-bottom: 1px solid hsl(var(--rule-faint));
+}
+
+.lp-sec:last-child {
+  border-bottom: 0;
+}
+
+/* A planned section's 3px edge in its course's colour. */
+.lp-sec__edge {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+}
+
+.lp-sec__when {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.lp-sec__where {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-sec__seats {
+  justify-self: end;
+}
+
+.lp-sec__act {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.lp-inplan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lp-inplan i {
+  width: 12px;
+  height: 12px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.lp-secs__note {
+  display: none;
+}
+
+/* The key: notes tied to the row's columns by a 1px ink rule with a 5px end mark. */
+.lp-keyed__bottom {
+  display: grid;
+  grid-template-columns: 84px 48px minmax(150px, 180px) minmax(120px, 1fr) 88px 100px 200px;
+  column-gap: 12px;
+  margin-left: calc(var(--lp-kpad) + var(--code-col, 96px) + 12px);
+}
+
+.lp-key {
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  padding: 0 0 12px 10px;
+  border-left: 1px solid hsl(var(--ink));
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-key b {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.lp-key::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  bottom: 0;
+  width: 5px;
+  height: 5px;
+  background: hsl(var(--ink));
+}
+
+.lp-keyed__bottom .lp-key {
+  align-content: start;
+  padding: 12px 0 0 10px;
+}
+
+.lp-keyed__bottom .lp-key::after {
+  top: 0;
+  bottom: auto;
+}
+
+.lp-key--catalogue {
+  grid-column: 1 / span 2;
+  max-width: 46ch;
+}
+.lp-key--ratings {
+  grid-column: 3 / span 4;
+}
+.lp-key--summary {
+  grid-column: 7;
+}
+.lp-key--section {
+  grid-column: 1 / span 2;
+}
+.lp-key--when {
+  grid-column: 3;
+}
+.lp-key--where {
+  grid-column: 4;
+  max-width: 30ch;
+}
+.lp-key--seats {
+  grid-column: 5 / span 2;
+}
+.lp-key--act {
+  grid-column: 7;
+}
+
+/* What assistive tech reads at every width; under 1100px it is also what everyone sees. */
+.lp-keyed__list {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lp-keyed__list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid hsl(var(--border));
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.lp-keyed__list dt {
+  font-weight: 600;
+}
+
+.lp-keyed__list dd {
+  color: hsl(var(--muted-foreground));
+}
+
+/* The advisor reads the same rows. */
+.lp-ask {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding-top: 88px;
+}
+
+.lp-ask__text {
+  position: sticky;
+  top: 24px;
+  grid-column: 1 / span 4;
+  display: grid;
+  gap: 14px;
+}
+
+.lp-ask__text p {
+  max-width: 40ch;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.lp-chat {
+  grid-column: 5 / -1;
+  display: grid;
+  gap: 24px;
+  max-width: 760px;
+}
+
+.lp-turn {
+  display: grid;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.lp-reply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 2px solid hsl(var(--ink));
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.lp-chat__row {
+  display: grid;
+  grid-template-columns: 84px 52px minmax(0, 1fr) 88px;
+  column-gap: 12px;
+  align-items: center;
+  min-height: 40px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-chat__row.type-label {
+  min-height: 30px;
+}
+
+.lp-chat__row:last-child {
+  border-bottom: 0;
+}
+
+.lp-chat__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+
+.lp-tools {
+  display: grid;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.lp-tools li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: hsl(var(--muted-foreground));
+}
+
+/* ---------- the ink chapters: how it works and the footer ---------- */
+
+/* The section carries the `dark` class, so the tokens inside are the night ones; only the ground and
+   its rules are this chapter's own: ink by day, deep cobalt at night (DESIGN-SPEC f). */
+.lp-how,
+.lp-ink {
+  --background: 60 5.26% 7.45%; /* #141412 */
+  --calendar: 60 5.26% 7.45%;
+  --card: 60 3.7% 10.59%; /* #1C1C1A */
+  --border: 48 4.5% 21.76%; /* #3A3935 */
+  --rule-faint: 60 3.7% 15.88%; /* #2A2A27 */
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+:root.dark .lp-how,
+:root.dark .lp-ink {
+  --background: 225.71 56.76% 14.51%; /* #101A3A */
+  --calendar: 225.71 56.76% 14.51%;
+  --card: 226.15 54.17% 18.82%; /* #16224A */
+  --border: 226.36 42.86% 30.2%; /* #2C3B6E */
+  --rule-faint: 226.32 47.9% 23.33%; /* #1F2C58 */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .lp-how,
+  :root:not(.light) .lp-ink {
+    --background: 225.71 56.76% 14.51%;
+    --calendar: 225.71 56.76% 14.51%;
+    --card: 226.15 54.17% 18.82%;
+    --border: 226.36 42.86% 30.2%;
+    --rule-faint: 226.32 47.9% 23.33%;
+  }
+}
+
+.lp-how {
+  padding: 0 var(--margin);
+}
+
+.lp-how__pin {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: start;
+  padding: 96px 0;
+}
+
+.lp-how__text {
+  display: grid;
+  align-content: start;
+  gap: 40px;
+}
+
+.lp-steps {
+  border-top: 2px solid hsl(var(--ink));
+}
+
+.lp-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+.lp-step b {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lp-step p {
+  grid-column: 2;
+  max-width: 44ch;
+}
+
+.lp-step__n {
+  padding-top: 7px;
+}
+
+/* The current step gets a 64px rule in the pen's colour, which travels to the next. */
+.lp-step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 0;
+  height: 2px;
+  background: hsl(var(--pen));
+}
+
+.lp-step[data-current] {
+  color: hsl(var(--foreground));
+}
+
+.lp-step[data-current]::before {
+  width: 64px;
+}
+
+/* The figure: a week from 09:00, nine hours, 46px an hour. */
+.lp-cal {
+  --lp-hour: 46px;
+  --lp-gutter: 56px;
+  border-top: 2px solid hsl(var(--ink));
+  background: hsl(var(--calendar));
+}
+
+.lp-cal__head,
+.lp-cal__body {
+  display: grid;
+  grid-template-columns: var(--lp-gutter) repeat(5, minmax(0, 1fr));
+}
+
+.lp-cal__head {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-cal__head span {
+  min-height: 44px;
+  padding: 12px 10px 8px;
+  font-weight: 600;
+}
+
+.lp-cal__head span + span {
+  border-left: 1px solid hsl(var(--border));
+}
+
+.lp-cal__body {
+  position: relative;
+  height: calc(9 * var(--lp-hour));
+}
+
+.lp-cal__lines {
+  position: absolute;
+  inset: 0 0 0 var(--lp-gutter);
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--rule-faint)) 1px, transparent 1px),
+    linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
+  background-position:
+    0 0,
+    0 calc(var(--lp-hour) / 2),
+    0 0;
+  background-size:
+    100% var(--lp-hour),
+    100% var(--lp-hour),
+    20% 100%;
+}
+
+.lp-cal__gutter {
+  position: relative;
+}
+
+.lp-cal__gutter span {
+  position: absolute;
+  right: 8px;
+  padding: 2px 0;
+  background: hsl(var(--calendar));
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: hsl(var(--subtle));
+  transform: translateY(-50%);
+}
+
+.lp-cal__gutter span:first-child {
+  transform: none;
+}
+
+.lp-cal__col {
+  position: relative;
+  min-width: 0;
+}
+
+.lp-blk {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  z-index: 2;
+  display: grid;
+  align-content: start;
+  gap: 1px;
+  padding: 5px 8px 5px 10px;
+}
+
+.lp-blk[data-type="TUT"] {
+  border-top-right-radius: var(--corner-tut);
+}
+
+.lp-blk__code {
+  overflow: hidden;
+  font: 600 13px/16px var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-blk__label {
+  overflow: hidden;
+  font: 500 12px/15px var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lp-blk__time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 15px;
+}
+
+.lp-blk__proposed {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+/* A proposal: no fill, a 2px dashed outline in the course's line colour. */
+.lp-blk--proposed {
+  z-index: 3;
+  outline-width: 2px;
+  outline-style: dashed;
+  outline-offset: -2px;
+  color: hsl(var(--foreground));
+}
+
+/* A conflict: the two blocks side by side, each ringed in the conflict colour 2px outside its field,
+   with a hatch along the shared edge only (DESIGN-SPEC e, Course block). */
+.lp-blk--half {
+  outline: 2px solid hsl(var(--conflict));
+  outline-offset: 2px;
+}
+
+.lp-blk--left {
+  right: calc(50% + 1px);
+  padding-right: 12px;
+}
+
+.lp-blk--right {
+  left: calc(50% + 1px);
+  padding-left: 18px;
+}
+
+.lp-blk--half .lp-blk__code {
+  white-space: normal;
+  word-spacing: 100vw;
+  text-overflow: clip;
+}
+
+.lp-blk--half .lp-blk__label,
+.lp-blk--half .lp-blk__time {
+  display: none;
+}
+
+.lp-blk--half::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 7px;
+  background: repeating-linear-gradient(-45deg, hsl(var(--conflict)) 0 2px, transparent 2px 5px);
+}
+
+.lp-blk--left::after {
+  right: 2px;
+}
+
+.lp-blk--right::after {
+  left: 2px;
+}
+
+.lp-cal__conflict {
+  position: absolute;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+}
+
+.lp-cal__proposal {
+  position: absolute;
+  right: 2px;
+  z-index: 5;
+}
+
+.lp-cal__tick {
+  position: absolute;
+  right: -1px;
+  z-index: 5;
+  width: 34px;
+  height: 28px;
+  pointer-events: none;
+}
+
+.lp-how__sentences {
+  position: relative;
+  min-height: 96px;
+  margin-top: 16px;
+}
+
+.lp-how__sentences p {
+  position: absolute;
+  inset: 0 auto auto 0;
+  max-width: 64ch;
+}
+
+/* Each block, mark and sentence belongs to the states named in its data-steps. Once the section has
+   settled on its first reading (data-settled, two frames after it mounts; useScrollStep) the states
+   crossfade: an outgoing part stays visible until its fade has run, then leaves the page for
+   assistive tech, and the current step's colour and rule travel. Before that, nothing animates, so a
+   page that opens mid-way shows its state at once. */
+.lp-how[data-settled] [data-steps] {
+  transition:
+    opacity var(--duration-panel) var(--ease-settle),
+    visibility 0s linear;
+}
+
+.lp-how[data-settled] .lp-step {
+  transition: color var(--duration-base);
+}
+
+.lp-how[data-settled] .lp-step::before {
+  transition: width var(--duration-panel) var(--ease-travel);
+}
+
+.lp-how[data-step="1"] [data-steps]:not([data-steps~="1"]),
+.lp-how[data-step="2"] [data-steps]:not([data-steps~="2"]),
+.lp-how[data-step="3"] [data-steps]:not([data-steps~="3"]) {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, var(--duration-panel);
+}
+
+/* Linked to the scroll: the section is tall and the week stays pinned while the state changes. */
+.lp-how--linked {
+  min-height: 260vh;
+}
+
+.lp-how--linked .lp-how__pin {
+  position: sticky;
+  top: 0;
+  align-content: center;
+  min-height: 100svh;
+  padding: 40px 0;
+}
+
+/* ---------- the rest, briefly, and the limits, on the Sky field ---------- */
+
+/* Course slot 1's field as the ground and its deep as the ink; at night they swap. The printed field,
+   not the dimmed night one, so the chapter reads the same in both themes. */
+.lp-sky {
+  --lp-sky-ground: 203.27 92.45% 68.82%; /* #66C0F9 */
+  --lp-sky-ink: 202.86 63.64% 19.41%; /* #123951 */
+  /* The chapter's hairline: its ink at 32%, like the prototype's rule on a course ground. */
+  --lp-sky-rule: hsl(var(--lp-sky-ink) / 0.32);
+  --foreground: var(--lp-sky-ink);
+  --ink: var(--lp-sky-ink);
+  --ring: var(--lp-sky-ink);
+  --link: var(--lp-sky-ink);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding: 80px var(--margin) 96px;
+  background: hsl(var(--lp-sky-ground));
+  color: hsl(var(--lp-sky-ink));
+}
+
+:root.dark .lp-sky {
+  --lp-sky-ground: 202.86 63.64% 19.41%;
+  --lp-sky-ink: 203.27 92.45% 68.82%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .lp-sky {
+    --lp-sky-ground: 202.86 63.64% 19.41%;
+    --lp-sky-ink: 203.27 92.45% 68.82%;
+  }
+}
+
+.lp-rest {
+  grid-column: 1 / -1;
+  margin-bottom: 96px;
+  border-top: 2px solid hsl(var(--lp-sky-ink));
+}
+
+.lp-rest__title {
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--lp-sky-rule);
+}
+
+.lp-rest__row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr);
+  gap: var(--gutter);
+  align-items: baseline;
+  min-height: 72px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--lp-sky-rule);
+}
+
+.lp-rest__row h3 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.lp-rest__row p {
+  max-width: 54ch;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.lp-rest__figure {
+  justify-self: end;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lp-limits {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.lp-limits__title {
+  grid-column: 1 / -1;
+  max-width: 14ch;
+  padding-bottom: 16px;
+}
+
+.lp-limits::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-top: 2px solid hsl(var(--lp-sky-ink));
+}
+
+.lp-limits__card {
+  grid-column: 5 / -1;
+  grid-row: 2;
+  padding-top: 8px;
+}
+
+.lp-rate__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--lp-sky-rule);
+  font-size: 1rem;
+}
+
+.lp-rate__row dd {
+  text-align: right;
+}
+
+.lp-rate__value {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.lp-rate__row:first-child .lp-rate__value {
+  font-size: 1.5rem;
+}
+
+.lp-rate__unit {
+  font-size: 13px;
+}
+
+.lp-limits__foot {
+  max-width: 60ch;
+  padding-top: 18px;
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* ---------- about: a signed note ---------- */
+
+.lp-about {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding: 112px var(--margin);
+}
+
+.lp-about__note {
+  grid-column: 5 / span 6;
+  display: grid;
+  gap: 20px;
+  font-size: 1.25rem;
+  line-height: 1.9rem;
+  letter-spacing: -0.01em;
+}
+
+.lp-about__sign {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.lp-about__sign .font-display {
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.lp-about__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-top: 12px;
+  border-top: 1px solid hsl(var(--border));
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.lp-about__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 400;
+  text-decoration-color: currentColor;
+}
+
+/* ---------- the ending: the seven numbers Quest asks for ---------- */
+
+.lp-end {
+  display: grid;
+  gap: 36px;
+  padding: 96px var(--margin) 80px;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.lp-end__open {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.lp-end__open h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.02;
+}
+
+.lp-end__groups {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+  gap: 28px;
+}
+
+.lp-end__group {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.lp-end__group h3 {
+  padding-bottom: 6px;
+  border-bottom: 2px solid hsl(var(--ink));
+}
+
+.lp-end__group ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.lp-end__group--watch ol {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lp-cno {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 12px 14px;
+}
+
+.lp-cno__name {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.lp-cno__number {
+  font-size: min(5.25rem, calc((100vw - 2 * var(--margin)) / 7 / 2.6));
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-cno__seats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.lp-end__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+}
+
+/* ---------- the footer ---------- */
+
+.lp-foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px 40px;
+  padding: 28px var(--margin) calc(28px + env(safe-area-inset-bottom));
+}
+
+.lp-foot__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.lp-foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 22px;
+}
+
+.lp-foot__links > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: hsl(var(--muted-foreground));
+  transition: color var(--duration-fast);
+}
+
+@media (hover: hover) {
+  .lp-foot__links > :hover {
+    color: hsl(var(--foreground));
+  }
+}
+
+.lp-foot__legal {
+  grid-column: 1 / -1;
+  padding-top: 14px;
+  border-top: 1px solid hsl(var(--border));
+  color: hsl(var(--muted-foreground));
+}
+
+/* ---------- 1100px: the chapters stack, the key becomes a list ---------- */
+
+@media (max-width: 1100px) {
+  .lp-ask__text {
+    position: static;
+    grid-column: 1 / -1;
+    padding-bottom: 24px;
+  }
+  .lp-chat {
+    grid-column: 1 / -1;
+  }
+  .lp-keyed__top,
+  .lp-keyed__bottom {
+    display: none;
+  }
+  .lp-keyed__list {
+    position: static;
+    display: grid;
+    width: auto;
+    height: auto;
+    margin-top: 16px;
+    overflow: visible;
+    clip-path: none;
+    border-top: 2px solid hsl(var(--ink));
+    white-space: normal;
+  }
+  .lp-how__pin {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-limits__card {
+    grid-column: 3 / -1;
+  }
+  /* The sections drop the room column, which only says "Not posted", for the one note under them. */
+  .lp-secs__head,
+  .lp-sec {
+    grid-template-columns: 84px 48px minmax(0, 1fr) var(--lp-seats-col) 100px 200px;
+  }
+  .lp-secs__head > :nth-child(4),
+  .lp-sec__where {
+    display: none;
+  }
+  .lp-sec__when {
+    flex-wrap: wrap;
+    column-gap: 8px;
+  }
+  .lp-secs__note {
+    display: block;
+    padding: 0 0 10px calc(var(--lp-kpad) + var(--code-col, 96px) + 12px);
+  }
+}
+
+/* ---------- under 900px: the hero flows to one column, in source order ---------- */
+
+@media (max-width: 899px) {
+  .lp-aside__arrow {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 48px;
+    height: 30px;
+    margin-top: -24px;
+  }
+  .lp-aside__note {
+    height: 21px;
+    margin-top: 2px;
+  }
+  .lp-features {
+    padding-top: 64px;
+  }
+  .lp-features__open {
+    grid-column: 1 / -1;
+    padding-bottom: 24px;
+  }
+  /* The four rating columns print as one compact line, as on a phone, so the title keeps its width.
+     The cells stay in the row, visually hidden, for assistive tech (the compact line is hidden from it). */
+  .lp-clist__head,
+  .lp-crow {
+    grid-template-columns: var(--code-col, 96px) minmax(0, 1fr) auto 250px;
+  }
+  .lp-clist__head > :nth-child(n + 3):nth-child(-n + 6) {
+    display: none;
+  }
+  .lp-clist__head > :last-child {
+    grid-column: 4;
+  }
+  .lp-crow__rating,
+  .lp-crow__reviews {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .lp-crow__m {
+    display: flex;
+    gap: 10px;
+    font: 12px/18px var(--font-mono);
+    color: hsl(var(--muted-foreground));
+  }
+  .lp-crow__m b {
+    font-weight: 500;
+    color: hsl(var(--foreground));
+  }
+  .lp-sky {
+    padding-top: 56px;
+  }
+  .lp-rest__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .lp-rest__row p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .lp-rest__row h3 {
+    font-size: 1.25rem;
+  }
+  .lp-limits__card {
+    grid-column: 1 / -1;
+  }
+  .lp-about {
+    padding: 72px var(--margin);
+  }
+  .lp-about__note {
+    grid-column: 1 / -1;
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+  .lp-end__groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-end__group ol,
+  .lp-end__group--watch ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-cno__number {
+    font-size: 2.75rem;
+  }
+  .lp-end__go a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .lp-foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-foot__links {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- phones: rows on two lines ---------- */
+
+@media (max-width: 767px) {
+  .lp-keyed {
+    --lp-kpad: 10px;
+  }
+  .lp-clist__head,
+  .lp-secs__head {
+    display: none;
+  }
+  .lp-crow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    min-height: 64px;
+    padding: 10px 10px 10px 12px;
+  }
+  .lp-crow__code {
+    grid-row: 1;
+    grid-column: 1;
+    font-size: 14px;
+  }
+  .lp-crow__m {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  /* The title is drawn on one 20px line under the code; its 44px target is the invisible extension,
+     12px above and below, and only as wide as its words, clear of Show 2 at the right. */
+  .lp-crow__title {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .lp-crow .lp-crow__title::after {
+    inset: -12px -8px;
+  }
+  .lp-crow__desc,
+  .lp-crow__meets {
+    display: none;
+  }
+  .lp-crow__secs {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    padding-top: 4px;
+  }
+  .lp-secs {
+    margin: 0 10px 0 12px;
+  }
+  .lp-sec {
+    grid-template-columns: 86px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "tag when act"
+      "seats status act";
+    gap: 4px 10px;
+    min-height: 0;
+    padding: 10px 0 10px 10px;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  /* On a phone the last row keeps its rule, which sets the note below off from it. */
+  .lp-sec:last-child {
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .lp-sec__tag {
+    grid-area: tag;
+  }
+  .lp-sec__class,
+  .lp-sec__where {
+    display: none;
+  }
+  .lp-sec__when {
+    grid-area: when;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .lp-sec__seats {
+    grid-area: seats;
+    justify-self: start;
+  }
+  .lp-sec__seats > span {
+    justify-items: start;
+  }
+  .lp-sec__status {
+    grid-area: status;
+  }
+  .lp-sec__act-cell {
+    grid-area: act;
+  }
+  .lp-sec__act {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .lp-secs__note {
+    display: block;
+    padding: 8px 10px 10px 12px;
+  }
+  .lp-ask {
+    padding-top: 56px;
+  }
+  .lp-chat__row {
+    grid-template-columns: 76px minmax(0, 1fr) 64px;
+    padding: 6px 0;
+  }
+  .lp-chat__row > :nth-child(2) {
+    display: none;
+  }
+  .lp-chat__when {
+    flex-direction: column;
+    gap: 0;
+  }
+  .lp-how__pin {
+    gap: 28px;
+    padding: 64px 0;
+  }
+  .lp-cal {
+    --lp-hour: 42px;
+    --lp-gutter: 40px;
+  }
+  .lp-blk {
+    padding: 2px 3px 2px 6px;
+  }
+  .lp-blk__code {
+    font-size: 12px;
+    line-height: 14px;
+    white-space: normal;
+    word-spacing: 100vw;
+  }
+  .lp-blk__label,
+  .lp-blk__time,
+  .lp-blk--half > span {
+    display: none;
+  }
+  .lp-how__sentences {
+    min-height: 150px;
+  }
+  .lp-step b {
+    font-size: 1.25rem;
+  }
+}

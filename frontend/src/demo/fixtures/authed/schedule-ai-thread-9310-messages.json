@@ -1,0 +1,22 @@
+{
+  "thread_id": 9310,
+  "title": "Schedule AI — Plan A",
+  "is_locked": false,
+  "messages_remaining": 19,
+  "messages": [
+    {
+      "id": 48402,
+      "role": "user",
+      "content": "Can you fix the conflict between CS 479 and my MATH 135 tutorial?",
+      "created_at": "2026-11-18 22:40:15.902377+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48403,
+      "role": "assistant",
+      "content": "Your **CS 479 section 3** (MW 16:00–17:20) overlaps the **MATH 135 tutorial 101** (M 16:00–17:20) every Monday.\n\nBoth MATH 135 tutorials meet at the same time, so moving the tutorial would not help. Instead I suggest moving the lecture:\n\n- **Swap CS 479 section 3 → section 2** (MW 14:30–15:50, class `6237`)\n\nThat section starts 10 minutes after your MATH 135 lecture ends and finishes before the tutorial begins. It has **2 seats left**, so apply the change soon.",
+      "created_at": "2026-11-18 22:40:31.118640+00:00",
+      "status": "ok"
+    }
+  ]
+}

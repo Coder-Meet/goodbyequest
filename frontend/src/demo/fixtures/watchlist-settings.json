@@ -1,0 +1,128 @@
+{
+  "_note": "Hand-written from the TypeScript types and FastAPI handlers, not captured from the live API. Use for mocks and tests of the Watchlist and Settings pages.",
+
+  "GET /api/terms": {
+    "terms": [
+      { "term_code": "1261", "label": "Winter 2026", "is_default": true, "is_active": true },
+      { "term_code": "1265", "label": "Spring 2026", "is_default": false, "is_active": true }
+    ],
+    "current_term": "1261"
+  },
+
+  "POST /api/terms/select": {
+    "request": { "term_code": "1265" },
+    "200": {
+      "terms": [
+        { "term_code": "1261", "label": "Winter 2026", "is_default": true, "is_active": true },
+        { "term_code": "1265", "label": "Spring 2026", "is_default": false, "is_active": true }
+      ],
+      "current_term": "1265"
+    },
+    "400": { "detail": "Term '1299' is not available" }
+  },
+
+  "GET /api/watchlist?term=1261": {
+    "200_mixed": [
+      {
+        "id": 41, "section_id": 6021, "course_id": "CS 341", "course_title": "Algorithms",
+        "section_code": "LEC 001", "professor": "Jane Doe", "day_pattern": "TTh",
+        "start_time": "10:00", "end_time": "11:20", "location": "MC 2066",
+        "seats_current": 120, "seats_capacity": 120, "status": "full",
+        "notify_enabled": true, "last_notified_at": null
+      },
+      {
+        "id": 40, "section_id": 7310, "course_id": "MATH 239", "course_title": "Introduction to Combinatorics",
+        "section_code": "LEC 002", "professor": "TBA", "day_pattern": "MWF",
+        "start_time": "13:30", "end_time": "14:20", "location": "TBA",
+        "seats_current": 62, "seats_capacity": 60, "status": "full",
+        "notify_enabled": false, "last_notified_at": "2026-01-08 15:42:10.123456+00:00"
+      },
+      {
+        "id": 39, "section_id": 5544, "course_id": "STAT 231", "course_title": "Statistics",
+        "section_code": "LEC 001", "professor": "John Roe", "day_pattern": "MWF",
+        "start_time": "09:30", "end_time": "10:20", "location": "STC 1012",
+        "seats_current": 100, "seats_capacity": 100, "status": "full",
+        "notify_enabled": false, "last_notified_at": null
+      },
+      {
+        "id": 38, "section_id": 8102, "course_id": "ECON 101", "course_title": "Introduction to Microeconomics",
+        "section_code": "LEC 003", "professor": "A. Smith", "day_pattern": "TTh",
+        "start_time": "14:30", "end_time": "15:50", "location": "AL 116",
+        "seats_current": 190, "seats_capacity": 200, "status": "low",
+        "notify_enabled": true, "last_notified_at": null
+      },
+      {
+        "id": 37, "section_id": 9999, "course_id": "PSYCH 101", "course_title": null,
+        "section_code": null, "professor": "TBA", "day_pattern": null,
+        "start_time": null, "end_time": null, "location": "TBA",
+        "seats_current": 0, "seats_capacity": 0, "status": "available",
+        "notify_enabled": false, "last_notified_at": null
+      }
+    ],
+    "200_empty": [],
+    "401": { "detail": "Not authenticated" }
+  },
+
+  "POST /api/watchlist": {
+    "request": { "section_id": 6021, "course_id": "CS 341", "term_code": "1261" },
+    "200": { "added": true },
+    "409": { "detail": "Already in watchlist" },
+    "429": { "detail": "Watchlist limit reached (5 max). Remove an item first." }
+  },
+
+  "DELETE /api/watchlist/41": {
+    "200": { "deleted": true },
+    "404": { "detail": "Item not found" }
+  },
+
+  "POST /api/watchlist/41/notify": {
+    "request": { "enabled": true },
+    "200": { "id": 41, "notify_enabled": true },
+    "404": { "detail": "Watchlist item not found" }
+  },
+
+  "GET /api/chat/usage": {
+    "200_low": {
+      "total_spend_usd": 0.4213, "spend_limit_usd": 5.0, "spend_remaining_usd": 4.5787,
+      "total_input_tokens": 182340, "total_output_tokens": 21877, "total_queries": 46,
+      "chat_threads_used": 4, "chat_threads_limit": 30,
+      "schedule_threads_used": 2, "schedule_threads_limit": 30,
+      "messages_per_thread_limit": 15, "messages_per_schedule_limit": 20,
+      "chat_messages_used": 31, "chat_messages_limit": 150,
+      "schedule_messages_used": 15, "schedule_messages_limit": 250
+    },
+    "200_amber": {
+      "total_spend_usd": 3.1, "spend_limit_usd": 5.0, "spend_remaining_usd": 1.9,
+      "total_input_tokens": 1450000, "total_output_tokens": 160000, "total_queries": 310,
+      "chat_threads_used": 18, "chat_threads_limit": 30,
+      "schedule_threads_used": 9, "schedule_threads_limit": 30,
+      "messages_per_thread_limit": 15, "messages_per_schedule_limit": 20,
+      "chat_messages_used": 112, "chat_messages_limit": 150,
+      "schedule_messages_used": 96, "schedule_messages_limit": 250
+    },
+    "200_over_80_percent": {
+      "total_spend_usd": 4.62, "spend_limit_usd": 5.0, "spend_remaining_usd": 0.38,
+      "total_input_tokens": 2210000, "total_output_tokens": 248000, "total_queries": 471,
+      "chat_threads_used": 29, "chat_threads_limit": 30,
+      "schedule_threads_used": 14, "schedule_threads_limit": 30,
+      "messages_per_thread_limit": 15, "messages_per_schedule_limit": 20,
+      "chat_messages_used": 149, "chat_messages_limit": 150,
+      "schedule_messages_used": 180, "schedule_messages_limit": 250
+    },
+    "200_new_user": {
+      "total_spend_usd": 0, "spend_limit_usd": 5.0, "spend_remaining_usd": 5.0,
+      "total_input_tokens": 0, "total_output_tokens": 0, "total_queries": 0,
+      "chat_threads_used": 0, "chat_threads_limit": 30,
+      "schedule_threads_used": 0, "schedule_threads_limit": 30,
+      "messages_per_thread_limit": 15, "messages_per_schedule_limit": 20,
+      "chat_messages_used": 0, "chat_messages_limit": 150,
+      "schedule_messages_used": 0, "schedule_messages_limit": 250
+    }
+  },
+
+  "localStorage": {
+    "coursematch-term": "{\"state\":{\"selectedTerm\":\"1261\"},\"version\":0}",
+    "coursematch-tour-seen": "true",
+    "coursematch-tour-step": "0"
+  }
+}

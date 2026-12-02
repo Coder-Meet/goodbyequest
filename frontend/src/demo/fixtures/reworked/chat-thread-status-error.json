@@ -1,0 +1,25 @@
+{
+  "id": 106,
+  "title": "Which CS 341 sections fit a Tuesday afte…",
+  "messages": [
+    {
+      "id": 469,
+      "role": "user",
+      "content": "Which CS 341 sections fit a Tuesday afternoon?",
+      "tool_calls": [],
+      "created_at": "2026-11-27 18:19:24.009659+00:00",
+      "status": "error"
+    },
+    {
+      "id": 470,
+      "role": "assistant",
+      "content": "I'm sorry, I encountered an error processing your request. Please try again.",
+      "tool_calls": [],
+      "created_at": "2026-11-27 18:19:39.211184+00:00",
+      "status": "error"
+    }
+  ],
+  "is_locked": false,
+  "thread_type": "chat",
+  "messages_remaining": 15
+}

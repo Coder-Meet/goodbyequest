@@ -1,0 +1,25 @@
+# The watchlist poller on the worker VM (worker/main.py). ./deploy.sh worker installs and
+# enables it. /app links to the live release (/srv/coursematch/releases/<commit>), and the
+# release's virtualenv is /app/venv, the interpreter worker/crontab uses too, so this file
+# never names a release.
+[Unit]
+Description=CourseMatch watchlist poller
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=coursematch
+WorkingDirectory=/app
+EnvironmentFile=/app/.env
+# Explicit, so the role never depends on .env (audit trap 21). Values from EnvironmentFile=
+# override this line, so deploy.sh refuses a .env that sets another role.
+Environment=DEPLOYMENT_ROLE=worker
+Environment=PATH=/app/venv/bin:/usr/bin:/bin
+ExecStart=/app/venv/bin/python -m worker.main
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,156 @@
+[
+  {
+    "id": 870,
+    "name": "Anton Mosunov",
+    "rating_liked": 4.8,
+    "rating_clear": 4.8,
+    "rating_engaging": 4.8,
+    "uwflow_count": 66,
+    "rmp_rating": 5.0,
+    "rmp_difficulty": 2.7,
+    "rmp_would_take_again": 100.0,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 1410,
+    "name": "Carrie Knoll",
+    "rating_liked": 4.7,
+    "rating_clear": 4.8,
+    "rating_engaging": 4.7,
+    "uwflow_count": 58,
+    "rmp_rating": 4.8,
+    "rmp_difficulty": 2.5,
+    "rmp_would_take_again": 100.0,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 6626,
+    "name": "Shane Bauman",
+    "rating_liked": 4.5,
+    "rating_clear": 4.7,
+    "rating_engaging": 4.7,
+    "uwflow_count": 71,
+    "rmp_rating": 4.8,
+    "rmp_difficulty": 3.2,
+    "rmp_would_take_again": 95.8,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 697,
+    "name": "Andrew Beltoas",
+    "rating_liked": 4.4,
+    "rating_clear": 4.5,
+    "rating_engaging": 4.5,
+    "uwflow_count": 91,
+    "rmp_rating": 4.4,
+    "rmp_difficulty": 2.7,
+    "rmp_would_take_again": 92.9,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 10101,
+    "name": "Comfort Mintah",
+    "rating_liked": 4.3,
+    "rating_clear": 3.9,
+    "rating_engaging": 4.7,
+    "uwflow_count": 28,
+    "rmp_rating": 3.7,
+    "rmp_difficulty": 3.3,
+    "rmp_would_take_again": 66.7,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 3861,
+    "name": "Judith Koeller",
+    "rating_liked": 4.1,
+    "rating_clear": 4.3,
+    "rating_engaging": 4.0,
+    "uwflow_count": 43,
+    "rmp_rating": 4.3,
+    "rmp_difficulty": 2.7,
+    "rmp_would_take_again": 84.6,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 9981,
+    "name": "Bruno de Lima Barbosa",
+    "rating_liked": 4.1,
+    "rating_clear": 4.0,
+    "rating_engaging": 4.1,
+    "uwflow_count": 25,
+    "rmp_rating": 4.0,
+    "rmp_difficulty": 3.8,
+    "rmp_would_take_again": 75.0,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 8729,
+    "name": "Andrew Beltaos",
+    "rating_liked": 4.1,
+    "rating_clear": 4.1,
+    "rating_engaging": 3.9,
+    "uwflow_count": 43,
+    "rmp_rating": 4.0,
+    "rmp_difficulty": 3.1,
+    "rmp_would_take_again": 82.4,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 10844,
+    "name": "Michelle Molino",
+    "rating_liked": 4.0,
+    "rating_clear": 4.2,
+    "rating_engaging": 3.9,
+    "uwflow_count": 42,
+    "rmp_rating": 2.8,
+    "rmp_difficulty": 2.8,
+    "rmp_would_take_again": 33.3,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 7447,
+    "name": "Wentang Kuo",
+    "rating_liked": 3.7,
+    "rating_clear": 3.2,
+    "rating_engaging": 4.0,
+    "uwflow_count": 44,
+    "rmp_rating": 3.8,
+    "rmp_difficulty": 2.5,
+    "rmp_would_take_again": 88.9,
+    "courses": [
+      "MATH 135"
+    ]
+  },
+  {
+    "id": 11984,
+    "name": "Cynthia Dai",
+    "rating_liked": 3.2,
+    "rating_clear": 2.1,
+    "rating_engaging": 3.8,
+    "uwflow_count": 6,
+    "rmp_rating": 3.7,
+    "rmp_difficulty": 2.4,
+    "rmp_would_take_again": 40.0,
+    "courses": [
+      "MATH 135"
+    ]
+  }
+]

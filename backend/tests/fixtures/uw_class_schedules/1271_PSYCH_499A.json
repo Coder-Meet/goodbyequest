@@ -1,0 +1,54 @@
+[
+  {
+    "courseId": "008105",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 1,
+    "termCode": "1271",
+    "classNumber": 3122,
+    "courseComponent": "PRJ",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 50,
+    "enrolledStudents": 4,
+    "enrollConsentCode": "D",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "008105",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 1,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": null,
+        "classMeetingEndTime": null,
+        "classMeetingDayPatternCode": "",
+        "classMeetingWeekPatternCode": "NNNNNNN",
+        "locationName": "UW U"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "008105",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 101,
+    "termCode": "1271",
+    "classNumber": 3147,
+    "courseComponent": "DIS",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 50,
+    "enrolledStudents": 4,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": null,
+    "instructorData": null
+  }
+]

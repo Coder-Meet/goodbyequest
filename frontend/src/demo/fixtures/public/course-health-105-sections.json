@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "id": 2927,
+      "course_id": "HEALTH 105",
+      "section_code": "81",
+      "component": "81",
+      "professor": "TBA",
+      "day_pattern": null,
+      "start_time": null,
+      "end_time": null,
+      "location": "ONLN ONLINE",
+      "seats_current": 244,
+      "seats_capacity": 300,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": null,
+      "date_end": null
+    }
+  ],
+  "data_age_seconds": 2.8,
+  "last_refreshed": "2026-11-19T14:46:13.254883+00:00"
+}

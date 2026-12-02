@@ -1,0 +1,6 @@
+email,response
+student1@example.edu,{message:Registration successful, your API key is UWTESTKEY00000000000000000000001,level:Information,seeAlso:null}
+student2@example.edu,{message:Registration successful, your API key is UWTESTKEY00000000000000000000002,level:Information,seeAlso:null}
+student3@example.edu,{message:Registration successful, your API key is UWTESTKEY00000000000000000000003,level:Information,seeAlso:null}
+student4@example.edu,{message:Registration successful, your API key is UWTESTKEY00000000000000000000004,level:Information,seeAlso:null}
+student5@example.edu,{message:Registration successful, your API key is UWTESTKEY00000000000000000000005,level:Information,seeAlso:null}

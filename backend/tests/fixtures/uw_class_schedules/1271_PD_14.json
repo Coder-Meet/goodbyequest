@@ -1,0 +1,138 @@
+[
+  {
+    "courseId": "016933",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 81,
+    "termCode": "1271",
+    "classNumber": 7242,
+    "courseComponent": "OLN",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 2000,
+    "enrolledStudents": 57,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "016933",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 81,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": null,
+        "classMeetingEndTime": null,
+        "classMeetingDayPatternCode": "",
+        "classMeetingWeekPatternCode": "NNNNNNN",
+        "locationName": "ONLN ONLINE"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "016933",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 82,
+    "termCode": "1271",
+    "classNumber": 7243,
+    "courseComponent": "OLN",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 1000,
+    "enrolledStudents": 41,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "016933",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 82,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": null,
+        "classMeetingEndTime": null,
+        "classMeetingDayPatternCode": "",
+        "classMeetingWeekPatternCode": "NNNNNNN",
+        "locationName": "ONLN ONLINE"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "016933",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 83,
+    "termCode": "1271",
+    "classNumber": 7244,
+    "courseComponent": "OLN",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 200,
+    "enrolledStudents": 1,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "016933",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 83,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": null,
+        "classMeetingEndTime": null,
+        "classMeetingDayPatternCode": "",
+        "classMeetingWeekPatternCode": "NNNNNNN",
+        "locationName": "ONLN ONLINE"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "016933",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 85,
+    "termCode": "1271",
+    "classNumber": 7350,
+    "courseComponent": "OLN",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 100,
+    "enrolledStudents": 4,
+    "enrollConsentCode": "D",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "016933",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 85,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": null,
+        "classMeetingEndTime": null,
+        "classMeetingDayPatternCode": "",
+        "classMeetingWeekPatternCode": "NNNNNNN",
+        "locationName": "ONLN ONLINE"
+      }
+    ],
+    "instructorData": null
+  }
+]

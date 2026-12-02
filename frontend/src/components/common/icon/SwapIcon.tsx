@@ -1,0 +1,3 @@
+import { createIcon } from "./createIcon";
+
+export const SwapIcon = /* @__PURE__ */ createIcon("swap", "M4 7L19 7L19 9L4 9z M15.71 3.29L19.71 7.29L18.29 8.71L14.29 4.71z M14.29 11.29L18.29 7.29L19.71 8.71L15.71 12.71z M20 17L5 17L5 15L20 15z M9.71 12.71L5.71 16.71L4.29 15.29L8.29 11.29z M8.29 20.71L4.29 16.71L5.71 15.29L9.71 19.29z");

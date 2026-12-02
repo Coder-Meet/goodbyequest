@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "agent_ready": true,
+  "db_connected": true,
+  "api_pool": {
+    "total_keys": 1,
+    "cache_entries": 3,
+    "cache_stale_seconds": 120,
+    "keys": {
+      "key_0": {
+        "calls_last_60s": 0,
+        "remaining": 115
+      }
+    }
+  }
+}

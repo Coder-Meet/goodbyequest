@@ -1,0 +1,26 @@
+[
+  {
+    "courseId": "012040",
+    "courseOfferNumber": 1,
+    "termCode": "1271",
+    "subjectCode": "CS",
+    "catalogNumber": "135",
+    "title": "Designing Functional Programs"
+  },
+  {
+    "courseId": "004392",
+    "courseOfferNumber": 1,
+    "termCode": "1271",
+    "subjectCode": "CS",
+    "catalogNumber": "341",
+    "title": "Algorithms"
+  },
+  {
+    "courseId": "000626",
+    "courseOfferNumber": 1,
+    "termCode": "1271",
+    "subjectCode": "CS",
+    "catalogNumber": "687",
+    "title": "Introduction to Symbolic Computation"
+  }
+]

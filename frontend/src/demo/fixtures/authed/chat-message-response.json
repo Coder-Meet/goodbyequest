@@ -1,0 +1,31 @@
+{
+  "thread_id": 9301,
+  "message_id": 48315,
+  "ai_response": "CS 479 is close to full for Winter 2027:\n\n```\nClass   Section  Days  Time         Enrolled\n6073    1        MW    10:00-11:20  68/70\n6237    2        MW    14:30-15:50  68/70\n8503    3        MW    16:00-17:20  67/70\n```\n\nEvery lecture has **3 or fewer seats left**. If you want it, enrol soon or add a section to your **watchlist** so you get an email when a spot opens.",
+  "status": "ok",
+  "term": "1271",
+  "tool_calls": [
+    {
+      "tool_name": "live_api_lookup",
+      "status": "complete",
+      "snippet": "CS 479 (term 1271): 8 sections\n  class 6073 | sec 1 | MW 10:00-11:20 | 68/70\n  class 6237 | sec 2 | MW 14:30-15:50 | 68/70\n  class 8503 | sec 3 | MW 16:00-17:20 | 67/70"
+    }
+  ],
+  "referenced_courses": [
+    {
+      "course_id": "CS 479",
+      "title": "Neural Networks",
+      "credits": null,
+      "faculty": "CS",
+      "breadth_category": "Applied Science",
+      "rating_liked": 3.7,
+      "rating_easy": 2.9,
+      "rating_useful": 3.5,
+      "review_count": 15
+    }
+  ],
+  "schedule_proposals": [],
+  "model": "gemini-2.0-flash",
+  "is_locked": false,
+  "messages_remaining": 12
+}

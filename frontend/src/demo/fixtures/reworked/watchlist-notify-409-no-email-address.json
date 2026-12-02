@@ -1,0 +1,6 @@
+{
+  "detail": {
+    "error": "no_email_address",
+    "message": "Seat alerts need an email address, and your account does not have one yet. Sign out and sign in again, then turn the alert on."
+  }
+}

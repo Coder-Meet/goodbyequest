@@ -1,0 +1,278 @@
+{
+  "sections": [
+    {
+      "id": 5607,
+      "course_id": "CS 341",
+      "section_code": "LEC 001",
+      "component": "LEC",
+      "professor": "TBA",
+      "day_pattern": "TTh",
+      "start_time": "10:00",
+      "end_time": "11:20",
+      "location": "UW U",
+      "seats_current": 58,
+      "seats_capacity": 81,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 1,
+      "meetings": [
+        {
+          "day_pattern": "TTh",
+          "start_time": "10:00",
+          "end_time": "11:20",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 5845,
+      "course_id": "CS 341",
+      "section_code": "LEC 002",
+      "component": "LEC",
+      "professor": "TBA",
+      "day_pattern": "TTh",
+      "start_time": "11:30",
+      "end_time": "12:50",
+      "location": "UW U",
+      "seats_current": 78,
+      "seats_capacity": 81,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 2,
+      "meetings": [
+        {
+          "day_pattern": "TTh",
+          "start_time": "11:30",
+          "end_time": "12:50",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 5891,
+      "course_id": "CS 341",
+      "section_code": "LEC 003",
+      "component": "LEC",
+      "professor": "TBA",
+      "day_pattern": "TTh",
+      "start_time": "13:00",
+      "end_time": "14:20",
+      "location": "UW U",
+      "seats_current": 70,
+      "seats_capacity": 81,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 3,
+      "meetings": [
+        {
+          "day_pattern": "TTh",
+          "start_time": "13:00",
+          "end_time": "14:20",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 5945,
+      "course_id": "CS 341",
+      "section_code": "LEC 004",
+      "component": "LEC",
+      "professor": "TBA",
+      "day_pattern": "TTh",
+      "start_time": "14:30",
+      "end_time": "15:50",
+      "location": "UW U",
+      "seats_current": 81,
+      "seats_capacity": 81,
+      "is_closed": true,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 4,
+      "meetings": [
+        {
+          "day_pattern": "TTh",
+          "start_time": "14:30",
+          "end_time": "15:50",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 5912,
+      "course_id": "CS 341",
+      "section_code": "TST 201",
+      "component": "TST",
+      "professor": "TBA",
+      "day_pattern": "M",
+      "start_time": "18:00",
+      "end_time": "19:50",
+      "location": "UW U",
+      "seats_current": 287,
+      "seats_capacity": 360,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-02-22",
+      "date_end": "2027-02-22",
+      "term": "1271",
+      "section_number": 201,
+      "meetings": [
+        {
+          "day_pattern": "M",
+          "start_time": "18:00",
+          "end_time": "19:50",
+          "date_start": "2027-02-22",
+          "date_end": "2027-02-22",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 5997,
+      "course_id": "CS 341",
+      "section_code": "TUT 101",
+      "component": "TUT",
+      "professor": "TBA",
+      "day_pattern": "F",
+      "start_time": "10:30",
+      "end_time": "11:20",
+      "location": "UW U",
+      "seats_current": 80,
+      "seats_capacity": 90,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 101,
+      "meetings": [
+        {
+          "day_pattern": "F",
+          "start_time": "10:30",
+          "end_time": "11:20",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 5998,
+      "course_id": "CS 341",
+      "section_code": "TUT 102",
+      "component": "TUT",
+      "professor": "TBA",
+      "day_pattern": "F",
+      "start_time": "11:30",
+      "end_time": "12:20",
+      "location": "UW U",
+      "seats_current": 84,
+      "seats_capacity": 90,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 102,
+      "meetings": [
+        {
+          "day_pattern": "F",
+          "start_time": "11:30",
+          "end_time": "12:20",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 5999,
+      "course_id": "CS 341",
+      "section_code": "TUT 103",
+      "component": "TUT",
+      "professor": "TBA",
+      "day_pattern": "F",
+      "start_time": "13:30",
+      "end_time": "14:20",
+      "location": "UW U",
+      "seats_current": 60,
+      "seats_capacity": 90,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 103,
+      "meetings": [
+        {
+          "day_pattern": "F",
+          "start_time": "13:30",
+          "end_time": "14:20",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    },
+    {
+      "id": 6000,
+      "course_id": "CS 341",
+      "section_code": "TUT 104",
+      "component": "TUT",
+      "professor": "TBA",
+      "day_pattern": "F",
+      "start_time": "14:30",
+      "end_time": "15:20",
+      "location": "UW U",
+      "seats_current": 63,
+      "seats_capacity": 90,
+      "is_closed": false,
+      "building": null,
+      "building_name": null,
+      "date_start": "2027-01-11",
+      "date_end": "2027-04-12",
+      "term": "1271",
+      "section_number": 104,
+      "meetings": [
+        {
+          "day_pattern": "F",
+          "start_time": "14:30",
+          "end_time": "15:20",
+          "date_start": "2027-01-11",
+          "date_end": "2027-04-12",
+          "location": "UW U"
+        }
+      ]
+    }
+  ],
+  "data_age_seconds": 0.1,
+  "last_refreshed": "2026-11-27T18:13:10.228711+00:00",
+  "term": "1271",
+  "status": "current"
+}

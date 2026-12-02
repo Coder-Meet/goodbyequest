@@ -1,0 +1,49 @@
+# The direct dependencies, as ranges. Nothing installs this file while requirements.lock
+# exists: the image, CI and the worker VM install the lock, the exact versions frozen from the
+# image production runs (scripts/freeze_from_image.sh). Add or change a dependency here and in
+# the lock together (requirements.lock's header says how).
+
+# ── Core ────────────────────────────────────────────
+sqlalchemy>=2.0.45
+psycopg2-binary>=2.9.9
+pgvector>=0.2.0
+python-dotenv>=1.0.1
+pydantic>=2.0
+pydantic-settings>=2.0
+alembic>=1.13.0
+
+# ── Scraping ────────────────────────────────────────
+requests>=2.31.0
+beautifulsoup4>=4.12.3
+tenacity>=8.2.3
+fake-useragent>=1.4.0
+lxml>=5.1.0
+pandas>=2.0.0
+tqdm>=4.66.0
+
+# ── Google Cloud / AI ───────────────────────────────
+google-cloud-aiplatform>=1.50.0
+google-api-core>=2.0.0
+langchain>=1.0.0
+langchain-core>=0.3.0
+langchain-google-vertexai>=2.0.0
+langgraph>=0.2.0
+
+# ── API Server ──────────────────────────────────────
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# ── File Processing ─────────────────────────────────
+PyPDF2>=3.0.0
+
+# ── Auth & Security ────────────────────────────────
+PyJWT>=2.8.0
+passlib[bcrypt]>=1.7.4
+google-auth>=2.29.0
+
+# ── Email Notifications ───────────────────────────
+resend>=2.0,<3
+
+# ── Caching (Redis on GCE Worker VM) ──────────────
+redis>=5.0.0

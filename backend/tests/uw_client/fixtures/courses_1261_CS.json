@@ -1,0 +1,18 @@
+[
+  {
+    "courseId": "012040",
+    "courseOfferNumber": 1,
+    "termCode": "1261",
+    "subjectCode": "CS",
+    "catalogNumber": "135",
+    "title": "Designing Functional Programs"
+  },
+  {
+    "courseId": "004392",
+    "courseOfferNumber": 1,
+    "termCode": "1261",
+    "subjectCode": "CS",
+    "catalogNumber": "341",
+    "title": "Algorithms"
+  }
+]

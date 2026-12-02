@@ -1,0 +1,83 @@
+{
+  "thread_id": 9288,
+  "message_id": 48234,
+  "ai_response": "I've put together a change for you to review:\n\n1. **Add CS 341, section 3** — TTh 13:00–14:20 (class `5891`)\n2. **Add CS 341, section 103** — F 13:30–14:20 (class `5999`)\n\nThe two meetings are on different days, so they cannot overlap. Use **Apply changes** on the card below to add them to a schedule, or dismiss it if you want a different tutorial.",
+  "tool_calls": [
+    {
+      "tool_name": "sql_quest_sections_for_course",
+      "status": "complete",
+      "snippet": "CS 341 (1271) — 9 sections\n  5997 | 101 | F 10:30-11:20 | 69/90\n  5998 | 102 | F 11:30-12:20 | 67/90\n  5999 | 103 | F 13:30-14:20 | 65/90\n  6000 | 104 | F 14:30-15:20 | 68/90"
+    },
+    {
+      "tool_name": "propose_schedule_changes",
+      "status": "complete",
+      "snippet": "Recorded 2 schedule change(s). The user will see them as actionable proposals."
+    }
+  ],
+  "referenced_courses": [
+    {
+      "course_id": "CS 341",
+      "title": "Algorithms",
+      "credits": null,
+      "faculty": "CS",
+      "breadth_category": "Applied Science",
+      "rating_liked": 4.3,
+      "rating_easy": 2.6,
+      "rating_useful": 4.9,
+      "review_count": 737
+    }
+  ],
+  "schedule_proposals": [
+    {
+      "action": "add",
+      "course_id": "CS 341",
+      "course_title": "Algorithms",
+      "course_credits": null,
+      "section_id": 5891,
+      "section_code": "3",
+      "component": null,
+      "professor": null,
+      "day_pattern": "TTh",
+      "start_time": "13:00",
+      "end_time": "14:20",
+      "location": "UW U",
+      "seats_current": 57,
+      "seats_capacity": 90,
+      "old_section_id": null,
+      "old_section_code": null,
+      "old_professor": null,
+      "old_day_pattern": null,
+      "old_start_time": null,
+      "old_end_time": null,
+      "old_location": null,
+      "reason": "Least full lecture section; matches the 1:00 pm slot you asked for."
+    },
+    {
+      "action": "add",
+      "course_id": "CS 341",
+      "course_title": "Algorithms",
+      "course_credits": null,
+      "section_id": 5999,
+      "section_code": "103",
+      "component": null,
+      "professor": null,
+      "day_pattern": "F",
+      "start_time": "13:30",
+      "end_time": "14:20",
+      "location": "UW U",
+      "seats_current": 65,
+      "seats_capacity": 90,
+      "old_section_id": null,
+      "old_section_code": null,
+      "old_professor": null,
+      "old_day_pattern": null,
+      "old_start_time": null,
+      "old_end_time": null,
+      "old_location": null,
+      "reason": "Friday tutorial that does not overlap the TTh lecture."
+    }
+  ],
+  "model": "gemini-2.0-flash",
+  "is_locked": false,
+  "messages_remaining": 13
+}

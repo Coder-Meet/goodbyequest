@@ -1,0 +1,82 @@
+{
+  "course_id": "CS 341",
+  "sections": [
+    {
+      "class_number": 5607,
+      "enrolled": 58,
+      "capacity": 81,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    },
+    {
+      "class_number": 5845,
+      "enrolled": 78,
+      "capacity": 81,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    },
+    {
+      "class_number": 5891,
+      "enrolled": 70,
+      "capacity": 81,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    },
+    {
+      "class_number": 5945,
+      "enrolled": 81,
+      "capacity": 81,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": true
+    },
+    {
+      "class_number": 5912,
+      "enrolled": 287,
+      "capacity": 360,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    },
+    {
+      "class_number": 5997,
+      "enrolled": 80,
+      "capacity": 90,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    },
+    {
+      "class_number": 5998,
+      "enrolled": 84,
+      "capacity": 90,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    },
+    {
+      "class_number": 5999,
+      "enrolled": 60,
+      "capacity": 90,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    },
+    {
+      "class_number": 6000,
+      "enrolled": 63,
+      "capacity": 90,
+      "waitlist": null,
+      "waitlist_capacity": null,
+      "is_closed": false
+    }
+  ],
+  "source": "live",
+  "data_age_seconds": 6.5,
+  "last_refreshed": "2026-11-27T18:13:10.228711+00:00",
+  "term": "1271",
+  "status": "current"
+}

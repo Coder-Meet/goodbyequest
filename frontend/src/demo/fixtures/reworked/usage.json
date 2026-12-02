@@ -1,0 +1,18 @@
+{
+  "total_spend_usd": 0,
+  "spend_limit_usd": 5,
+  "spend_remaining_usd": 5,
+  "total_input_tokens": 0,
+  "total_output_tokens": 0,
+  "total_queries": 0,
+  "chat_threads_used": 0,
+  "chat_threads_limit": 30,
+  "schedule_threads_used": 0,
+  "schedule_threads_limit": 30,
+  "messages_per_thread_limit": 15,
+  "messages_per_schedule_limit": 20,
+  "chat_messages_used": 0,
+  "chat_messages_limit": 150,
+  "schedule_messages_used": 0,
+  "schedule_messages_limit": 250
+}

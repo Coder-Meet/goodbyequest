@@ -1,0 +1,86 @@
+[
+  {
+    "id": 5144,
+    "name": "Mikal Skuterud",
+    "rating_liked": 4.3,
+    "rating_clear": 4.4,
+    "rating_engaging": 4.4,
+    "uwflow_count": 78,
+    "rmp_rating": 4.0,
+    "rmp_difficulty": 3.3,
+    "rmp_would_take_again": 77.4,
+    "courses": [
+      "ECON 101"
+    ]
+  },
+  {
+    "id": 1732,
+    "name": "Corey Van De Waal",
+    "rating_liked": 3.6,
+    "rating_clear": 4.3,
+    "rating_engaging": 3.3,
+    "uwflow_count": 90,
+    "rmp_rating": 4.1,
+    "rmp_difficulty": 2.4,
+    "rmp_would_take_again": 92.3,
+    "courses": [
+      "ECON 101"
+    ]
+  },
+  {
+    "id": 5168,
+    "name": "Mikko Packalen",
+    "rating_liked": 3.6,
+    "rating_clear": 3.6,
+    "rating_engaging": 3.5,
+    "uwflow_count": 37,
+    "rmp_rating": 2.3,
+    "rmp_difficulty": 3.6,
+    "rmp_would_take_again": 66.7,
+    "courses": [
+      "ECON 101"
+    ]
+  },
+  {
+    "id": 397,
+    "name": "Ahmet Ozkardas",
+    "rating_liked": 3.2,
+    "rating_clear": 3.3,
+    "rating_engaging": 3.3,
+    "uwflow_count": 19,
+    "rmp_rating": 3.5,
+    "rmp_difficulty": 3.0,
+    "rmp_would_take_again": 61.2,
+    "courses": [
+      "ECON 101"
+    ]
+  },
+  {
+    "id": 5348,
+    "name": "Nafeez Fatima",
+    "rating_liked": 1.8,
+    "rating_clear": 2.2,
+    "rating_engaging": 1.4,
+    "uwflow_count": 91,
+    "rmp_rating": 2.6,
+    "rmp_difficulty": 2.6,
+    "rmp_would_take_again": 25.0,
+    "courses": [
+      "ECON 101"
+    ]
+  },
+  {
+    "id": 4332,
+    "name": "Lutz-Alexander Busch",
+    "rating_liked": 1.3,
+    "rating_clear": 0.5,
+    "rating_engaging": 1.8,
+    "uwflow_count": 17,
+    "rmp_rating": 2.4,
+    "rmp_difficulty": 4.4,
+    "rmp_would_take_again": 52.6,
+    "courses": [
+      "ECON 101"
+    ]
+  }
+]

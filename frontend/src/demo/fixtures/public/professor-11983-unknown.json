@@ -1,0 +1,522 @@
+{
+  "id": 11983,
+  "name": "Unknown",
+  "picture_url": null,
+  "rating_liked": 3.1,
+  "rating_clear": 3.1,
+  "rating_engaging": 3.1,
+  "uwflow_count": 111,
+  "rmp_rating": null,
+  "rmp_difficulty": null,
+  "rmp_would_take_again": null,
+  "rmp_num_ratings": null,
+  "rmp_department": null,
+  "courses": [
+    {
+      "course_id": "CS 246",
+      "title": "Object-Oriented Software Development"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 191144,
+      "course_id": "CS 246",
+      "course_comment": "The tutorials helped more than the lectures. Practice problems are key.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2025-09-17 23:20:00.325661"
+    },
+    {
+      "id": 181581,
+      "course_id": "CS 341",
+      "course_comment": "Hard but rewarding. Expect to spend most weekends on the projects for this course, and go to office hours early in the term, before the queue gets long. The exams follow the practice material closely.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2025-04-01 19:29:16.774239+00:00"
+    },
+    {
+      "id": 179323,
+      "course_id": "GEOG 305",
+      "course_comment": "Not my favourite, but the concepts come up again in upper-year courses.",
+      "prof_comment": "Explains things clearly and answers questions patiently.",
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 2,
+      "created_at": "2025-02-03 21:09:08.722519+00:00"
+    },
+    {
+      "id": 175297,
+      "course_id": "ARTS 130",
+      "course_comment": "Solid course. The assignments take time but they teach you the material.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 2,
+      "created_at": "2024-12-12 18:13:44.330718+00:00"
+    },
+    {
+      "id": 175163,
+      "course_id": "ARTS 130",
+      "course_comment": "The tutorials helped more than the lectures. Practice problems are key.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": 1,
+      "prof_engaging": 0,
+      "created_at": "2024-12-12 01:49:17.874090+00:00"
+    },
+    {
+      "id": 174281,
+      "course_id": "CS 484",
+      "course_comment": "Solid course. The assignments take time but they teach you the material.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-12-04 00:38:38.710598+00:00"
+    },
+    {
+      "id": 168275,
+      "course_id": "BIOL 220",
+      "course_comment": "Useful later in the program. The midterm was fair, the final harder.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-08-15 02:24:13.029726+00:00"
+    },
+    {
+      "id": 167951,
+      "course_id": "ME 561",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-08-12 02:06:40.835691+00:00"
+    },
+    {
+      "id": 166805,
+      "course_id": "GEOG 202",
+      "course_comment": "The tutorials helped more than the lectures. Practice problems are key.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": 0,
+      "prof_engaging": 0,
+      "created_at": "2024-07-24 14:20:47.281428+00:00"
+    },
+    {
+      "id": 166758,
+      "course_id": "ERS 335",
+      "course_comment": "Not my favourite, but the concepts come up again in upper-year courses.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": 1,
+      "prof_engaging": null,
+      "created_at": "2024-07-23 16:00:22.604416+00:00"
+    },
+    {
+      "id": 166143,
+      "course_id": "GENE 101",
+      "course_comment": null,
+      "prof_comment": "Engaging lecturer who uses plenty of examples.",
+      "liked": 0,
+      "prof_clear": 0,
+      "prof_engaging": 0,
+      "created_at": "2024-07-16 18:01:29.519518+00:00"
+    },
+    {
+      "id": 165813,
+      "course_id": "HLTH 205",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": 3,
+      "prof_engaging": 1,
+      "created_at": "2024-07-03 15:54:24.527537+00:00"
+    },
+    {
+      "id": 165811,
+      "course_id": "KIN 217",
+      "course_comment": "Solid course. The assignments take time but they teach you the material.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 2,
+      "prof_engaging": 3,
+      "created_at": "2024-07-03 15:54:20.268201+00:00"
+    },
+    {
+      "id": 165809,
+      "course_id": "HLTH 201",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 2,
+      "prof_engaging": 2,
+      "created_at": "2024-07-03 15:54:17.176953+00:00"
+    },
+    {
+      "id": 165797,
+      "course_id": "ENGL 108A",
+      "course_comment": "Mostly review if you have seen the basics before; easy marks if you keep up.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": 0,
+      "prof_engaging": 0,
+      "created_at": "2024-07-03 15:46:46.438150+00:00"
+    },
+    {
+      "id": 165091,
+      "course_id": "PD 19",
+      "course_comment": "Lectures were clear and the notes were enough to do well on the exams.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": 0,
+      "prof_engaging": 0,
+      "created_at": "2024-06-04 19:19:05.052568+00:00"
+    },
+    {
+      "id": 164280,
+      "course_id": "MATH 146",
+      "course_comment": "Heavy workload in the second half; start the assignments early.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 0,
+      "prof_engaging": 0,
+      "created_at": "2024-05-15 17:28:48.723446+00:00"
+    },
+    {
+      "id": 163403,
+      "course_id": "CS 446",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": "Posts thorough notes after every lecture.",
+      "liked": 1,
+      "prof_clear": 2,
+      "prof_engaging": null,
+      "created_at": "2024-05-01 22:58:14.187811+00:00"
+    },
+    {
+      "id": 163221,
+      "course_id": "ECON 406",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-04-29 20:54:31.375549+00:00"
+    },
+    {
+      "id": 163205,
+      "course_id": "AMATH 350",
+      "course_comment": "Lectures were clear and the notes were enough to do well on the exams.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-04-29 19:32:37.130344+00:00"
+    },
+    {
+      "id": 162863,
+      "course_id": "ENVE 223",
+      "course_comment": "Fine course overall. Grading was consistent and the TAs answered questions quickly on the forum.",
+      "prof_comment": "Engaging lecturer who uses plenty of examples.",
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 1,
+      "created_at": "2024-04-26 15:20:12.064414+00:00"
+    },
+    {
+      "id": 162744,
+      "course_id": "GEOG 207",
+      "course_comment": "Heavy workload in the second half; start the assignments early.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-04-25 02:30:14.151604+00:00"
+    },
+    {
+      "id": 162743,
+      "course_id": "REC 280",
+      "course_comment": "Useful later in the program. The midterm was fair, the final harder.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-04-25 02:27:26.529164+00:00"
+    },
+    {
+      "id": 162199,
+      "course_id": "KIN 320",
+      "course_comment": "Heavy workload in the second half; start the assignments early.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-04-19 19:50:43.438450+00:00"
+    },
+    {
+      "id": 162195,
+      "course_id": "KIN 427",
+      "course_comment": "Fine course overall. Grading was consistent and the TAs answered questions quickly on the forum.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 1,
+      "prof_engaging": 2,
+      "created_at": "2024-04-19 19:11:55.721408+00:00"
+    },
+    {
+      "id": 161326,
+      "course_id": "KIN 360",
+      "course_comment": "Heavy workload in the second half; start the assignments early.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-04-11 17:21:03.410971+00:00"
+    },
+    {
+      "id": 161325,
+      "course_id": "KIN 427",
+      "course_comment": "Not my favourite, but the concepts come up again in upper-year courses.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-04-11 17:21:01.766538+00:00"
+    },
+    {
+      "id": 161012,
+      "course_id": "CS 349",
+      "course_comment": "Mostly review if you have seen the basics before; easy marks if you keep up.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-04-07 01:51:44.559691+00:00"
+    },
+    {
+      "id": 160899,
+      "course_id": "MSCI 541",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-04-05 20:06:13.477466+00:00"
+    },
+    {
+      "id": 160622,
+      "course_id": "PHYS 349",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-04-01 19:36:30.782066+00:00"
+    },
+    {
+      "id": 160614,
+      "course_id": "CO 471",
+      "course_comment": "Fine course overall. Grading was consistent and the TAs answered questions quickly on the forum.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-04-01 14:03:26.615779+00:00"
+    },
+    {
+      "id": 159645,
+      "course_id": "CHE 361",
+      "course_comment": "Solid course. The assignments take time but they teach you the material.",
+      "prof_comment": "Posts thorough notes after every lecture.",
+      "liked": 0,
+      "prof_clear": 1,
+      "prof_engaging": 1,
+      "created_at": "2024-03-17 16:43:17.091902+00:00"
+    },
+    {
+      "id": 159547,
+      "course_id": "KIN 146",
+      "course_comment": "Lectures were clear and the notes were enough to do well on the exams.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-03-13 21:43:15.227169+00:00"
+    },
+    {
+      "id": 158715,
+      "course_id": "ENBUS 315",
+      "course_comment": null,
+      "prof_comment": "Approachable in office hours and responsive to email.",
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 4,
+      "created_at": "2024-02-07 01:52:35.959744+00:00"
+    },
+    {
+      "id": 158714,
+      "course_id": "ERS 374",
+      "course_comment": "Interesting content, but the pace was fast and office hours filled up.",
+      "prof_comment": "Good at connecting the theory to real problems.",
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-02-07 01:51:49.377317+00:00"
+    },
+    {
+      "id": 157481,
+      "course_id": "SFM 101",
+      "course_comment": "Not my favourite, but the concepts come up again in upper-year courses.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 3,
+      "created_at": "2024-01-11 20:07:17.120530+00:00"
+    },
+    {
+      "id": 157337,
+      "course_id": "CS 484",
+      "course_comment": "Hard but rewarding. Expect to spend most weekends on the projects for this course, and go to office hours early in the term, before the queue gets long. The exams follow the practice material closely.",
+      "prof_comment": "Explains things clearly and answers questions patiently.",
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-01-10 18:55:27.132084+00:00"
+    },
+    {
+      "id": 157314,
+      "course_id": "ANTH 100",
+      "course_comment": "Heavy workload in the second half; start the assignments early.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-01-10 15:32:18.077900+00:00"
+    },
+    {
+      "id": 156556,
+      "course_id": "ECE 203",
+      "course_comment": "Useful later in the program. The midterm was fair, the final harder.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2024-01-05 03:28:34.199951+00:00"
+    },
+    {
+      "id": 156396,
+      "course_id": "ENGL 108T",
+      "course_comment": "Hard but rewarding. Expect to spend most weekends on the projects for this course, and go to office hours early in the term, before the queue gets long. The exams follow the practice material closely.",
+      "prof_comment": "Posts thorough notes after every lecture.",
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 4,
+      "created_at": "2024-01-03 19:56:30.593014+00:00"
+    },
+    {
+      "id": 156005,
+      "course_id": "ECON 241",
+      "course_comment": "Hard but rewarding. Expect to spend most weekends on the projects for this course, and go to office hours early in the term, before the queue gets long. The exams follow the practice material closely.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2023-12-30 10:05:18.179585+00:00"
+    },
+    {
+      "id": 155574,
+      "course_id": "CS 241",
+      "course_comment": "Solid course. The assignments take time but they teach you the material.",
+      "prof_comment": "Covers the material at a steady pace with worked examples.",
+      "liked": 0,
+      "prof_clear": 0,
+      "prof_engaging": 3,
+      "created_at": "2023-12-25 16:10:06.414957+00:00"
+    },
+    {
+      "id": 155268,
+      "course_id": "GEOE 354",
+      "course_comment": "The tutorials helped more than the lectures. Practice problems are key.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2023-12-24 05:54:32.583299+00:00"
+    },
+    {
+      "id": 154968,
+      "course_id": "ECON 323",
+      "course_comment": "Useful later in the program. The midterm was fair, the final harder.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 4,
+      "created_at": "2023-12-23 08:45:31.810347+00:00"
+    },
+    {
+      "id": 154864,
+      "course_id": "BIOL 345",
+      "course_comment": "Not my favourite, but the concepts come up again in upper-year courses.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2023-12-22 23:51:31.628186+00:00"
+    },
+    {
+      "id": 154575,
+      "course_id": "NE 491",
+      "course_comment": "Solid course. The assignments take time but they teach you the material.",
+      "prof_comment": "Covers the material at a steady pace with worked examples.",
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 4,
+      "created_at": "2023-12-20 03:17:10.224297+00:00"
+    },
+    {
+      "id": 154566,
+      "course_id": "NE 454B",
+      "course_comment": "Not my favourite, but the concepts come up again in upper-year courses.",
+      "prof_comment": "Cares about students learning the material; gives useful feedback on assignments and makes time after class for questions. Exams were long but matched what was taught.",
+      "liked": 0,
+      "prof_clear": 3,
+      "prof_engaging": 2,
+      "created_at": "2023-12-20 02:51:36.904254+00:00"
+    },
+    {
+      "id": 154404,
+      "course_id": "GEOG 305",
+      "course_comment": "Mostly review if you have seen the basics before; easy marks if you keep up.",
+      "prof_comment": "Good at connecting the theory to real problems.",
+      "liked": 1,
+      "prof_clear": 3,
+      "prof_engaging": 2,
+      "created_at": "2023-12-18 21:55:04.741628+00:00"
+    },
+    {
+      "id": 153909,
+      "course_id": "SE 390",
+      "course_comment": "Lectures were clear and the notes were enough to do well on the exams.",
+      "prof_comment": null,
+      "liked": 0,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2023-12-15 20:36:20.793651+00:00"
+    },
+    {
+      "id": 153767,
+      "course_id": "PSYCH 257",
+      "course_comment": "Useful later in the program. The midterm was fair, the final harder.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": null,
+      "prof_engaging": null,
+      "created_at": "2023-12-14 22:02:09.455801+00:00"
+    }
+  ]
+}

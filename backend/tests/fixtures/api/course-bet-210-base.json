@@ -1,0 +1,35 @@
+{
+  "course_id": "BET 210",
+  "title": "Business Technology and Infrastructure",
+  "description": "Modern organizations increasingly rely on a technological infrastructure that informs what can be accomplished, the prospects for long-term growth, and its overall competitiveness. In this course, students will learn about underlying technologies, gain insights into planning for new technologies, evaluate existing systems, and understand the various roles and issues related to corporate information systems management.",
+  "credits": null,
+  "faculty": "BET",
+  "prerequisites": null,
+  "antirequisites": null,
+  "corequisites": null,
+  "breadth_category": "Social Science",
+  "rating_liked": 4.5,
+  "rating_easy": 4.7,
+  "rating_useful": 3.5,
+  "review_count": 46,
+  "sections": [
+    {
+      "id": 4904,
+      "course_id": "BET 210",
+      "section_code": "81",
+      "component": "81",
+      "professor": "TBA",
+      "day_pattern": null,
+      "start_time": null,
+      "end_time": null,
+      "location": "ONLN ONLINE",
+      "seats_current": 250,
+      "seats_capacity": 250,
+      "is_closed": true,
+      "building": null,
+      "building_name": null,
+      "date_start": null,
+      "date_end": null
+    }
+  ]
+}

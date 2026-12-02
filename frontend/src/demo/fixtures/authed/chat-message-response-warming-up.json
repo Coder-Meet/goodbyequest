@@ -1,0 +1,13 @@
+{
+  "thread_id": 0,
+  "message_id": 0,
+  "ai_response": "⏳ **CourseMatch AI is warming up** — this usually takes 10–20 seconds after a server restart. Please send your message again in a moment!\n\nWhile you wait, you can browse courses, check schedules, or explore the app.",
+  "status": "not_ready",
+  "term": null,
+  "tool_calls": [],
+  "referenced_courses": [],
+  "schedule_proposals": [],
+  "model": "warming-up",
+  "is_locked": false,
+  "messages_remaining": -1
+}

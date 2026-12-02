@@ -1,0 +1,51 @@
+[
+  {
+    "courseId": "013117",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 1,
+    "termCode": "1271",
+    "classNumber": 4537,
+    "courseComponent": "LEC",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 99,
+    "enrolledStudents": 0,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "013117",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 1,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-01T00:00:00",
+        "classMeetingStartTime": "2026-11-19T12:30:00",
+        "classMeetingEndTime": "2026-11-19T15:50:00",
+        "classMeetingDayPatternCode": "R",
+        "classMeetingWeekPatternCode": "NNNYNNN",
+        "locationName": "UW CAMBRIDGE"
+      },
+      {
+        "courseId": "013117",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 1,
+        "termCode": "1271",
+        "classMeetingNumber": 2,
+        "scheduleStartDate": "2027-04-08T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": "2026-11-19T09:00:00",
+        "classMeetingEndTime": "2026-11-19T17:20:00",
+        "classMeetingDayPatternCode": "MRFS",
+        "classMeetingWeekPatternCode": "YNNYYYN",
+        "locationName": "UW CAMBRIDGE"
+      }
+    ],
+    "instructorData": null
+  }
+]

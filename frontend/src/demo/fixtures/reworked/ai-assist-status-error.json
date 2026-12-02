@@ -1,0 +1,42 @@
+{
+  "response": "I encountered an error: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.. Please try again.",
+  "status": "error",
+  "actions": [],
+  "proposed_changes": [],
+  "target_schedule_id": 32,
+  "target_schedule_name": "Plan A – afternoons free, co-op backup with every CS 341 tut",
+  "schedule": {
+    "id": 32,
+    "name": "Plan A – afternoons free, co-op backup with every CS 341 tut",
+    "term": "1271",
+    "courses": [
+      {
+        "schedule_course_id": 137,
+        "section_id": 5607,
+        "course_id": "CS 341",
+        "course_title": "Algorithms",
+        "course_credits": null,
+        "section_code": "LEC 001",
+        "professor": "TBA",
+        "day_pattern": "TTh",
+        "start_time": "10:00",
+        "end_time": "11:20",
+        "location": "UW U",
+        "seats_current": 58,
+        "seats_capacity": 81,
+        "date_start": "2027-01-11",
+        "date_end": "2027-04-12"
+      }
+    ],
+    "total_credits": null,
+    "conflicts": [],
+    "warnings": [
+      "CS 341: Missing required TUT section. Please add it to your schedule.",
+      "CS 341: Missing required TST section. Please add it to your schedule."
+    ],
+    "commutes": []
+  },
+  "thread_id": 107,
+  "is_locked": false,
+  "messages_remaining": 20
+}

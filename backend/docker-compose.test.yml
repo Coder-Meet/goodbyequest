@@ -1,0 +1,30 @@
+# The disposable PostgreSQL server the test suite creates and drops databases on.
+#
+#   docker compose -f docker-compose.test.yml up -d --wait
+#   TEST_DATABASE_URL=postgresql://test:test@127.0.0.1:54342/test python -m pytest
+#   docker compose -f docker-compose.test.yml down
+#
+# Without TEST_DATABASE_URL the database tests are skipped. The data lives in
+# memory and is gone when the container stops. It is PostgreSQL 16 with
+# pgvector, production's major version (alembic/baseline was dumped from 16.16).
+name: coursematch-test
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+      POSTGRES_DB: test
+    ports:
+      - "127.0.0.1:54342:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    # Durability is pointless for a server that is thrown away; these make
+    # creating and copying databases several times faster.
+    command: ["postgres", "-c", "fsync=off", "-c", "synchronous_commit=off", "-c", "full_page_writes=off"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d test -h 127.0.0.1"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

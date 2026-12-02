@@ -1,0 +1,17 @@
+/* The month (DESIGN-SPEC m.5), loaded with MonthView only when a student opens it, so the week's
+   first paint does not carry it (the CSS budget per first paint, decision 7). */
+.sc-month { background: hsl(var(--calendar)); border-top: 2px solid hsl(var(--ink)); }
+.sc-month__grid { display: grid; grid-template-columns: var(--sc-cols); }
+.sc-mhead { padding: 8px; border-bottom: 1px solid hsl(var(--border)); }
+.sc-mcell { display: grid; align-content: start; gap: 3px; min-height: 118px; padding: 6px; border-right: 1px solid hsl(var(--border)); border-bottom: 1px solid hsl(var(--border)); text-align: left; }
+.sc-mcell:nth-child(7n) { border-right: 0; }
+.sc-mcell[data-weekend] { background: hsl(var(--background)); }
+.sc-mcell[data-out] > :first-child { color: hsl(var(--subtle)); }
+.sc-mcell[aria-current="date"] > :first-child { font-weight: 600; color: hsl(var(--foreground)); }
+.sc-mchip { display: flex; align-items: center; gap: 6px; min-height: 18px; padding: 0 6px; overflow: hidden; white-space: nowrap; font-size: 12px; line-height: 18px; background: hsl(var(--cf)); color: hsl(var(--cd)); }
+.sc-mchip > b { font: 600 12px/18px var(--font-mono); }
+.sc-month[data-compact] .sc-mcell { justify-items: center; gap: 4px; min-height: 58px; padding: 4px; }
+.sc-month[data-compact] .sc-mcell[aria-pressed="true"] { background: hsl(var(--ink)); color: hsl(var(--on-ink)); }
+.sc-month[data-compact] .sc-mcell[aria-pressed="true"] > * { color: hsl(var(--on-ink)); }
+.sc-bars { display: flex; gap: 2px; }
+.sc-bars > i { width: 5px; height: 10px; background: hsl(var(--cf)); box-shadow: inset 0 0 0 1px hsl(var(--cd)); }

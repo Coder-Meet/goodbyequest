@@ -1,0 +1,199 @@
+@import "./fonts.css";
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 72px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-background font-sans text-ui text-foreground antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  /* One focus ring for everything: 2px in the ring colour, 2px outside (spec j). Rows and other
+     full-width things pull it inside with `outline-offset: -2px`. */
+  :focus {
+    outline: none;
+  }
+  :focus-visible,
+  [data-preview="focus"] {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* Display type: Bricolage at its optical size and width. */
+  .type-display {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+
+  /* A code inside running text, a toast or a button: mono, slightly smaller, never broken (spec d.1). */
+  .cx {
+    font-family: var(--font-mono);
+    font-size: 0.93em;
+    font-weight: 450;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  /* Column heads and table keys: mono caps in the subtle ink. Never on sentences, buttons or nav. */
+  .type-label {
+    @apply font-mono text-label font-medium uppercase text-subtle;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The quiet button's invisible extension to a 44px target on phones (spec j). */
+  .hit-44 {
+    position: relative;
+  }
+  @media (max-width: 767px) {
+    .hit-44::after {
+      content: "";
+      position: absolute;
+      inset: -10px -8px;
+    }
+  }
+}
+
+/* The Buy Me a Coffee widget draws a floating button; ours is the support link (src/lib/support.ts),
+   which clicks this one to open the widget's panel. */
+#bmc-wbtn {
+  display: none !important;
+}
+
+/* The pen draws once, in the direction it was written (spec e, h). With reduced motion it is simply
+   there: the waiting state and the animations exist only when motion is allowed. */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+.pen-sweep {
+  -webkit-mask: conic-gradient(from -70deg, #000 var(--sweep), transparent 0);
+  mask: conic-gradient(from -70deg, #000 var(--sweep), transparent 0);
+}
+@keyframes gq-pen-wipe {
+  from {
+    clip-path: inset(-20% 100% -20% -2%);
+  }
+  to {
+    clip-path: inset(-20% -2% -20% -2%);
+  }
+}
+@keyframes gq-pen-sweep {
+  from {
+    --sweep: 0deg;
+  }
+  to {
+    --sweep: 360deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pen-mark[data-pen-draw="waiting"] {
+    clip-path: inset(-20% 100% -20% -2%);
+  }
+  .pen-mark.pen-sweep[data-pen-draw="waiting"] {
+    clip-path: none;
+    --sweep: 0deg;
+  }
+  .pen-mark[data-pen-draw="drawing"] {
+    animation: gq-pen-wipe var(--duration-pen) var(--ease-settle) both;
+  }
+  .pen-mark.pen-sweep[data-pen-draw="drawing"] {
+    animation-name: gq-pen-sweep;
+  }
+  /* A note follows its mark 200ms later. */
+  .pen-mark[data-pen-note][data-pen-draw="drawing"] {
+    animation-duration: var(--duration-reveal);
+    animation-delay: 200ms;
+  }
+}
+
+@layer components {
+  .stepper {
+    display: inline-flex;
+    flex: none;
+    gap: 2px;
+    vertical-align: -1px;
+  }
+  .stepper > i {
+    width: 5px;
+    height: 9px;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stepper > i {
+      animation: gq-step 900ms steps(1) infinite;
+    }
+    .stepper > i:nth-child(2) {
+      animation-delay: 300ms;
+    }
+    .stepper > i:nth-child(3) {
+      animation-delay: 600ms;
+    }
+  }
+
+  /* Skeleton bars pulse only once a wait has lasted 400ms, and never with reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton-pulse {
+      animation: gq-pulse 1s 400ms ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes gq-step {
+  0%,
+  66% {
+    background: currentColor;
+  }
+  67%,
+  100% {
+    background: transparent;
+  }
+}
+@keyframes gq-pulse {
+  to {
+    opacity: 0.55;
+  }
+}

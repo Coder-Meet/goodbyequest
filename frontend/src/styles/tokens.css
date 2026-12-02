@@ -1,0 +1,299 @@
+/*
+ * GENERATED from src/styles/tokens.ts by tokens.test.ts. Edit tokens.ts, then run
+ * `npx vitest run src/styles --update`.
+ *
+ * Themes: light is the default. `.dark` on <html> (or on any element, for a dark specimen inside a
+ * light page) switches to dark, and `.light` holds light against a dark system. With neither class
+ * the media query follows the system, so the right theme shows before any script has run.
+ */
+@layer base {
+  :root,
+  .light {
+    color-scheme: light;
+    /* Paper and ink */
+    --background: 42.9 28% 95.1%; /* #F6F4EF / #0E0E0D page, rail, heads */
+    --foreground: 60 5.3% 7.5%; /* #141412 / #F2F0EA ink */
+    --card: 0 0% 100%; /* #FFFFFF / #181817 tables, inputs, lists */
+    --card-foreground: 60 5.3% 7.5%;
+    --popover: 0 0% 100%; /* #FFFFFF / #222220 menus, dialogs, sheets */
+    --popover-foreground: 60 5.3% 7.5%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 60 5.3% 7.5%;
+    --muted: 43.6 22.4% 90.4%; /* #ECE9E1 / #222220 hover ground, skeleton bars */
+    --muted-foreground: 43.6 6.9% 31.2%; /* #55524A / #B3AFA5 secondary text */
+    --accent: 43.6 22.4% 90.4%; /* shadcn’s neutral hover ground. Never cobalt */
+    --accent-foreground: 60 5.3% 7.5%;
+    --subtle: 41.5 6.5% 39.4%; /* #6B675E / #8C887F labels, column heads, "Not posted" */
+    --border: 44 16.5% 82.2%; /* #D9D5CA / #33322F hairlines */
+    --rule-faint: 41.5 21.3% 88%; /* #E7E3DA / #262624 half hours, sub-rows */
+    --input: 42.9 5.8% 52.9%; /* #8E8A80 / #6E6A62 anything you type in or toggle */
+    --input-hover: 38.2 4.3% 50%; /* #85817A / #77736A a hovered secondary button */
+    --calendar: 0 0% 100%; /* #FFFFFF / #121211 calendar ground */
+    --ink: 60 5.3% 7.5%;
+    --on-ink: 42.9 28% 95.1%;
+    /* Cobalt: the student’s hand */
+    --primary: 227.5 74.7% 48%; /* #1F45D6 / #2F55E8 the one filled action */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 227.8 76% 39.2%; /* #1837B0 / #2446C4 */
+    --primary-press: 228 75.8% 32.4%; /* #142D91 / #1C389E */
+    --primary-tint: 227 74.2% 93.9%; /* #E4E9FB / #1A2247 selected row */
+    --ring: 227.5 74.7% 48%; /* #1F45D6 / #8FA8FF focus ring */
+    --link: 227.5 74.7% 48%;
+    --pen: 227.5 74.7% 48%; /* every pen mark */
+    /* Status: always with a word and a shape */
+    --success: 146.6 63.2% 24.5%; /* #17663A / #6FD08F open, add */
+    --success-tint: 138.8 40% 92.2%; /* #E3F3E8 / #11261A */
+    --success-mark: 145.7 65.1% 33.7%; /* #1E8E4E / #3FB56B */
+    --warning: 32.6 100% 27.1%; /* #8A4B00 / #F2B84B nearly full, caution */
+    --warning-tint: 39.5 86.4% 91.4%; /* #FCEFD6 / #2B1F08 */
+    --warning-mark: 35.9 100% 36.1%; /* #B86E00 / #E0A030 */
+    --destructive: 3.5 71.6% 37.3%; /* #A3231B / #FF8A7E full, remove, error */
+    --destructive-foreground: 0 0% 100%;
+    --destructive-tint: 7.5 75% 93.7%; /* #FBE6E3 / #2E1412 */
+    --destructive-mark: 4 65.7% 50.8%; /* #D43A2F / #F0645A */
+    --info: 43.6 6.9% 31.2%; /* neutral notices are ink, never cobalt */
+    --info-tint: 43.6 22.4% 90.4%;
+    --conflict: 4.3 73.8% 40.4%; /* #B3261B / #FF6B5E ring, hatch, numbered tag */
+    --on-conflict: 0 0% 100%;
+    /* Eight course colours: a field, the deep printed on it, and the outline of an unfilled block */
+    --c1: 203.3 92.5% 68.8%; /* Sky #66C0F9; dims at night */
+    --c1-deep: 202.9 63.6% 19.4%; /* #123951 */
+    --c1-line: var(--c1-deep);
+    --c2: 256.2 100% 75.3%; /* Iris #A381FF; dims at night */
+    --c2-deep: 255.5 44.9% 13.5%; /* #1B1332 */
+    --c2-line: var(--c2-deep);
+    --c3: 331.7 83.2% 79%; /* Rose #F69DC7; dims at night */
+    --c3-deep: 324.8 73.1% 23.3%; /* #671043 */
+    --c3-line: var(--c3-deep);
+    --c4: 57 97.4% 44.9%; /* Lemon #E2D703; dims at night */
+    --c4-deep: 57.2 39.4% 21.4%; /* #4C4A21 */
+    --c4-line: var(--c4-deep);
+    --c5: 178.6 89.5% 62.5%; /* Aqua #4AF5F1; dims at night */
+    --c5-deep: 179 51.3% 22.5%; /* #1C5756 */
+    --c5-line: var(--c5-deep);
+    --c6: 286.6 35.1% 62.5%; /* Plum #B27EC1; dims at night */
+    --c6-deep: 287 86% 8.4%; /* #200328 */
+    --c6-line: var(--c6-deep);
+    --c7: 23.1 6.9% 62.9%; /* Stone #A79F9A; dims at night */
+    --c7-deep: 21.8 15.5% 13.9%; /* #29221E */
+    --c7-line: var(--c7-deep);
+    --c8: 204.4 12.3% 57.1%; /* Steel #84949F; dims at night */
+    --c8-deep: 204.5 64.7% 6.7%; /* #06131C */
+    --c8-line: var(--c8-deep);
+    /* Translucent and floating */
+    --tag-plate: rgb(20 20 18 / 0.08);
+    --scrim: rgb(20 20 18 / 0.42);
+    --shadow-float: 0 10px 28px -10px rgb(20 20 18 / 0.28);
+  }
+
+  .dark {
+    color-scheme: dark;
+    /* Paper and ink */
+    --background: 60 3.7% 5.3%; /* #F6F4EF / #0E0E0D page, rail, heads */
+    --foreground: 45 23.5% 93.3%; /* #141412 / #F2F0EA ink */
+    --card: 60 2.1% 9.2%; /* #FFFFFF / #181817 tables, inputs, lists */
+    --card-foreground: 45 23.5% 93.3%;
+    --popover: 60 3% 12.9%; /* #FFFFFF / #222220 menus, dialogs, sheets */
+    --popover-foreground: 45 23.5% 93.3%;
+    --secondary: 60 2.1% 9.2%;
+    --secondary-foreground: 45 23.5% 93.3%;
+    --muted: 60 3% 12.9%; /* #ECE9E1 / #222220 hover ground, skeleton bars */
+    --muted-foreground: 42.9 8.4% 67.5%; /* #55524A / #B3AFA5 secondary text */
+    --accent: 60 3% 12.9%; /* shadcn’s neutral hover ground. Never cobalt */
+    --accent-foreground: 45 23.5% 93.3%;
+    --subtle: 41.5 5.3% 52.4%; /* #6B675E / #8C887F labels, column heads, "Not posted" */
+    --border: 45 4.1% 19.2%; /* #D9D5CA / #33322F hairlines */
+    --rule-faint: 60 2.7% 14.5%; /* #E7E3DA / #262624 half hours, sub-rows */
+    --input: 40 5.8% 40.8%; /* #8E8A80 / #6E6A62 anything you type in or toggle */
+    --input-hover: 41.5 5.8% 44.1%; /* #85817A / #77736A a hovered secondary button */
+    --calendar: 60 2.9% 6.9%; /* #FFFFFF / #121211 calendar ground */
+    --ink: 45 23.5% 93.3%;
+    --on-ink: 60 3.7% 5.3%;
+    /* Cobalt: the student’s hand */
+    --primary: 227.7 80.1% 54.7%; /* #1F45D6 / #2F55E8 the one filled action */
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 227.3 69% 45.5%; /* #1837B0 / #2446C4 */
+    --primary-press: 227.1 69.9% 36.5%; /* #142D91 / #1C389E */
+    --primary-tint: 229.3 46.4% 19%; /* #E4E9FB / #1A2247 selected row */
+    --ring: 226.6 100% 78%; /* #1F45D6 / #8FA8FF focus ring */
+    --link: 226.6 100% 78%;
+    --pen: 226.6 100% 78%; /* every pen mark */
+    /* Status: always with a word and a shape */
+    --success: 139.8 50.8% 62.5%; /* #17663A / #6FD08F open, add */
+    --success-tint: 145.7 38.2% 10.8%; /* #E3F3E8 / #11261A */
+    --success-mark: 142.4 48.4% 47.8%; /* #1E8E4E / #3FB56B */
+    --warning: 39.2 86.5% 62.2%; /* #8A4B00 / #F2B84B nearly full, caution */
+    --warning-tint: 39.4 68.6% 10%; /* #FCEFD6 / #2B1F08 */
+    --warning-mark: 38.2 73.9% 53.3%; /* #B86E00 / #E0A030 */
+    --destructive: 5.6 100% 74.7%; /* #A3231B / #FF8A7E full, remove, error */
+    --destructive-foreground: 60 2.1% 9.2%;
+    --destructive-tint: 4.3 43.8% 12.5%; /* #FBE6E3 / #2E1412 */
+    --destructive-mark: 4 83.3% 64.7%; /* #D43A2F / #F0645A */
+    --info: 42.9 8.4% 67.5%; /* neutral notices are ink, never cobalt */
+    --info-tint: 60 3% 12.9%;
+    --conflict: 4.8 100% 68.4%; /* #B3261B / #FF6B5E ring, hatch, numbered tag */
+    --on-conflict: 60 3.7% 5.3%;
+    /* Eight course colours: a field, the deep printed on it, and the outline of an unfilled block */
+    --c1: 202.9 76.2% 62.2%; /* Sky #66C0F9; dims at night */
+    --c1-deep: 202.9 63.6% 19.4%; /* #123951 */
+    --c1-line: var(--c1);
+    --c2: 256.8 78.6% 68.8%; /* Iris #A381FF; dims at night */
+    --c2-deep: 255.5 44.9% 13.5%; /* #1B1332 */
+    --c2-line: var(--c2);
+    --c3: 331.4 62.9% 72.5%; /* Rose #F69DC7; dims at night */
+    --c3-deep: 324.8 73.1% 23.3%; /* #671043 */
+    --c3-line: var(--c3);
+    --c4: 56.6 89.1% 43.3%; /* Lemon #E2D703; dims at night */
+    --c4-deep: 57.2 39.4% 21.4%; /* #4C4A21 */
+    --c4-line: var(--c4);
+    --c5: 178.7 77% 53.9%; /* Aqua #4AF5F1; dims at night */
+    --c5-deep: 179 51.3% 22.5%; /* #1C5756 */
+    --c5-line: var(--c5);
+    --c6: 286.4 29.7% 56.5%; /* Plum #B27EC1; dims at night */
+    --c6-deep: 287 86% 8.4%; /* #200328 */
+    --c6-line: var(--c6);
+    --c7: 23.1 5.9% 57.1%; /* Stone #A79F9A; dims at night */
+    --c7-deep: 21.8 15.5% 13.9%; /* #29221E */
+    --c7-line: var(--c7);
+    --c8: 204.4 10.8% 51.2%; /* Steel #84949F; dims at night */
+    --c8-deep: 204.5 64.7% 6.7%; /* #06131C */
+    --c8-line: var(--c8);
+    /* Translucent and floating */
+    --tag-plate: rgb(242 240 234 / 0.1);
+    --scrim: rgb(0 0 0 / 0.6);
+    --shadow-float: 0 10px 28px -10px rgb(0 0 0 / 0.7);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      color-scheme: dark;
+      /* Paper and ink */
+      --background: 60 3.7% 5.3%; /* #F6F4EF / #0E0E0D page, rail, heads */
+      --foreground: 45 23.5% 93.3%; /* #141412 / #F2F0EA ink */
+      --card: 60 2.1% 9.2%; /* #FFFFFF / #181817 tables, inputs, lists */
+      --card-foreground: 45 23.5% 93.3%;
+      --popover: 60 3% 12.9%; /* #FFFFFF / #222220 menus, dialogs, sheets */
+      --popover-foreground: 45 23.5% 93.3%;
+      --secondary: 60 2.1% 9.2%;
+      --secondary-foreground: 45 23.5% 93.3%;
+      --muted: 60 3% 12.9%; /* #ECE9E1 / #222220 hover ground, skeleton bars */
+      --muted-foreground: 42.9 8.4% 67.5%; /* #55524A / #B3AFA5 secondary text */
+      --accent: 60 3% 12.9%; /* shadcn’s neutral hover ground. Never cobalt */
+      --accent-foreground: 45 23.5% 93.3%;
+      --subtle: 41.5 5.3% 52.4%; /* #6B675E / #8C887F labels, column heads, "Not posted" */
+      --border: 45 4.1% 19.2%; /* #D9D5CA / #33322F hairlines */
+      --rule-faint: 60 2.7% 14.5%; /* #E7E3DA / #262624 half hours, sub-rows */
+      --input: 40 5.8% 40.8%; /* #8E8A80 / #6E6A62 anything you type in or toggle */
+      --input-hover: 41.5 5.8% 44.1%; /* #85817A / #77736A a hovered secondary button */
+      --calendar: 60 2.9% 6.9%; /* #FFFFFF / #121211 calendar ground */
+      --ink: 45 23.5% 93.3%;
+      --on-ink: 60 3.7% 5.3%;
+      /* Cobalt: the student’s hand */
+      --primary: 227.7 80.1% 54.7%; /* #1F45D6 / #2F55E8 the one filled action */
+      --primary-foreground: 0 0% 100%;
+      --primary-hover: 227.3 69% 45.5%; /* #1837B0 / #2446C4 */
+      --primary-press: 227.1 69.9% 36.5%; /* #142D91 / #1C389E */
+      --primary-tint: 229.3 46.4% 19%; /* #E4E9FB / #1A2247 selected row */
+      --ring: 226.6 100% 78%; /* #1F45D6 / #8FA8FF focus ring */
+      --link: 226.6 100% 78%;
+      --pen: 226.6 100% 78%; /* every pen mark */
+      /* Status: always with a word and a shape */
+      --success: 139.8 50.8% 62.5%; /* #17663A / #6FD08F open, add */
+      --success-tint: 145.7 38.2% 10.8%; /* #E3F3E8 / #11261A */
+      --success-mark: 142.4 48.4% 47.8%; /* #1E8E4E / #3FB56B */
+      --warning: 39.2 86.5% 62.2%; /* #8A4B00 / #F2B84B nearly full, caution */
+      --warning-tint: 39.4 68.6% 10%; /* #FCEFD6 / #2B1F08 */
+      --warning-mark: 38.2 73.9% 53.3%; /* #B86E00 / #E0A030 */
+      --destructive: 5.6 100% 74.7%; /* #A3231B / #FF8A7E full, remove, error */
+      --destructive-foreground: 60 2.1% 9.2%;
+      --destructive-tint: 4.3 43.8% 12.5%; /* #FBE6E3 / #2E1412 */
+      --destructive-mark: 4 83.3% 64.7%; /* #D43A2F / #F0645A */
+      --info: 42.9 8.4% 67.5%; /* neutral notices are ink, never cobalt */
+      --info-tint: 60 3% 12.9%;
+      --conflict: 4.8 100% 68.4%; /* #B3261B / #FF6B5E ring, hatch, numbered tag */
+      --on-conflict: 60 3.7% 5.3%;
+      /* Eight course colours: a field, the deep printed on it, and the outline of an unfilled block */
+      --c1: 202.9 76.2% 62.2%; /* Sky #66C0F9; dims at night */
+      --c1-deep: 202.9 63.6% 19.4%; /* #123951 */
+      --c1-line: var(--c1);
+      --c2: 256.8 78.6% 68.8%; /* Iris #A381FF; dims at night */
+      --c2-deep: 255.5 44.9% 13.5%; /* #1B1332 */
+      --c2-line: var(--c2);
+      --c3: 331.4 62.9% 72.5%; /* Rose #F69DC7; dims at night */
+      --c3-deep: 324.8 73.1% 23.3%; /* #671043 */
+      --c3-line: var(--c3);
+      --c4: 56.6 89.1% 43.3%; /* Lemon #E2D703; dims at night */
+      --c4-deep: 57.2 39.4% 21.4%; /* #4C4A21 */
+      --c4-line: var(--c4);
+      --c5: 178.7 77% 53.9%; /* Aqua #4AF5F1; dims at night */
+      --c5-deep: 179 51.3% 22.5%; /* #1C5756 */
+      --c5-line: var(--c5);
+      --c6: 286.4 29.7% 56.5%; /* Plum #B27EC1; dims at night */
+      --c6-deep: 287 86% 8.4%; /* #200328 */
+      --c6-line: var(--c6);
+      --c7: 23.1 5.9% 57.1%; /* Stone #A79F9A; dims at night */
+      --c7-deep: 21.8 15.5% 13.9%; /* #29221E */
+      --c7-line: var(--c7);
+      --c8: 204.4 10.8% 51.2%; /* Steel #84949F; dims at night */
+      --c8-deep: 204.5 64.7% 6.7%; /* #06131C */
+      --c8-line: var(--c8);
+      /* Translucent and floating */
+      --tag-plate: rgb(242 240 234 / 0.1);
+      --scrim: rgb(0 0 0 / 0.6);
+      --shadow-float: 0 10px 28px -10px rgb(0 0 0 / 0.7);
+    }
+  }
+
+  :root {
+    --font-display: "Bricolage Grotesque", "GQ Display Fallback", "Arial Narrow", sans-serif;
+    --font-text: "Instrument Sans", "GQ Text Fallback", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --display-axes: "opsz" 96, "wdth" 90;
+    --radius: 0.125rem; /* 2px: buttons, inputs, toasts. Rows, tables, dialogs and blocks are square */
+    --corner-tut: 14px;
+    --corner-lab: 14px;
+    --corner-sem: 14px;
+    --margin: 24px;
+    --gutter: 24px;
+    --control: 40px;
+    --control-dense: 32px;
+    --control-large: 52px;
+    --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-travel: cubic-bezier(0.7, 0, 0.2, 1);
+    --ease-leave: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-panel: 320ms;
+    --duration-pen: 450ms;
+    --duration-reveal: 600ms;
+    --duration-hero: 900ms;
+  }
+
+  @media (min-width: 1440px) {
+    :root {
+      --margin: 32px;
+    }
+  }
+
+  /* Every phone control is a 44px target. */
+  @media (max-width: 767px) {
+    :root {
+      --margin: 16px;
+      --gutter: 16px;
+      --control: 44px;
+      --control-dense: 44px;
+    }
+  }
+
+  /* Reduced motion: every duration goes to zero, so nothing has to run for content to show. */
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --duration-fast: 0ms;
+      --duration-base: 0ms;
+      --duration-panel: 0ms;
+      --duration-pen: 0ms;
+      --duration-reveal: 0ms;
+      --duration-hero: 0ms;
+    }
+  }
+}

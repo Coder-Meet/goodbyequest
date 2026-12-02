@@ -1,0 +1,341 @@
+{
+ "_about": "Public GET responses captured from the live API on 2026-11-19 after term 1271 was re-synced into the canonical section format (section_code 'LEC 001', days M T W Th F S Su, times, dates). Same requests as ../public/_request-log.json with term=1271, plus three more courses. ../public/ holds the pre-repair shapes and stays as test input for the old formats.",
+ "requests": [
+  {
+   "path": "/health",
+   "status": 200,
+   "bytes": 5526,
+   "fixture": "health.json",
+   "at": "2026-11-19T20:22:13Z"
+  },
+  {
+   "path": "/api/terms",
+   "status": 200,
+   "bytes": 111,
+   "fixture": "terms.json",
+   "at": "2026-11-19T20:22:13Z"
+  },
+  {
+   "path": "/api/courses/search?q=CS&term=1271",
+   "status": 200,
+   "bytes": 13219,
+   "fixture": "search-q-cs-default.json",
+   "at": "2026-11-19T20:22:14Z"
+  },
+  {
+   "path": "/api/courses/search?q=machine%20learning&sort_by=rating&limit=10&term=1271",
+   "status": 200,
+   "bytes": 9265,
+   "fixture": "search-q-machine-learning-sort-rating.json",
+   "at": "2026-11-19T20:22:14Z"
+  },
+  {
+   "path": "/api/courses/search?faculty=MATH&min_level=300&offered_term=true&term=1271&sort_by=code&limit=10",
+   "status": 200,
+   "bytes": 5680,
+   "fixture": "search-faculty-math-level300-offered-sort-code.json",
+   "at": "2026-11-19T20:22:15Z"
+  },
+  {
+   "path": "/api/courses/search?breadth=Humanities&min_rating=4&rating_metric=easy&sort_by=ease&limit=10&term=1271",
+   "status": 200,
+   "bytes": 6120,
+   "fixture": "search-breadth-humanities-minrating4-easy.json",
+   "at": "2026-11-19T20:22:15Z"
+  },
+  {
+   "path": "/api/courses/search?sort_by=reviews&limit=5&offset=5&term=1271",
+   "status": 200,
+   "bytes": 3536,
+   "fixture": "search-all-sort-reviews-page2-limit5-offset5.json",
+   "at": "2026-11-19T20:22:16Z"
+  },
+  {
+   "path": "/api/courses/search?q=zzzqqqxyz&term=1271",
+   "status": 200,
+   "bytes": 24,
+   "fixture": "search-empty-result.json",
+   "at": "2026-11-19T20:22:16Z"
+  },
+  {
+   "path": "/api/courses/suggest?q=cs%203",
+   "status": 200,
+   "bytes": 755,
+   "fixture": "suggest-q-cs3.json",
+   "at": "2026-11-19T20:22:17Z"
+  },
+  {
+   "path": "/api/courses/suggest?q=econ&limit=5",
+   "status": 200,
+   "bytes": 498,
+   "fixture": "suggest-q-econ-limit5.json",
+   "at": "2026-11-19T20:22:17Z"
+  },
+  {
+   "path": "/api/courses/CS%20341?term=1271",
+   "status": 200,
+   "bytes": 3695,
+   "fixture": "course-cs-341-base.json",
+   "at": "2026-11-19T20:22:18Z"
+  },
+  {
+   "path": "/api/courses/CS%20341/detail?term=1271",
+   "status": 200,
+   "bytes": 26122,
+   "fixture": "course-cs-341-detail.json",
+   "at": "2026-11-19T20:22:19Z"
+  },
+  {
+   "path": "/api/courses/CS%20341/sections?term=1271",
+   "status": 200,
+   "bytes": 2925,
+   "fixture": "course-cs-341-sections.json",
+   "at": "2026-11-19T20:22:20Z"
+  },
+  {
+   "path": "/api/courses/CS%20341/seats?term=1271",
+   "status": 200,
+   "bytes": 1055,
+   "fixture": "course-cs-341-seats.json",
+   "at": "2026-11-19T20:22:20Z"
+  },
+  {
+   "path": "/api/courses/CS%20341/professors",
+   "status": 200,
+   "bytes": 1213,
+   "fixture": "course-cs-341-professors.json",
+   "at": "2026-11-19T20:22:21Z"
+  },
+  {
+   "path": "/api/courses/CS%20479/detail?term=1271",
+   "status": 200,
+   "bytes": 13575,
+   "fixture": "course-cs-479-detail.json",
+   "at": "2026-11-19T20:22:22Z"
+  },
+  {
+   "path": "/api/courses/CS%20479?term=1271",
+   "status": 200,
+   "bytes": 2120,
+   "fixture": "course-cs-479-base.json",
+   "at": "2026-11-19T20:22:22Z"
+  },
+  {
+   "path": "/api/courses/CS%20479/sections?term=1271",
+   "status": 200,
+   "bytes": 1347,
+   "fixture": "course-cs-479-sections.json",
+   "at": "2026-11-19T20:22:23Z"
+  },
+  {
+   "path": "/api/courses/CS%20479/seats?term=1271",
+   "status": 200,
+   "bytes": 945,
+   "fixture": "course-cs-479-seats.json",
+   "at": "2026-11-19T20:22:23Z"
+  },
+  {
+   "path": "/api/courses/CS%20479/professors",
+   "status": 200,
+   "bytes": 200,
+   "fixture": "course-cs-479-professors.json",
+   "at": "2026-11-19T20:22:24Z"
+  },
+  {
+   "path": "/api/courses/MATH%20135/sections?term=1271",
+   "status": 200,
+   "bytes": 1996,
+   "fixture": "course-math-135-sections.json",
+   "at": "2026-11-19T20:22:25Z"
+  },
+  {
+   "path": "/api/courses/MATH%20135?term=1271",
+   "status": 200,
+   "bytes": 2655,
+   "fixture": "course-math-135-base.json",
+   "at": "2026-11-19T20:22:25Z"
+  },
+  {
+   "path": "/api/courses/MATH%20135/detail?term=1271",
+   "status": 200,
+   "bytes": 20991,
+   "fixture": "course-math-135-detail.json",
+   "at": "2026-11-19T20:22:26Z"
+  },
+  {
+   "path": "/api/courses/MATH%20135/seats?term=1271",
+   "status": 200,
+   "bytes": 751,
+   "fixture": "course-math-135-seats.json",
+   "at": "2026-11-19T20:22:27Z"
+  },
+  {
+   "path": "/api/courses/MATH%20135/professors",
+   "status": 200,
+   "bytes": 2233,
+   "fixture": "course-math-135-professors.json",
+   "at": "2026-11-19T20:22:27Z"
+  },
+  {
+   "path": "/api/courses/ECON%20101/seats?term=1271",
+   "status": 200,
+   "bytes": 858,
+   "fixture": "course-econ-101-seats.json",
+   "at": "2026-11-19T20:22:28Z"
+  },
+  {
+   "path": "/api/courses/ECON%20101?term=1271",
+   "status": 200,
+   "bytes": 2978,
+   "fixture": "course-econ-101-base.json",
+   "at": "2026-11-19T20:22:29Z"
+  },
+  {
+   "path": "/api/courses/ECON%20101/detail?term=1271",
+   "status": 200,
+   "bytes": 17822,
+   "fixture": "course-econ-101-detail.json",
+   "at": "2026-11-19T20:22:30Z"
+  },
+  {
+   "path": "/api/courses/ECON%20101/sections?term=1271",
+   "status": 200,
+   "bytes": 2319,
+   "fixture": "course-econ-101-sections.json",
+   "at": "2026-11-19T20:22:30Z"
+  },
+  {
+   "path": "/api/courses/ECON%20101/professors",
+   "status": 200,
+   "bytes": 1226,
+   "fixture": "course-econ-101-professors.json",
+   "at": "2026-11-19T20:22:31Z"
+  },
+  {
+   "path": "/api/courses/BET%20210?term=1271",
+   "status": 200,
+   "bytes": 1046,
+   "fixture": "course-bet-210-base.json",
+   "at": "2026-11-19T20:22:32Z"
+  },
+  {
+   "path": "/api/courses/BET%20210/detail?term=1271",
+   "status": 200,
+   "bytes": 16988,
+   "fixture": "course-bet-210-detail.json",
+   "at": "2026-11-19T20:22:33Z"
+  },
+  {
+   "path": "/api/courses/BET%20210/sections?term=1271",
+   "status": 200,
+   "bytes": 407,
+   "fixture": "course-bet-210-sections.json",
+   "at": "2026-11-19T20:22:33Z"
+  },
+  {
+   "path": "/api/courses/BET%20210/seats?term=1271",
+   "status": 200,
+   "bytes": 231,
+   "fixture": "course-bet-210-seats.json",
+   "at": "2026-11-19T20:22:34Z"
+  },
+  {
+   "path": "/api/courses/BET%20210/professors",
+   "status": 200,
+   "bytes": 201,
+   "fixture": "course-bet-210-professors.json",
+   "at": "2026-11-19T20:22:34Z"
+  },
+  {
+   "path": "/api/courses/HEALTH%20105/detail?term=1271",
+   "status": 200,
+   "bytes": 17299,
+   "fixture": "course-health-105-detail.json",
+   "at": "2026-11-19T20:22:35Z"
+  },
+  {
+   "path": "/api/courses/HEALTH%20105?term=1271",
+   "status": 200,
+   "bytes": 1348,
+   "fixture": "course-health-105-base.json",
+   "at": "2026-11-19T20:22:36Z"
+  },
+  {
+   "path": "/api/courses/HEALTH%20105/sections?term=1271",
+   "status": 200,
+   "bytes": 411,
+   "fixture": "course-health-105-sections.json",
+   "at": "2026-11-19T20:22:37Z"
+  },
+  {
+   "path": "/api/courses/HEALTH%20105/seats?term=1271",
+   "status": 200,
+   "bytes": 235,
+   "fixture": "course-health-105-seats.json",
+   "at": "2026-11-19T20:22:37Z"
+  },
+  {
+   "path": "/api/courses/HEALTH%20105/professors",
+   "status": 200,
+   "bytes": 213,
+   "fixture": "course-health-105-professors.json",
+   "at": "2026-11-19T20:22:37Z"
+  },
+  {
+   "path": "/api/professors/7243",
+   "status": 200,
+   "bytes": 4410,
+   "fixture": "professor-7243-trevor-brown.json",
+   "at": "2026-11-19T20:22:38Z"
+  },
+  {
+   "path": "/api/professors/2209",
+   "status": 200,
+   "bytes": 9029,
+   "fixture": "professor-2209-doug-sparkes.json",
+   "at": "2026-11-19T20:22:38Z"
+  },
+  {
+   "path": "/api/professors/11983",
+   "status": 200,
+   "bytes": 27002,
+   "fixture": "professor-11983-unknown.json",
+   "at": "2026-11-19T20:22:39Z"
+  },
+  {
+   "path": "/api/courses/search?sort_by=reviews&limit=5&offset=0&term=1271",
+   "status": 200,
+   "bytes": 3371,
+   "fixture": "search-all-sort-reviews-page1-limit5-offset0.json",
+   "at": "2026-11-19T20:22:39Z"
+  },
+  {
+   "path": "/api/courses/FAKE%20999?term=1271",
+   "status": 404,
+   "bytes": 40,
+   "fixture": "course-not-found-404.json",
+   "at": "2026-11-19T20:22:40Z"
+  },
+  {
+   "path": "/api/courses/CS%20135/sections?term=1271",
+   "status": 200,
+   "bytes": 1350,
+   "fixture": "course-cs-135-sections.json",
+   "at": "2026-11-19T20:22:40Z"
+  },
+  {
+   "path": "/api/courses/ECE%20457C/sections?term=1271",
+   "status": 200,
+   "bytes": 727,
+   "fixture": "course-ece-457c-sections.json",
+   "at": "2026-11-19T20:22:41Z"
+  },
+  {
+   "path": "/api/courses/STAT%20231/sections?term=1271",
+   "status": 200,
+   "bytes": 3272,
+   "fixture": "course-stat-231-sections.json",
+   "at": "2026-11-19T20:22:42Z"
+  }
+ ]
+}

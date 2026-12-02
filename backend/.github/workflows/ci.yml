@@ -1,0 +1,115 @@
+# The test gate. It runs on every pull request, and deploy.yml can call it as a
+# job its deploy job needs (workflow_call), so a push to main only deploys what
+# passed here. It never deploys anything: it reads the repository, uses no
+# secret, and talks to nothing but its own throwaway PostgreSQL container.
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new push to a pull request cancels the run it replaces. When deploy.yml
+  # calls this workflow each run has a group of its own, so a deploy's gate is
+  # never cancelled.
+  group: ci-${{ github.event_name == 'pull_request' && github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Import, lint, migrate, test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        # Production's major version, the same image as docker-compose.test.yml.
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d test"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      # The disposable server for the database tests. Set, so they run (and
+      # fail if the service is down) instead of being skipped.
+      TEST_DATABASE_URL: postgresql://test:test@127.0.0.1:5432/test
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.11 (the production image's version)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.lock
+            requirements-dev.txt
+
+      - name: Install the pinned dependencies
+        run: python -m pip install -r requirements.lock -r requirements-dev.txt
+
+      # The agent stack is imported lazily at run time, so a module that cannot
+      # be imported would otherwise deploy green (five deploys did in March).
+      # Run from an empty directory with harmless settings: no .env, no key
+      # file, a database address nothing listens on.
+      - name: Import every entry point
+        working-directory: ${{ runner.temp }}
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          PROJECT_ROOT: ${{ runner.temp }}
+          ENVIRONMENT: test
+          DEPLOYMENT_ROLE: api
+          DATABASE_URL: postgresql://ci:ci@127.0.0.1:9/ci
+          UW_API_KEY: ""
+          RESEND_API_KEY: ""
+          REDIS_URL: ""
+          CLERK_ISSUER: ""
+        run: python -c "import main, coursematch.rag.agent, coursematch.rag.tools, worker.cron_jobs, worker.main"
+
+      - name: Ruff on the whole repo (syntax errors, undefined names)
+        run: ruff check --select E9,F63,F7,F82 --output-format github .
+
+      # The full rule set on the code the rework keeps clean. A package adds its
+      # folder here once its files pass.
+      - name: Ruff on the code the rework keeps clean
+        run: >-
+          ruff check --output-format github
+          tests/*.py tests/contract evals alembic tests/db coursematch/domain tests/domain
+          main.py coursematch/config coursematch/cache coursematch/api/rate_limit.py tests/app
+          coursematch/api/courses.py coursematch/api/terms.py coursematch/api/professors.py tests/courses
+          coursematch/api/schedules.py coursematch/database/campus_graph.py tests/schedules
+          coursematch/api/watchlist_poller.py coursematch/api/email_service.py coursematch/api/watchlist_notify.py
+          worker/main.py tests/poller
+          coursematch/api/deps.py coursematch/api/auth.py tests/auth
+          coursematch/pipeline/full_opendata_sync.py coursematch/pipeline/scrapers/opendataapi.py
+          worker/cron_jobs.py scripts/check_data.py tests/sync
+          coursematch/database/graph.py coursematch/pipeline/embedder.py coursematch/pipeline/full_uwflow_sync.py
+          coursematch/pipeline/scrapers/uwflow.py coursematch/pipeline/scrapers/calendar.py tests/derived
+          coursematch/api/chat.py coursematch/api/usage.py tests/chat
+          scripts/smoke.py scripts/count_keys.py tests/deploy
+          coursematch/rag/agent.py coursematch/rag/tools.py coursematch/rag/prompts.py
+          coursematch/rag/tree_search.py coursematch/pipeline/tree_builder.py tests/rag
+          scripts/check_docs.py tests/docs
+
+      - name: Migrate an empty database to head (the command alembic/README.md documents)
+        env:
+          MIGRATION_DATABASE_URL: postgresql://test:test@127.0.0.1:5432/test
+        run: python -m alembic upgrade head
+
+      # Every folder in one session: tests/db, tests/ops and tests/domain on
+      # the service database, the rest offline.
+      - name: Tests, every folder
+        run: python -m pytest

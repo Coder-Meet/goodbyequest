@@ -1,0 +1,3 @@
+import { createIcon } from "./createIcon";
+
+export const SortIcon = /* @__PURE__ */ createIcon("sort", "M9 3L9 20L7 20L7 3z M4.71 15.29L8.71 19.29L7.29 20.71L3.29 16.71z M12.71 16.71L8.71 20.71L7.29 19.29L11.29 15.29z M15 21L15 4L17 4L17 21z M11.29 7.29L15.29 3.29L16.71 4.71L12.71 8.71z M19.29 8.71L15.29 4.71L16.71 3.29L20.71 7.29z");

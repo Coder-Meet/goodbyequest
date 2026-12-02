@@ -1,0 +1,72 @@
+{
+  "course_id": "CS 479",
+  "sections": [
+    {
+      "class_number": 6355,
+      "enrolled": 1,
+      "capacity": 25,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 6073,
+      "enrolled": 68,
+      "capacity": 70,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 6298,
+      "enrolled": 203,
+      "capacity": 210,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 6237,
+      "enrolled": 68,
+      "capacity": 70,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 8503,
+      "enrolled": 67,
+      "capacity": 70,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 8504,
+      "enrolled": 1,
+      "capacity": 25,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 6449,
+      "enrolled": 1,
+      "capacity": 25,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    },
+    {
+      "class_number": 6415,
+      "enrolled": 3,
+      "capacity": 75,
+      "waitlist": 0,
+      "waitlist_capacity": 0,
+      "is_closed": false
+    }
+  ],
+  "source": "live",
+  "data_age_seconds": 0.0,
+  "last_refreshed": "2026-11-19T14:45:35.431610+00:00"
+}

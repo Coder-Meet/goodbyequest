@@ -1,0 +1,47 @@
+# Tool configuration only. Dependencies are pinned in requirements.lock (the
+# production image) and requirements-dev.txt (test and CI tools on top of it).
+
+[tool.pytest.ini_options]
+minversion = "9.0"
+required_plugins = ["pytest-socket>=0.7"]
+testpaths = ["tests"]
+# pytest's defaults, plus folders that hold no tests: fixtures, and the
+# vendored skill folders that used to be collected and imported.
+norecursedirs = [
+    "*.egg", ".*", "_darcs", "build", "CVS", "dist", "node_modules", "venv", "{arch}",
+    "__pycache__", "fixtures", "temp-skills", "tmp-skills",
+]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+    # pytest-benchmark, installed in the shared development venv but not
+    # used, writes an empty .benchmarks/ folder on every run.
+    "-p", "no:benchmark",
+    # No connection to any host but this machine while a test runs. psycopg2
+    # and the Google clients do not use Python sockets; tests/offline.py
+    # guards those.
+    "--disable-socket",
+    "--allow-hosts=127.0.0.1,localhost,::1",
+]
+markers = [
+    "db: needs the disposable PostgreSQL server (TEST_DATABASE_URL); set automatically by tests/conftest.py",
+]
+# A test marked xfail that starts passing fails the run, so the mark is
+# removed in the change that fixes the bug.
+xfail_strict = true
+filterwarnings = [
+    # Raised once per Google module at import; says nothing about this code.
+    "ignore:You are using a Python version .* which Google will stop supporting:FutureWarning",
+]
+
+[tool.ruff]
+target-version = "py311"
+extend-exclude = ["temp-skills", "tmp-skills"]
+
+[tool.ruff.lint.isort]
+# Stated rather than guessed from the folders: the repo's alembic/ folder made
+# ruff take the library for first-party code, and a module another package has
+# not written yet (coursematch.domain.terms) for third-party code.
+known-first-party = ["coursematch", "evals", "main", "tests", "worker"]
+known-third-party = ["alembic"]

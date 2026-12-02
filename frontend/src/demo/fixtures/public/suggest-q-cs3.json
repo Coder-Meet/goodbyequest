@@ -1,0 +1,50 @@
+[
+  {
+    "course_id": "CS 317W",
+    "title": "Software Engineering",
+    "faculty": "CS",
+    "credits": null
+  },
+  {
+    "course_id": "CS 330",
+    "title": "Management Information Systems",
+    "faculty": "CS",
+    "credits": null
+  },
+  {
+    "course_id": "CS 335",
+    "title": "Computational Methods in Business and Finance",
+    "faculty": "CS",
+    "credits": null
+  },
+  {
+    "course_id": "CS 338",
+    "title": "Computer Applications in Business: Databases",
+    "faculty": "CS",
+    "credits": null
+  },
+  {
+    "course_id": "CS 339",
+    "title": "Computational Discrete Mathematics",
+    "faculty": "CS",
+    "credits": null
+  },
+  {
+    "course_id": "CS 341",
+    "title": "Algorithms",
+    "faculty": "CS",
+    "credits": null
+  },
+  {
+    "course_id": "CS 343",
+    "title": "Concurrent and Parallel Programming",
+    "faculty": "CS",
+    "credits": null
+  },
+  {
+    "course_id": "CS 346",
+    "title": "Application Development",
+    "faculty": "CS",
+    "credits": null
+  }
+]

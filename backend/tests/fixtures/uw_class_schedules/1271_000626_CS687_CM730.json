@@ -1,0 +1,70 @@
+[
+  {
+    "courseId": "000626",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 1,
+    "termCode": "1271",
+    "classNumber": 5562,
+    "courseComponent": "LEC",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 10,
+    "enrolledStudents": 0,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "000626",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 1,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": "2026-11-19T08:30:00",
+        "classMeetingEndTime": "2026-11-19T09:50:00",
+        "classMeetingDayPatternCode": "MW",
+        "classMeetingWeekPatternCode": "YNYNNNN",
+        "locationName": "UW U"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "000626",
+    "courseOfferNumber": 2,
+    "sessionCode": "1",
+    "classSection": 1,
+    "termCode": "1271",
+    "classNumber": 5802,
+    "courseComponent": "LEC",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 10,
+    "enrolledStudents": 0,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "000626",
+        "courseOfferNumber": 2,
+        "sessionCode": "1",
+        "classSection": 1,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": "2026-11-19T08:30:00",
+        "classMeetingEndTime": "2026-11-19T09:50:00",
+        "classMeetingDayPatternCode": "MW",
+        "classMeetingWeekPatternCode": "YNYNNNN",
+        "locationName": "UW U"
+      }
+    ],
+    "instructorData": null
+  }
+]

@@ -1,0 +1,702 @@
+/*
+ * The landing page's layout and motion (DESIGN-SPEC f and h; design/final/_src/css/3-landing.css).
+ * Colours, type and spacing are the design system's tokens; the few values that exist only on this
+ * page (the hour of the hero week, the ink chapter's ground at night, the Sky chapter) are named
+ * here. Breakpoints: 768 (phones), 900 (the hero flows to one column), 1100 (chapters stack, the key
+ * becomes a list), 1101 (the scroll-linked week).
+ *
+ * This sheet holds what the first paint draws: the top line, the hero and its week, the load
+ * sequence, the chapters' failure line. What the second chunk draws (the chapters, the footer, the
+ * hero's pen marks) is styled in sections/deferred.css, which loads with that chunk, so the first
+ * load's CSS stays inside its budget (map 5.13).
+ */
+
+.lp {
+  --lp-side: clamp(320px, 27vw, 400px);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+.lp main:focus {
+  outline: none;
+}
+
+/* ---------- the top line ---------- */
+
+.lp-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--lp-side);
+  align-items: center;
+  height: 56px;
+}
+
+.lp-top__brand {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: var(--margin);
+}
+
+.lp-wordmark {
+  display: block;
+  height: 21px;
+  width: calc(21px * 5788 / 859);
+}
+
+.lp-top__way-in {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-left: 32px;
+  border-left: 1px solid hsl(var(--border));
+  font-weight: 500;
+  transition: color var(--duration-fast);
+}
+
+@media (hover: hover) {
+  .lp-top__way-in:hover {
+    color: hsl(var(--link));
+  }
+}
+
+/* ---------- the hero: the headline printed in the empty morning of a real week ---------- */
+
+.lp-hero {
+  /* One hour of the week: the hero fits 1440x900 and 1366x768 (DESIGN-SPEC d.3). */
+  --lp-hh: clamp(46px, calc((100svh - 174px) / 9.5), 78px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--lp-side);
+  grid-template-rows: repeat(6, auto) minmax(0, 1fr);
+  row-gap: 18px;
+  min-height: calc(100svh - 56px);
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* The side column's rule runs the hero's full height. */
+.lp-hero::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / -1;
+  border-left: 1px solid hsl(var(--border));
+}
+
+.lp-side {
+  grid-column: 2;
+  margin: 0 var(--margin) 0 32px;
+  min-width: 0;
+}
+
+.lp-index {
+  grid-row: 1;
+  display: grid;
+  border-top: 2px solid hsl(var(--ink));
+}
+
+.lp-index > p {
+  padding: 8px 0 4px;
+}
+
+.lp-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  border-bottom: 1px solid hsl(var(--border));
+  font-weight: 500;
+  transition: color var(--duration-fast);
+}
+
+.lp-index a svg {
+  color: hsl(var(--subtle));
+  transform: rotate(90deg);
+  transition: transform var(--duration-base) var(--ease-settle);
+}
+
+@media (hover: hover) {
+  .lp-index a:hover {
+    color: hsl(var(--link));
+  }
+  .lp-index a:hover svg {
+    color: currentColor;
+    transform: rotate(90deg) translateX(3px);
+  }
+}
+
+.lp-lede {
+  grid-row: 2;
+  max-width: 32ch;
+}
+
+/* Above the headline: the arrow's head lands on "Quest.", not under it. */
+.lp-aside {
+  grid-column: 2;
+  grid-row: 3;
+  position: relative;
+  z-index: 4;
+  margin: -4px var(--margin) 4px 32px;
+  pointer-events: none;
+}
+
+/* The page's one filled action (DESIGN-SPEC e, Button: primary, large). */
+.lp-go {
+  grid-row: 4;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--control-large);
+  padding: 0 22px;
+  border-radius: var(--radius);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-settle),
+    transform var(--duration-fast) var(--ease-settle);
+}
+
+.lp-go svg {
+  transition: transform var(--duration-base) var(--ease-settle);
+}
+
+@media (hover: hover) {
+  .lp-go:hover {
+    background: hsl(var(--primary-hover));
+  }
+  .lp-go:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.lp-go:active {
+  background: hsl(var(--primary-press));
+  transform: scale(0.97);
+}
+
+.lp-facts {
+  grid-row: 5;
+  margin-top: 6px;
+  border-top: 2px solid hsl(var(--ink));
+}
+
+.lp-facts > div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.lp-facts dd {
+  font-size: 0.9375rem;
+}
+
+.lp-caption {
+  grid-row: 6;
+  max-width: 34ch;
+  padding-bottom: 20px;
+}
+
+/* A code in a 12px line stays at 12px, the type floor (DESIGN-SPEC d.1 and j), not 0.93em of it. */
+.lp-caption .cx,
+.lp-tools .cx {
+  font-size: 12px;
+}
+
+/* The headline sits in the week's 08:00 to 10:00 rows, over the five days. */
+.lp-title {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: start;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  height: calc(2 * var(--lp-hh));
+  margin: 34px 0 0 calc(var(--margin) + 56px);
+  padding-left: 14px;
+  font-size: min(calc(var(--lp-hh) * 1.94), calc((100vw - var(--lp-side) - 120px) / 5.6));
+  line-height: 0.84;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lp-title__line {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+  vertical-align: top;
+}
+
+.lp-title__line > span {
+  display: inline-block;
+}
+
+.lp-title__quest {
+  position: relative;
+}
+
+/* The week */
+.lp-week {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  min-width: 0;
+  padding-left: var(--margin);
+}
+
+.lp-week__head {
+  display: grid;
+  grid-template-columns: 56px repeat(5, minmax(0, 1fr));
+  align-items: end;
+  height: 34px;
+  border-bottom: 2px solid hsl(var(--ink));
+}
+
+.lp-week__head span {
+  padding: 0 0 8px 10px;
+  line-height: 1;
+}
+
+.lp-week__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px repeat(5, minmax(0, 1fr));
+  height: calc(9.5 * var(--lp-hh));
+}
+
+.lp-week__lines {
+  position: absolute;
+  inset: 0 0 0 56px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px),
+    linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
+  background-size:
+    100% var(--lp-hh),
+    20% 100%;
+}
+
+.lp-week__gutter {
+  position: relative;
+}
+
+.lp-week__gutter span {
+  position: absolute;
+  right: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: hsl(var(--subtle));
+}
+
+.lp-week__col {
+  position: relative;
+  min-width: 0;
+}
+
+/* A block: the course's field, its deep printed on it, no edge bar (DESIGN-SPEC e, Course block). */
+.lp-hblk {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 2px;
+  padding: 7px 10px 6px 11px;
+  transition: box-shadow var(--duration-fast) var(--ease-settle);
+}
+
+.lp-hblk[data-type="TUT"] {
+  border-top-right-radius: var(--corner-tut);
+}
+
+.lp-hblk:hover,
+.lp-hblk:focus-visible {
+  z-index: 6;
+}
+
+.lp-hblk__code {
+  font: 600 15px/18px var(--font-mono);
+  white-space: nowrap;
+}
+
+.lp-hblk__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.lp-hblk__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.lp-hblk__seats {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The capacity one step quieter than the count, by weight: on a field, a fainter colour would fail AA. */
+.lp-hblk__seats > span {
+  font-weight: 400;
+}
+
+/* The status word and its mark, printed in the deep: the mark's fill is the state. */
+.lp-hblk__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+.lp-hblk__status i {
+  width: 9px;
+  height: 9px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.lp-hblk__status i[data-status="nearlyFull"] {
+  background: linear-gradient(to top, currentColor 55%, transparent 55%);
+}
+
+.lp-hblk__status i[data-status="full"] {
+  background: currentColor;
+}
+
+/* Pointing at a block or focusing it pays out its time and class number, in a card under it, on lines
+   of their own, so a class number is never cut. */
+.lp-hblk__more {
+  position: absolute;
+  left: -1px;
+  top: calc(100% + 6px);
+  z-index: 7;
+  display: grid;
+  gap: 1px;
+  width: max-content;
+  padding: 6px 10px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--popover));
+  box-shadow: var(--shadow-float);
+  color: hsl(var(--popover-foreground));
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) var(--ease-leave),
+    transform var(--duration-fast) var(--ease-leave);
+}
+
+.lp-hblk__more b {
+  font-weight: 600;
+}
+
+.lp-week__col:nth-child(n + 5) .lp-hblk__more {
+  left: auto;
+  right: -1px;
+}
+
+@media (hover: hover) {
+  .lp-hblk:hover {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+  .lp-hblk:hover .lp-hblk__more {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--duration-base) var(--ease-settle),
+      transform var(--duration-base) var(--ease-settle);
+  }
+}
+
+.lp-hblk:focus-visible .lp-hblk__more {
+  opacity: 1;
+  transform: none;
+}
+
+/* The shelf: sections with no set time, under the grid. */
+.lp-shelf {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px;
+  padding: 8px 0 10px 56px;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.lp-shelf__label {
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 50px;
+  line-height: 14px;
+}
+
+.lp-hblk--shelf {
+  position: relative;
+  left: auto;
+  right: auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  min-width: 250px;
+  padding: 6px 12px 6px 14px;
+}
+
+.lp-hblk--shelf .lp-hblk__seats {
+  justify-self: end;
+}
+
+.lp-hblk__where {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lp-hblk--shelf .lp-hblk__status {
+  justify-self: end;
+}
+
+@media (max-height: 820px) and (min-width: 900px) {
+  .lp-hero {
+    row-gap: 14px;
+  }
+  .lp-lede {
+    font-size: 1.125rem;
+    line-height: 1.55rem;
+  }
+  .lp-index a {
+    min-height: 32px;
+  }
+  .lp-facts > div {
+    padding: 7px 0;
+  }
+}
+
+/* ---------- the load sequence: once, and only with motion allowed (DESIGN-SPEC h) ---------- */
+
+@keyframes lp-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-title__line > span {
+    animation: lp-rise var(--duration-hero) var(--ease-settle) both;
+  }
+  .lp-title__line + .lp-title__line > span {
+    animation-delay: 70ms;
+  }
+  .lp-week .lp-hblk {
+    animation: gq-settle-in var(--duration-base) var(--ease-settle) both;
+  }
+}
+
+/* ---------- the chapters did not load ---------- */
+
+.lp-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin: 32px var(--margin);
+  padding: 18px 20px 20px;
+  border-top: 2px solid hsl(var(--ink));
+  background: hsl(var(--card));
+}
+
+.lp-failed__mark {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  background: hsl(var(--destructive-mark));
+}
+
+.lp-failed__reload {
+  height: var(--control);
+  padding: 0 16px;
+  border: 1px solid hsl(var(--input));
+  border-radius: var(--radius);
+  background: hsl(var(--card));
+  font-weight: 500;
+}
+
+/* ---------- 1100px: the chapters stack, the key becomes a list ---------- */
+
+@media (max-width: 1100px) {
+  /* The narrower week keeps each block's code and seats; its section is in its name and its card. */
+  .lp-week .lp-hblk__label {
+    display: none;
+  }
+}
+
+/* ---------- under 900px: the hero flows to one column, in source order ---------- */
+
+@media (max-width: 899px) {
+  .lp-top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0 var(--margin);
+  }
+  .lp-top__brand {
+    margin-left: 0;
+  }
+  .lp-top__way-in {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .lp-hero {
+    --lp-hh: 46px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+  }
+  .lp-hero::before {
+    display: none;
+  }
+  .lp-side {
+    margin: 0 var(--margin);
+  }
+  .lp-title {
+    display: block;
+    height: auto;
+    margin: 0;
+    padding: 22px var(--margin) 0;
+    font-size: clamp(3.5rem, 16.4vw, 5.5rem);
+    line-height: 0.86;
+    white-space: normal;
+  }
+  .lp-title__line {
+    display: block;
+  }
+  .lp-aside {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0;
+    padding: 4px var(--margin) 0 calc(var(--margin) + 64px);
+  }
+  /* The drawn measure: the prototype's 32ch here includes its 16px side padding. */
+  .lp-lede {
+    max-width: calc(32ch - 2 * var(--margin));
+    padding-top: 16px;
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+  }
+  .lp-go {
+    align-self: flex-start;
+    margin: 16px var(--margin) 22px;
+  }
+  .lp-week {
+    padding: 0 var(--margin);
+  }
+  .lp-week__head,
+  .lp-week__body {
+    grid-template-columns: 40px repeat(5, minmax(0, 1fr));
+  }
+  .lp-week__head span {
+    padding-left: 6px;
+  }
+  /* The headline takes the morning's place on a phone, so the week starts at 10:00. */
+  .lp-week__body {
+    height: calc(7.5 * var(--lp-hh));
+    overflow: hidden;
+  }
+  .lp-week__body > * {
+    transform: translateY(calc(-2 * var(--lp-hh)));
+  }
+  .lp-week__lines {
+    left: 40px;
+  }
+  .lp-week__gutter span {
+    right: 6px;
+  }
+  .lp-week .lp-hblk:not(.lp-hblk--shelf) {
+    left: 2px;
+    right: 2px;
+    padding: 5px 2px 4px 5px;
+  }
+  .lp-week .lp-hblk:not(.lp-hblk--shelf) .lp-hblk__code {
+    font-size: 12px;
+    line-height: 14px;
+    white-space: normal;
+    word-spacing: 100vw;
+  }
+  .lp-week .lp-hblk:not(.lp-hblk--shelf) .lp-hblk__row {
+    flex-direction: column;
+    gap: 0;
+    font-size: 12px;
+  }
+  .lp-week .lp-hblk:not(.lp-hblk--shelf) .lp-hblk__label {
+    display: none;
+  }
+  .lp-week .lp-hblk:not(.lp-hblk--shelf) .lp-hblk__seats {
+    font-size: 12px;
+    letter-spacing: -0.03em;
+  }
+  /* Under 70 minutes a phone block holds only its code; the seats stay in its name. */
+  .lp-week .lp-hblk[data-brief] .lp-hblk__seats {
+    display: none;
+  }
+  /* The status keeps its shape, in the block's corner, and leaves the word to the block's name. */
+  .lp-week .lp-hblk:not(.lp-hblk--shelf) .lp-hblk__status {
+    position: absolute;
+    top: 6px;
+    right: 5px;
+    gap: 0;
+    font-size: 0;
+  }
+  .lp-week .lp-hblk:not(.lp-hblk--shelf) .lp-hblk__status i {
+    width: 8px;
+    height: 8px;
+  }
+  .lp-hblk__more {
+    display: none;
+  }
+  .lp-shelf {
+    display: grid;
+    padding: 10px 0;
+    margin-bottom: 8px;
+  }
+  .lp-shelf__label {
+    position: static;
+    width: auto;
+    padding-bottom: 2px;
+  }
+  .lp-hblk--shelf {
+    min-width: 0;
+    padding: 8px 10px 8px 12px;
+  }
+  .lp-facts {
+    margin-top: 20px;
+  }
+  .lp-caption {
+    padding: 12px 0 28px;
+  }
+  .lp-index {
+    margin-top: 8px;
+    margin-bottom: 28px;
+  }
+  .lp-index a {
+    min-height: 44px;
+  }
+}

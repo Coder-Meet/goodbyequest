@@ -1,0 +1,153 @@
+[
+  {
+    "courseId": "012040",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 1,
+    "termCode": "1271",
+    "classNumber": 5757,
+    "courseComponent": "LEC",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 125,
+    "enrolledStudents": 29,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "012040",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 1,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": "2026-11-19T11:30:00",
+        "classMeetingEndTime": "2026-11-19T12:50:00",
+        "classMeetingDayPatternCode": "TR",
+        "classMeetingWeekPatternCode": "NYNYNNN",
+        "locationName": "UW U"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "012040",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 101,
+    "termCode": "1271",
+    "classNumber": 5758,
+    "courseComponent": "TUT",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 65,
+    "enrolledStudents": 15,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "012040",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 101,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": "2026-11-19T12:30:00",
+        "classMeetingEndTime": "2026-11-19T13:20:00",
+        "classMeetingDayPatternCode": "F",
+        "classMeetingWeekPatternCode": "NNNNYNN",
+        "locationName": "UW U"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "012040",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 201,
+    "termCode": "1271",
+    "classNumber": 5760,
+    "courseComponent": "TST",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 125,
+    "enrolledStudents": 29,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "012040",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 201,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-02-03T00:00:00",
+        "scheduleEndDate": "2027-02-03T00:00:00",
+        "classMeetingStartTime": "2026-11-19T19:00:00",
+        "classMeetingEndTime": "2026-11-19T20:50:00",
+        "classMeetingDayPatternCode": "W",
+        "classMeetingWeekPatternCode": "NNYNNNN",
+        "locationName": "UW U"
+      },
+      {
+        "courseId": "012040",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 201,
+        "termCode": "1271",
+        "classMeetingNumber": 2,
+        "scheduleStartDate": "2027-03-09T00:00:00",
+        "scheduleEndDate": "2027-03-09T00:00:00",
+        "classMeetingStartTime": "2026-11-19T16:30:00",
+        "classMeetingEndTime": "2026-11-19T18:20:00",
+        "classMeetingDayPatternCode": "T",
+        "classMeetingWeekPatternCode": "NYNNNNN",
+        "locationName": "UW U"
+      }
+    ],
+    "instructorData": null
+  },
+  {
+    "courseId": "012040",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 102,
+    "termCode": "1271",
+    "classNumber": 5759,
+    "courseComponent": "TUT",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 60,
+    "enrolledStudents": 14,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "No Consent Required",
+    "dropConsentCode": "N",
+    "dropConsentDescription": "No Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "012040",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 102,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-11T00:00:00",
+        "scheduleEndDate": "2027-04-12T00:00:00",
+        "classMeetingStartTime": "2026-11-19T13:30:00",
+        "classMeetingEndTime": "2026-11-19T14:20:00",
+        "classMeetingDayPatternCode": "F",
+        "classMeetingWeekPatternCode": "NNNNYNN",
+        "locationName": "UW U"
+      }
+    ],
+    "instructorData": null
+  }
+]

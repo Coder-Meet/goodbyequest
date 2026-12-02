@@ -1,0 +1,24 @@
+# Each folder keeps its own .gitignore; these apply everywhere.
+
+# Secrets and credentials: never commit them.
+.env
+.env.*
+!.env.example
+!.env.demo
+api_keys.txt
+gcp.json
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*cookies*.txt
+.envrc
+
+# Local tooling
+.DS_Store
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,16 @@
+{
+  "status": "ok",
+  "agent_ready": true,
+  "db_connected": true,
+  "api_pool": {
+    "total_keys": 117,
+    "live_keys": 117,
+    "cache_entries": 3,
+    "cache_stale_seconds": 120
+  },
+  "clerk_keys": {
+    "loaded": true,
+    "last_refresh": "2026-11-27T18:08:17.166474+00:00",
+    "last_error": null
+  }
+}

@@ -1,0 +1,21 @@
+# Test and CI tools, on top of the production pins:
+#
+#   pip install -r requirements.lock -r requirements-dev.txt
+#
+# The constraint below makes pip refuse a version here that differs from the
+# lock, so the two files can never install two different worlds. Versions are
+# the ones the suite was run with on Python 3.11.
+-c requirements.lock
+
+pytest==9.0.2
+pytest-socket==0.7.0
+freezegun==1.5.5
+responses==0.26.3
+ruff==0.17.6
+
+# The migration command (alembic/README.md) needs these. They are in
+# requirements.txt but not yet in requirements.lock; once the lock carries
+# them, delete these three lines.
+alembic==1.20.1
+Mako==1.4.3
+MarkupSafe==3.0.4

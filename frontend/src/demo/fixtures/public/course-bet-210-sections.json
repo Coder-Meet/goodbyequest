@@ -1,0 +1,24 @@
+{
+  "sections": [
+    {
+      "id": 4904,
+      "course_id": "BET 210",
+      "section_code": "81",
+      "component": "81",
+      "professor": "TBA",
+      "day_pattern": null,
+      "start_time": null,
+      "end_time": null,
+      "location": "ONLN ONLINE",
+      "seats_current": 250,
+      "seats_capacity": 250,
+      "is_closed": true,
+      "building": null,
+      "building_name": null,
+      "date_start": null,
+      "date_end": null
+    }
+  ],
+  "data_age_seconds": 2.5,
+  "last_refreshed": "2026-11-19T14:46:06.917300+00:00"
+}

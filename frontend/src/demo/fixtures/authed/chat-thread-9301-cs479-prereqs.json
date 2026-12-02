@@ -1,0 +1,80 @@
+{
+  "id": 9301,
+  "title": "New Chat",
+  "messages": [
+    {
+      "id": 48310,
+      "role": "user",
+      "content": "what do i need before CS 479?",
+      "tool_calls": [],
+      "created_at": "2026-11-18 01:12:44.207731+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48311,
+      "role": "assistant",
+      "content": "**CS 479 — Neural Networks**\n\n**Prerequisite:** one of STAT 230, STAT 240, or STAT 206 with a minimum grade of 60%.\n\n**Corequisite:** one of AMATH 242, CS 335, CS 370 or CS 371.\n\nSo if you have already passed **STAT 230**, the only thing left is to take (or have taken) one of the numerical computation courses, most commonly **CS 370**.\n\nStudent ratings: 3.7/5 liked, 2.9/5 easy, 3.5/5 useful (15 reviews).",
+      "tool_calls": [
+        {
+          "tool_name": "sql_course_lookup",
+          "status": "complete",
+          "snippet": "CS 479 — Neural Networks\nPrereq: One of STAT 230, STAT 240 or STAT 206 with a minimum grade of 60%. Coreq: One of AMATH 242, CS 335, CS 370 or CS 371\nRatings: liked 74%, easy 58%, useful 70% (15 ratin"
+        }
+      ],
+      "created_at": "2026-11-18 01:12:53.019384+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48312,
+      "role": "user",
+      "content": "Who usually teaches it and are they any good?",
+      "tool_calls": [],
+      "created_at": "2026-11-18 01:14:10.551209+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48313,
+      "role": "assistant",
+      "content": "**Jeff Orchard** has taught CS 479 most often.\n\n| Source | Rating |\n|---|---|\n| UWFlow liked | 4.2/5 (30 reviews) |\n| UWFlow clear | 4.3/5 |\n| UWFlow engaging | 4.3/5 |\n| RateMyProfessors | 4.1/5, difficulty 2.5/5 |\n| Would take again | 71.4% |\n\nReviews describe him as clear and engaging. **Ali Ayub** has also taught it recently, but with only 2 UWFlow reviews there is not enough data to compare.\n\nKeep in mind that the Winter 2027 instructor has **not been posted yet**.",
+      "tool_calls": [
+        {
+          "tool_name": "professor_lookup",
+          "status": "complete",
+          "snippet": "Jeff Orchard — UWFlow: liked 84%, clear 86%, engaging 86% (30 ratings) | RMP: 4.1/5, difficulty 2.5, would take again 71.4%"
+        },
+        {
+          "tool_name": "sql_uwflow_prof_reviews",
+          "status": "complete",
+          "snippet": "Reviews for Jeff Orchard (latest 5):\n1. [CS 479] Clear lectures and fair assignments..."
+        }
+      ],
+      "created_at": "2026-11-18 01:14:22.870455+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48314,
+      "role": "user",
+      "content": "ok and how full is it right now",
+      "tool_calls": [],
+      "created_at": "2026-11-18 01:15:36.412870+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48315,
+      "role": "assistant",
+      "content": "CS 479 is close to full for Winter 2027:\n\n| Class | Section | Days | Time | Enrolled |\n|---|---|---|---|---|\n| 6073 | LEC 001 | Mon Wed | 10:00–11:20 | 68/70 |\n| 6237 | LEC 002 | Mon Wed | 14:30–15:50 | 68/70 |\n| 8503 | LEC 003 | Mon Wed | 16:00–17:20 | 67/70 |\n\nEvery lecture has **3 or fewer seats left**. If you want it, enrol soon or add a section to your **watchlist** so you get an email when a spot opens.",
+      "tool_calls": [
+        {
+          "tool_name": "live_api_lookup",
+          "status": "complete",
+          "snippet": "CS 479 (term 1271): 8 sections\n  class 6073 | sec 1 | MW 10:00-11:20 | 68/70\n  class 6237 | sec 2 | MW 14:30-15:50 | 68/70\n  class 8503 | sec 3 | MW 16:00-17:20 | 67/70"
+        }
+      ],
+      "created_at": "2026-11-18 01:15:44.936018+00:00",
+      "status": "ok"
+    }
+  ],
+  "is_locked": false,
+  "thread_type": "chat",
+  "messages_remaining": 12
+}

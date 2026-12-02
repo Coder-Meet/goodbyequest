@@ -1,0 +1,13 @@
+{
+  "thread_id": 106,
+  "message_id": 470,
+  "ai_response": "I'm sorry, I encountered an error processing your request. Please try again.",
+  "status": "error",
+  "term": "1271",
+  "tool_calls": [],
+  "referenced_courses": [],
+  "schedule_proposals": [],
+  "model": "gemini-3.1-flash-lite",
+  "is_locked": false,
+  "messages_remaining": 15
+}

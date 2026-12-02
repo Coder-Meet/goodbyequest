@@ -1,0 +1,36 @@
+[
+  {
+    "courseId": "007136",
+    "courseOfferNumber": 1,
+    "sessionCode": "1",
+    "classSection": 1,
+    "termCode": "1271",
+    "classNumber": 6710,
+    "courseComponent": "CLN",
+    "associatedClassCode": 0,
+    "maxEnrollmentCapacity": 40,
+    "enrolledStudents": 32,
+    "enrollConsentCode": "N",
+    "enrollConsentDescription": "Department Consent Required",
+    "dropConsentCode": "D",
+    "dropConsentDescription": "Department Consent Required",
+    "scheduleData": [
+      {
+        "courseId": "007136",
+        "courseOfferNumber": 1,
+        "sessionCode": "1",
+        "classSection": 1,
+        "termCode": "1271",
+        "classMeetingNumber": 1,
+        "scheduleStartDate": "2027-01-04T00:00:00",
+        "scheduleEndDate": "2027-04-16T00:00:00",
+        "classMeetingStartTime": "2026-11-19T08:30:00",
+        "classMeetingEndTime": "2026-11-19T17:20:00",
+        "classMeetingDayPatternCode": "WK6",
+        "classMeetingWeekPatternCode": "YYYYYYN",
+        "locationName": "OFF WATERLOO"
+      }
+    ],
+    "instructorData": null
+  }
+]

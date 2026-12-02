@@ -1,0 +1,240 @@
+name: Deploy to Cloud Run
+
+# A push to main first runs the CI gate (ci.yml) on the pushed commit. Only once it has passed does
+# the deploy job build the API image, check it, deploy it as a new revision that receives no
+# traffic, and move traffic to it once that revision answers ready on this commit. This is the
+# only way the API is deployed (./deploy.sh api refuses). The worker VM is deployed separately
+# (./deploy.sh worker). Nothing here migrates production's database (the gate migrates only its
+# own throwaway one): migrations go out first, by hand (alembic/README.md, "Release order"), and
+# /readyz refuses a schema that is behind the code.
+
+on:
+  push:
+    branches: [main]
+
+# One deploy at a time (audit B-48): a push made while a deploy runs waits for it, and a deploy
+# that has started is never cancelled halfway. Of several pushes waiting, only the newest runs.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_ID: coursematch-production
+  REGION: us-central1
+  SERVICE: coursematch-api
+  REPO: us-central1-docker.pkg.dev/coursematch-production/coursematch/api
+  # The tag that gives the revision under test a URL of its own; it moves to each new revision,
+  # so only one revision carries it.
+  CANDIDATE_TAG: candidate
+  # How long a new revision may take to answer ready. A cold start builds the agent first, which
+  # the 240 s startup probe allows; the rest is room for its retries.
+  READY_WAIT_SECONDS: "600"
+  # How long the service URL may take to answer on this commit once traffic has moved.
+  SERVICE_WAIT_SECONDS: "120"
+
+jobs:
+  # The CI gate on this commit (ci.yml): the import check, ruff, the migrations on an empty database
+  # and the whole suite on its own PostgreSQL. It gets no secret. Nothing is built or deployed
+  # unless it passed (B-19).
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    # A normal run takes about 4 minutes. A test that hangs (for example a PDF
+    # parser loop that escaped its child process) must fail the job, not hold
+    # it for GitHub's 6-hour default; nothing is deployed either way.
+    timeout-minutes: 30
+    defaults:
+      run:
+        # -e and -o pipefail in every step: a failing command anywhere in a pipeline fails it.
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Google Auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker
+        run: gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - name: Inject secrets into build context
+        env:
+          API_KEYS_TXT: ${{ secrets.API_KEYS_TXT }}
+        run: |
+          # The secret is passed as an environment variable and written with printf.
+          # Pasting it into the script text (echo "<secret>") let bash strip every
+          # double quote inside it, so no line was valid and production ran on 1 key.
+          printf '%s\n' "$API_KEYS_TXT" > api_keys.txt
+
+      - name: Build
+        run: |
+          docker build --platform linux/amd64 \
+            --build-arg GIT_SHA=${{ github.sha }} \
+            -t ${{ env.REPO }}:${{ github.sha }} \
+            -t ${{ env.REPO }}:latest .
+
+      # The checks below run inside the image that was just built, with no network.
+      # If any fails, the job stops: nothing is pushed or deployed.
+      - name: Check the UW API key count in the image (at least 50)
+        run: |
+          docker run --rm --network none \
+            ${{ env.REPO }}:${{ github.sha }} \
+            python scripts/count_keys.py --min 50
+
+      - name: Check the app imports in the image
+        run: |
+          docker run --rm --network none \
+            -e DEPLOYMENT_ROLE=api \
+            -e DATABASE_URL=postgresql://ci:ci@127.0.0.1:5432/ci \
+            ${{ env.REPO }}:${{ github.sha }} \
+            python -c "import main, coursematch.rag.agent, worker.cron_jobs"
+
+      # requirements.lock is what production was tested on. The Dockerfile falls back to the
+      # unpinned requirements.txt when the lock is missing, and that must never deploy.
+      - name: Check the image holds exactly the packages in requirements.lock
+        run: |
+          docker run --rm --network none "$REPO:$GITHUB_SHA" \
+            python -m pip freeze --disable-pip-version-check > "$RUNNER_TEMP/installed.txt"
+          grep -v -e '^#' -e '^$' requirements.lock > "$RUNNER_TEMP/locked.txt"
+          if ! diff -u "$RUNNER_TEMP/locked.txt" "$RUNNER_TEMP/installed.txt"; then
+            echo "::error::The image's packages differ from requirements.lock (diff above: - locked, + installed)."
+            exit 1
+          fi
+
+      - name: Check the image reports the commit it was built from
+        run: |
+          reported=$(docker run --rm --network none "$REPO:$GITHUB_SHA" \
+            python -c "from coursematch.ops.config import current_git_sha; print(current_git_sha())")
+          if [ "$reported" != "$GITHUB_SHA" ]; then
+            echo "::error::The image reports commit '$reported', not $GITHUB_SHA."
+            exit 1
+          fi
+
+      # The offline test suite, in the image that is about to be deployed: its
+      # Python and its pinned libraries (pytest is in the lock). No network, and
+      # the real key file is removed from this throwaway container first, so a
+      # failing test can never print a key into the log. The pushed image keeps it.
+      - name: Run the tests in the image
+        run: |
+          docker run --rm --network none \
+            ${{ env.REPO }}:${{ github.sha }} \
+            sh -c "rm -f api_keys.txt && python -m pytest tests/hotfix -q -p no:cacheprovider"
+
+      - name: Push
+        run: |
+          docker push ${{ env.REPO }}:${{ github.sha }}
+          docker push ${{ env.REPO }}:latest
+
+      # Traffic given to a named revision stays with that revision when a new one is created;
+      # only traffic given to "latest" follows new revisions. Naming the revisions that serve
+      # now (a change nobody notices) makes the deploy below create its revision with no
+      # traffic, and the steps after it decide when traffic moves. The deploy step's own flags
+      # stay exactly as tests/hotfix/test_h6_deploy_pipeline.py pins them.
+      - name: Keep traffic on the revisions that serve it now
+        run: |
+          serving=$(gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" --format=json \
+            | jq -r '[.status.traffic[]? | select((.percent // 0) > 0)]
+                     | group_by(.revisionName)
+                     | map("\(.[0].revisionName)=\(map(.percent) | add)")
+                     | join(",")')
+          if [ -z "$serving" ]; then
+            echo "::error::No revision of $SERVICE serves traffic, so there is nothing to keep it on."
+            exit 1
+          fi
+          echo "Serving now: $serving"
+          gcloud run services update-traffic "$SERVICE" --project="$PROJECT_ID" --region="$REGION" \
+            --to-revisions="$serving" --quiet
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy ${{ env.SERVICE }} \
+            --project=${{ env.PROJECT_ID }} \
+            --image=${{ env.REPO }}:${{ github.sha }} \
+            --region=${{ env.REGION }} \
+            --platform=managed \
+            --allow-unauthenticated \
+            --set-env-vars="\
+          DEPLOYMENT_ROLE=api,\
+          DATABASE_URL=${{ secrets.DATABASE_URL }},\
+          UW_API_KEY=${{ secrets.UW_API_KEY }},\
+          VERTEX_PROJECT_ID=${{ secrets.VERTEX_PROJECT_ID }},\
+          CLERK_ISSUER=${{ secrets.CLERK_ISSUER }},\
+          RESEND_API_KEY=${{ secrets.RESEND_API_KEY }},\
+          FRONTEND_URL=https://www.goodbyequest.com,\
+          TERM_CODE=1271" \
+            --memory=2Gi \
+            --cpu=1 \
+            --min-instances=1 \
+            --max-instances=5 \
+            --timeout=60 \
+            --cpu-boost \
+            --quiet
+
+      - name: Tag the new revision, which has no traffic yet
+        id: candidate
+        run: |
+          describe() {
+            gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" --format=json
+          }
+          service=$(describe)
+          revision=$(jq -r '.status.latestCreatedRevisionName // empty' <<<"$service")
+          if [ -z "$revision" ]; then
+            echo "::error::Cloud Run names no latest revision of $SERVICE."
+            exit 1
+          fi
+          share=$(jq -r --arg rev "$revision" \
+            '[.status.traffic[]? | select(.revisionName == $rev) | (.percent // 0)] | add // 0' <<<"$service")
+          if [ "$share" != "0" ]; then
+            echo "::error::The new revision $revision already serves $share% of traffic, before any check ran."
+            exit 1
+          fi
+          gcloud run services update-traffic "$SERVICE" --project="$PROJECT_ID" --region="$REGION" \
+            --update-tags="$CANDIDATE_TAG=$revision" --quiet
+          url=$(describe | jq -r --arg tag "$CANDIDATE_TAG" \
+            '[.status.traffic[]? | select(.tag == $tag) | .url] | first // empty')
+          if [ -z "$url" ]; then
+            echo "::error::Cloud Run gave no URL for the tag $CANDIDATE_TAG."
+            exit 1
+          fi
+          echo "New revision $revision, under test at $url"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      # /readyz: the database answers and its schema is not behind this code, enough UW keys
+      # are usable, the agent is built, and the commit is this one. Then liveness, the terms,
+      # the locked docs, and one chat round trip as the canary account, which proves the model
+      # answers (scripts/smoke.py; one Vertex call per deploy, D-30). Without the secret the chat
+      # is skipped with a warning. If anything fails, traffic stays where it was.
+      - name: Check the new revision before it gets traffic
+        env:
+          CANDIDATE_URL: ${{ steps.candidate.outputs.url }}
+          CANARY_BEARER_TOKEN: ${{ secrets.CANARY_BEARER_TOKEN }}
+        run: python3 scripts/smoke.py "$CANDIDATE_URL" --expect-sha "$GITHUB_SHA" --wait "$READY_WAIT_SECONDS" --chat
+
+      - name: Move all traffic to the new revision
+        env:
+          REVISION: ${{ steps.candidate.outputs.revision }}
+        run: |
+          gcloud run services update-traffic "$SERVICE" --project="$PROJECT_ID" --region="$REGION" \
+            --to-revisions="$REVISION=100" --quiet
+
+      - name: Check the service URL serves this commit
+        run: |
+          url=$(gcloud run services describe "$SERVICE" --project="$PROJECT_ID" --region="$REGION" \
+            --format='value(status.url)')
+          python3 scripts/smoke.py "$url" --expect-sha "$GITHUB_SHA" --wait "$SERVICE_WAIT_SECONDS"
+          echo "### Deployed $GITHUB_SHA to $url" >> "$GITHUB_STEP_SUMMARY"

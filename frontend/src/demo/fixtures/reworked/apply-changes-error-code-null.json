@@ -1,0 +1,65 @@
+{
+  "applied": [
+    {
+      "action": "add",
+      "course_id": "CS 341",
+      "success": true,
+      "error": null,
+      "code": null
+    },
+    {
+      "action": "add",
+      "course_id": "CS 341",
+      "success": true,
+      "error": null,
+      "code": null
+    }
+  ],
+  "schedule": {
+    "id": 34,
+    "name": "Winter 2027",
+    "term": "1271",
+    "courses": [
+      {
+        "schedule_course_id": 138,
+        "section_id": 5891,
+        "course_id": "CS 341",
+        "course_title": "Algorithms",
+        "course_credits": null,
+        "section_code": "LEC 003",
+        "professor": "TBA",
+        "day_pattern": "TTh",
+        "start_time": "13:00",
+        "end_time": "14:20",
+        "location": "UW U",
+        "seats_current": 70,
+        "seats_capacity": 81,
+        "date_start": "2027-01-11",
+        "date_end": "2027-04-12"
+      },
+      {
+        "schedule_course_id": 139,
+        "section_id": 5997,
+        "course_id": "CS 341",
+        "course_title": "Algorithms",
+        "course_credits": null,
+        "section_code": "TUT 101",
+        "professor": "TBA",
+        "day_pattern": "F",
+        "start_time": "10:30",
+        "end_time": "11:20",
+        "location": "UW U",
+        "seats_current": 80,
+        "seats_capacity": 90,
+        "date_start": "2027-01-11",
+        "date_end": "2027-04-12"
+      }
+    ],
+    "total_credits": null,
+    "conflicts": [],
+    "warnings": [
+      "CS 341: Missing required TST section. Please add it to your schedule."
+    ],
+    "commutes": []
+  }
+}

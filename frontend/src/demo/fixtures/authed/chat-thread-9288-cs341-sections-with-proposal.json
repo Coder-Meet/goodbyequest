@@ -1,0 +1,63 @@
+{
+  "id": 9288,
+  "title": "I need to take CS 341 next term. Which l...",
+  "messages": [
+    {
+      "id": 48231,
+      "role": "user",
+      "content": "I need to take CS 341 next term. Which lecture sections still have space?",
+      "tool_calls": [],
+      "created_at": "2026-11-16 15:21:07.332518+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48232,
+      "role": "assistant",
+      "content": "### CS 341 — Algorithms (Winter 2027)\n\nAll four lecture sections still have room:\n\n| Section | Class # | Days | Time | Enrolled |\n|---|---|---|---|---|\n| 1 | `5607` | TTh | 10:00–11:20 | 73/90 |\n| 2 | `5845` | TTh | 11:30–12:50 | 69/90 |\n| 3 | `5891` | TTh | 13:00–14:20 | 57/90 |\n| 4 | `5945` | TTh | 14:30–15:50 | 70/90 |\n\nSection **3** (TTh 13:00–14:20) is the least full. Instructors and rooms have not been posted yet, so every section currently shows **TBA**.\n\nCS 341 is rated **4.3/5 liked** and **4.9/5 useful**, but only **2.6/5 easy** across 737 reviews, so plan a lighter term around it.",
+      "tool_calls": [
+        {
+          "tool_name": "sql_course_lookup",
+          "status": "complete",
+          "snippet": "CS 341 — Algorithms\nPrereq: CS 240 or 240E; One of CS 245, 245E, SE 212; MATH 239 or MATH 249; One of STAT 206, STAT 230, STAT 240\nRatings: liked 86%, easy 52%, useful 98% (737 ratings)"
+        },
+        {
+          "tool_name": "sql_schedule_search",
+          "status": "complete",
+          "snippet": "CS 341 sections for term 1271:\n  5607 | 1 | TTh 10:00-11:20 | 73/90\n  5845 | 2 | TTh 11:30-12:50 | 69/90\n  5891 | 3 | TTh 13:00-14:20 | 57/90\n  5945 | 4 | TTh 14:30-15:50 | 70/90"
+        }
+      ],
+      "created_at": "2026-11-16 15:21:19.774901+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48233,
+      "role": "user",
+      "content": "Add the 1:00 section and a Friday tutorial that doesn't clash with it.",
+      "tool_calls": [],
+      "created_at": "2026-11-16 15:23:02.118245+00:00",
+      "status": "ok"
+    },
+    {
+      "id": 48234,
+      "role": "assistant",
+      "content": "I've put together a change for you to review:\n\n1. **Add CS 341, section 3** — TTh 13:00–14:20 (class `5891`)\n2. **Add CS 341, section 103** — F 13:30–14:20 (class `5999`)\n\nThe two meetings are on different days, so they cannot overlap. Use **Apply changes** on the card below to add them to a schedule, or dismiss it if you want a different tutorial.",
+      "tool_calls": [
+        {
+          "tool_name": "sql_quest_sections_for_course",
+          "status": "complete",
+          "snippet": "CS 341 (1271) — 9 sections\n  5997 | 101 | F 10:30-11:20 | 69/90\n  5998 | 102 | F 11:30-12:20 | 67/90\n  5999 | 103 | F 13:30-14:20 | 65/90\n  6000 | 104 | F 14:30-15:20 | 68/90"
+        },
+        {
+          "tool_name": "propose_schedule_changes",
+          "status": "complete",
+          "snippet": "Recorded 2 schedule change(s). The user will see them as actionable proposals."
+        }
+      ],
+      "created_at": "2026-11-16 15:23:15.540662+00:00",
+      "status": "ok"
+    }
+  ],
+  "is_locked": false,
+  "thread_type": "chat",
+  "messages_remaining": 13
+}

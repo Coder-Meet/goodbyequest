@@ -1,0 +1,80 @@
+{
+  "id": 7243,
+  "name": "Trevor Brown",
+  "picture_url": null,
+  "rating_liked": 4.3,
+  "rating_clear": 4.5,
+  "rating_engaging": 4.2,
+  "uwflow_count": 21,
+  "rmp_rating": 4.4,
+  "rmp_difficulty": 4.0,
+  "rmp_would_take_again": 85.7,
+  "rmp_num_ratings": 7,
+  "rmp_department": "Computer Science",
+  "courses": [
+    {
+      "course_id": "CS 341",
+      "title": "Algorithms"
+    },
+    {
+      "course_id": "CS 499R",
+      "title": "Readings in Computer Science"
+    },
+    {
+      "course_id": "CS 798",
+      "title": "Advanced Research Topics"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 194944,
+      "course_id": "CS 341",
+      "course_comment": "Mostly review if you have seen the basics before; easy marks if you keep up.",
+      "prof_comment": "Organised lectures and fair exams. Would take another course with them.",
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2025-12-01 14:57:58.272974"
+    },
+    {
+      "id": 194307,
+      "course_id": "CS 341",
+      "course_comment": "The tutorials helped more than the lectures. Practice problems are key.",
+      "prof_comment": null,
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2025-11-22 08:58:21.222594"
+    },
+    {
+      "id": 175725,
+      "course_id": "CS 341",
+      "course_comment": "Not my favourite, but the concepts come up again in upper-year courses.",
+      "prof_comment": "Cares about students learning the material; gives useful feedback on assignments and makes time after class for questions. Exams were long but matched what was taught.",
+      "liked": 0,
+      "prof_clear": 4,
+      "prof_engaging": 4,
+      "created_at": "2024-12-15 18:32:17.060774+00:00"
+    },
+    {
+      "id": 174965,
+      "course_id": "CS 341",
+      "course_comment": "Lectures were clear and the notes were enough to do well on the exams.",
+      "prof_comment": "Cares about students learning the material; gives useful feedback on assignments and makes time after class for questions. Exams were long but matched what was taught.",
+      "liked": 1,
+      "prof_clear": 4,
+      "prof_engaging": 3,
+      "created_at": "2024-12-10 05:09:53.175278+00:00"
+    },
+    {
+      "id": 173561,
+      "course_id": "CS 341",
+      "course_comment": "The tutorials helped more than the lectures. Practice problems are key.",
+      "prof_comment": "Organised lectures and fair exams. Would take another course with them.",
+      "liked": 1,
+      "prof_clear": 1,
+      "prof_engaging": 1,
+      "created_at": "2024-11-27 15:10:56.193134+00:00"
+    }
+  ]
+}

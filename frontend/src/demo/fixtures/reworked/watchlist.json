@@ -1,0 +1,19 @@
+[
+  {
+    "id": 17,
+    "section_id": 5945,
+    "course_id": "CS 341",
+    "course_title": "Algorithms",
+    "section_code": "LEC 004",
+    "professor": "TBA",
+    "day_pattern": "TTh",
+    "start_time": "14:30",
+    "end_time": "15:50",
+    "location": "UW U",
+    "seats_current": 81,
+    "seats_capacity": 81,
+    "status": "full",
+    "notify_enabled": false,
+    "last_notified_at": null
+  }
+]

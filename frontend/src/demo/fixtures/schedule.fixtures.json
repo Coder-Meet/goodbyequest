@@ -1,0 +1,106 @@
+{
+  "_about": "Synthetic fixtures for the Schedule builder rebuild. Shapes are derived from src/lib/api.ts (frontend types) and coursematch/api/schedules.py (backend). They were NOT captured from production: course names, people and ids are made up. Use them for unit tests of the pure logic (block building, overlap layout, ICS export, error mapping). Real captured section data (see course-sections-cs135.json in this folder) shows day_pattern 'TTh', times 'HH:MM', section codes like 'LEC 1' (not zero padded) and location 'UW U' when the room is not posted, so tests should cover those forms as well as the ones below.",
+
+  "GET /api/schedules?term=1261": [
+    {
+      "id": 7,
+      "name": "Winter 2026",
+      "term": "1261",
+      "total_credits": 1.5,
+      "conflicts": ["CS 135 (LEC) conflicts with MATH 137 (LEC) on F,M,W"],
+      "warnings": [
+        "MATH 137: Missing required TUT section. Please add it to your schedule.",
+        "CS 135 and CS 115 are antirequisites.",
+        "PHYS 121L is a corequisite for PHYS 121, but it is not on your schedule."
+      ],
+      "commutes": [
+        { "from_course": "CS 135", "to_course": "ECE 105", "from_bldg": "MC", "from_bldg_name": "Mathematics & Computer Building", "to_bldg": "RCH", "to_bldg_name": "J.R. Coutts Engineering Lecture Hall", "minutes": 4.2, "gap_minutes": 10, "day": "Tue", "warning": false },
+        { "from_course": "ECE 105", "to_course": "CS 135", "from_bldg": "RCH", "from_bldg_name": "J.R. Coutts Engineering Lecture Hall", "to_bldg": "MC", "to_bldg_name": "Mathematics & Computer Building", "minutes": 4.2, "gap_minutes": 10, "day": "Thu", "warning": false },
+        { "from_course": "MATH 137", "to_course": "PSYCH 101", "from_bldg": "DC", "from_bldg_name": "William G. Davis Computer Research Centre", "to_bldg": "REN", "to_bldg_name": "Renison University College", "minutes": 15.5, "gap_minutes": 10, "day": "Mon", "warning": true },
+        { "from_course": "A", "to_course": "B", "from_bldg": "QNC", "from_bldg_name": null, "to_bldg": "XYZ", "to_bldg_name": null, "minutes": null, "gap_minutes": 20, "day": "Fri", "warning": false }
+      ],
+      "courses": [
+        { "schedule_course_id": 1, "section_id": 1001, "course_id": "CS 135", "course_title": "Designing Functional Programs", "course_credits": 0.5, "section_code": "LEC 001", "professor": "Jane Doe", "day_pattern": "MWF", "start_time": "10:30:00", "end_time": "11:20:00", "location": "UW MC 4020", "seats_current": 88, "seats_capacity": 90, "date_start": "2026-01-05", "date_end": "2026-04-06" },
+        { "schedule_course_id": 2, "section_id": 1002, "course_id": "CS 135", "course_title": "Designing Functional Programs", "course_credits": 0.5, "section_code": "TUT 101", "professor": "TBA", "day_pattern": "TTh", "start_time": "14:30", "end_time": "15:50", "location": "UW DC 1350", "seats_current": 20, "seats_capacity": 30, "date_start": null, "date_end": null },
+        { "schedule_course_id": 3, "section_id": 1003, "course_id": "CS 135", "course_title": "Designing Functional Programs", "course_credits": 0.5, "section_code": "TST 201", "professor": "TBA", "day_pattern": "M", "start_time": "19:00:00", "end_time": "20:50:00", "location": "TBA", "seats_current": 0, "seats_capacity": 0, "date_start": "2026-03-02", "date_end": "2026-03-02" },
+        { "schedule_course_id": 4, "section_id": 2001, "course_id": "MATH 137", "course_title": "Calculus 1 for Honours Mathematics", "course_credits": 0.5, "section_code": "LEC 003", "professor": "John Roe", "day_pattern": "MWF", "start_time": "10:30:00", "end_time": "11:20:00", "location": "UW DC 1351", "seats_current": 120, "seats_capacity": 120, "date_start": "2026-01-05", "date_end": "2026-04-06" },
+        { "schedule_course_id": 5, "section_id": 3001, "course_id": "PSYCH 101", "course_title": "Introductory Psychology", "course_credits": 0.5, "section_code": "LEC 081", "professor": "TBA", "day_pattern": null, "start_time": null, "end_time": null, "location": "ONLN ONLINE", "seats_current": 300, "seats_capacity": 400, "date_start": null, "date_end": null },
+        { "schedule_course_id": 6, "section_id": 4001, "course_id": "ECE 105", "course_title": "Classical Mechanics", "course_credits": 0.5, "section_code": "LEC 001", "professor": "Ann Poe", "day_pattern": "TR", "start_time": "15:30:00", "end_time": "16:20:00", "location": "UW RCH 101", "seats_current": 10, "seats_capacity": 100, "date_start": "2026-01-05", "date_end": "2026-04-06" }
+      ]
+    },
+    { "id": 9, "name": "Backup plan", "term": "1261", "total_credits": 0, "conflicts": [], "warnings": [], "commutes": [], "courses": [] }
+  ],
+
+  "POST /api/schedules (response)": { "id": 12, "name": "Schedule 3", "term": "1261", "courses": [], "total_credits": 0, "conflicts": [], "warnings": [], "commutes": [] },
+
+  "POST /api/schedules/7/courses (response)": { "added": true, "warnings": ["MATH 137: Missing required TUT section. Please add it to your schedule."] },
+
+  "POST /api/schedules/7/ai-assist (response)": {
+    "response": "I found a conflict-free tutorial for **MATH 137**.\n\n| Section | Time |\n|---|---|\n| TUT 102 | Th 16:30 |",
+    "actions": [{ "type": "add", "course_id": "MATH 137", "section_id": 2002, "detail": "Fills the missing tutorial" }],
+    "proposed_changes": [
+      { "action": "add", "course_id": "MATH 137", "reason": "Fills the missing tutorial", "course_title": "Calculus 1 for Honours Mathematics", "course_credits": 0.5, "section_id": 2002, "section_code": "TUT 102", "component": "TUT", "professor": "TBA", "day_pattern": "Th", "start_time": "16:30", "end_time": "17:20", "location": "MC 4045", "seats_current": 28, "seats_capacity": 30, "old_section_id": null, "old_section_code": null, "old_professor": null, "old_day_pattern": null, "old_start_time": null, "old_end_time": null, "old_location": null },
+      { "action": "swap", "course_id": "CS 135", "reason": "Removes the clash with MATH 137", "course_title": "Designing Functional Programs", "course_credits": 0.5, "section_id": 1010, "section_code": "LEC 002", "component": "LEC", "professor": "Sam Lee", "day_pattern": "MWF", "start_time": "12:30", "end_time": "13:20", "location": "MC 2065", "seats_current": 90, "seats_capacity": 90, "old_section_id": 1001, "old_section_code": "LEC 001", "old_professor": "Jane Doe", "old_day_pattern": "MWF", "old_start_time": "10:30", "old_end_time": "11:20", "old_location": "MC 4020" },
+      { "action": "remove", "course_id": "PSYCH 101", "reason": null, "course_title": "Introductory Psychology", "course_credits": 0.5, "section_id": 3001, "section_code": "LEC 081", "component": "LEC", "professor": null, "day_pattern": null, "start_time": null, "end_time": null, "location": null, "seats_current": 0, "seats_capacity": 0, "old_section_id": null, "old_section_code": null, "old_professor": null, "old_day_pattern": null, "old_start_time": null, "old_end_time": null, "old_location": null }
+    ],
+    "target_schedule_id": 7,
+    "target_schedule_name": "Winter 2026",
+    "schedule": null,
+    "thread_id": 41,
+    "is_locked": false,
+    "messages_remaining": 19
+  },
+
+  "POST /api/schedules/7/apply-changes (response, partial failure)": {
+    "applied": [
+      { "action": "add", "course_id": "MATH 137", "success": true },
+      { "action": "swap", "course_id": "CS 135", "success": false, "error": "400: {'error': 'term_mismatch', ..." }
+    ],
+    "schedule": { "id": 7, "name": "Winter 2026", "term": "1261", "courses": [], "total_credits": 0, "conflicts": [], "warnings": [], "commutes": [] }
+  },
+
+  "GET /api/schedules/7/ai-threads": [
+    { "id": 41, "title": "Schedule AI — Winter 2026", "schedule_id": 7, "schedule_name": "Winter 2026", "created_at": "2026-01-12 14:03:22.123456", "message_count": 4, "is_locked": false },
+    { "id": 38, "title": "Schedule AI — Winter 2026", "schedule_id": 7, "schedule_name": "Winter 2026", "created_at": "2026-01-10 09:15:00.000001", "message_count": 40, "is_locked": true }
+  ],
+
+  "GET /api/schedules/7/ai-threads/41/messages": {
+    "thread_id": 41, "title": "Schedule AI — Winter 2026", "is_locked": false, "messages_remaining": 18,
+    "messages": [
+      { "id": 501, "role": "user", "content": "Add a MATH 137 tutorial", "created_at": "2026-01-12 14:03:22.123456" },
+      { "id": 502, "role": "assistant", "content": "I found a conflict-free tutorial for **MATH 137**.", "created_at": "2026-01-12 14:03:40.000000" }
+    ]
+  },
+
+  "POST /api/chat/upload (response)": { "file_id": "a1b2c3d4e5f6_pdf", "filename": "degree-plan.pdf", "file_type": "pdf", "context": "[System Note: ...extracted text...]" },
+
+  "error bodies": {
+    "429 spending limit (detail is an OBJECT)": { "detail": { "error": "ai_spending_limit", "message": "You've reached the $5.00 AI usage limit. ...", "limit": 5.0 } },
+    "429 thread locked": { "detail": { "error": "thread_locked", "message": "This conversation has reached its 20-message limit. Please start a new AI chat." } },
+    "429 thread count": { "detail": { "error": "thread_count_limit", "message": "You've reached the 30-conversation limit. ..." } },
+    "400 term mismatch (detail is an OBJECT)": { "detail": { "error": "term_mismatch", "message": "That section doesn't belong to this schedule's term (1261).", "schedule_term": "1261", "course_id": "CS 135", "section_id": 1001 } },
+    "409 duplicate": { "detail": "Already in schedule" },
+    "404 schedule": { "detail": "Schedule not found" },
+    "404 ai thread (thread belongs to another schedule)": { "detail": "AI thread not found" },
+    "404 remove": { "detail": "Course not in schedule" },
+    "400 upload type": { "detail": "Unsupported file type: .docx. Allowed: pdf, png, jpg, jpeg, webp, gif" },
+    "400 upload size": { "detail": "File too large (12.3MB). Max: 10MB" },
+    "422 validation (detail is an ARRAY)": { "detail": [{ "loc": ["body", "message"], "msg": "field required", "type": "value_error.missing" }] }
+  },
+
+  "day_pattern values the parser must handle": {
+    "MWF": [1, 3, 5], "MW": [1, 3], "TTh": [2, 4], "T": [2], "Th": [4], "MTWThF": [1, 2, 3, 4, 5],
+    "TR (raw UW code, Thursday = R)": [2, 4], "R": [4], "MTWRF": [1, 2, 3, 4, 5],
+    "S (backend DAY_MAP writes Saturday as S)": [6], "Sa": [6], "Su": [0], "U (raw UW Sunday)": [0],
+    "TBA": [], "": [], "null": [],
+    "_note": "Values are the CORRECT day indexes (Sun=0). The current parser returns [2] for TR, [] for R/S/U and [2] for TBA."
+  },
+
+  "ics expectations for schedule 7 (correct behaviour, America/Toronto)": {
+    "CS 135 LEC 001": { "DTSTART": "20260105T103000 (Monday)", "DTEND": "20260105T112000", "BYDAY": "MO,WE,FR", "UNTIL": "last class on 2026-04-06 must be included" },
+    "ECE 105 LEC 001": { "DTSTART": "20260106T153000 (Tuesday)", "DTEND": "20260106T162000", "BYDAY": "TU,TH" },
+    "CS 135 TST 201": { "note": "one-off on 2026-03-02 19:00-20:50" },
+    "PSYCH 101": "not exported (no meeting time)",
+    "_current_output": "BYDAY=TU,TH,SA and DTSTART 20260106 for CS 135 LEC; UNTIL=20260405; DTEND:...T1619.99999999999988600 for the 15:30-16:20 class"
+  }
+}
